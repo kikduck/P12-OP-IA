@@ -1,0 +1,230 @@
+/* Feuille de style pour export PDF des livrables P12 Fashion-Insta */
+/* Utilisée par pandoc lors de la génération HTML standalone, puis imprimée en PDF via Edge headless */
+
+@page {
+  size: A4;
+  margin: 18mm 16mm 22mm 16mm;
+
+  @bottom-center {
+    content: "P12 Fashion-Insta · Cadrage projet IA · " counter(page) " / " counter(pages);
+    font-size: 9pt;
+    color: #888;
+  }
+}
+
+:root {
+  --rose: #c1276a;
+  --rose-light: #ff4f8b;
+  --or: #b8860b;
+  --gris: #2a2a2a;
+  --gris-clair: #555;
+  --vert: #1f7a4d;
+  --rouge: #c1272d;
+  --orange: #d97706;
+  --bord: #e3e3e3;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.55;
+  color: #1c1c1c;
+  background: #fff;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 1em;
+}
+
+/* En-tête généré par pandoc (titre/auteur/date) */
+header#title-block-header {
+  border-bottom: 3px solid var(--rose);
+  margin-bottom: 1.5em;
+  padding-bottom: 0.8em;
+}
+header#title-block-header h1.title {
+  color: var(--rose);
+  margin: 0 0 0.2em 0;
+  font-size: 22pt;
+}
+header#title-block-header p.author,
+header#title-block-header p.date {
+  margin: 0;
+  color: #666;
+  font-size: 10pt;
+}
+
+/* Titres */
+h1 {
+  color: var(--rose);
+  border-bottom: 2px solid var(--rose);
+  padding-bottom: 0.2em;
+  font-size: 18pt;
+  margin: 1.4em 0 0.6em 0;
+  page-break-before: auto;
+  page-break-after: avoid;
+}
+h2 {
+  color: var(--or);
+  font-size: 14pt;
+  margin: 1.3em 0 0.5em 0;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 0.15em;
+  page-break-after: avoid;
+}
+h3 {
+  color: var(--gris);
+  font-size: 12pt;
+  margin: 1.1em 0 0.4em 0;
+  page-break-after: avoid;
+}
+h4 {
+  color: var(--gris-clair);
+  font-size: 11pt;
+  margin: 0.9em 0 0.3em 0;
+  font-style: italic;
+  page-break-after: avoid;
+}
+
+/* Paragraphes & texte */
+p { margin: 0.4em 0 0.7em 0; text-align: justify; hyphens: auto; }
+strong { color: var(--rose); }
+em { color: #444; }
+
+/* Listes */
+ul, ol { margin: 0.4em 0 0.8em 0; padding-left: 1.6em; }
+li { margin: 0.15em 0; }
+li > p { margin: 0.1em 0; }
+
+/* Liens (en PDF, on les met en sombre car le clic n'a pas de sens) */
+a { color: #1a4a8a; text-decoration: none; border-bottom: 1px dotted #1a4a8a; }
+a:hover { border-bottom-style: solid; }
+
+/* Code inline et blocs */
+code {
+  font-family: "JetBrains Mono", "Fira Code", Consolas, "Liberation Mono", monospace;
+  font-size: 9pt;
+  background: #f5f5f5;
+  color: #c1276a;
+  padding: 0.05em 0.35em;
+  border-radius: 3px;
+}
+pre {
+  background: #f7f7f9;
+  border-left: 3px solid var(--or);
+  padding: 0.8em 1em;
+  font-size: 9pt;
+  overflow-x: auto;
+  page-break-inside: avoid;
+}
+pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+/* Tableaux */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.8em 0 1.2em 0;
+  font-size: 9.5pt;
+  page-break-inside: auto;
+}
+thead {
+  display: table-header-group;
+}
+thead th {
+  background: var(--rose);
+  color: white;
+  text-align: left;
+  padding: 0.4em 0.6em;
+  font-weight: 600;
+  border: none;
+}
+tbody tr {
+  page-break-inside: avoid;
+}
+tbody tr:nth-child(even) { background: #fafafa; }
+tbody td {
+  padding: 0.35em 0.6em;
+  border-bottom: 1px solid var(--bord);
+  vertical-align: top;
+}
+
+/* Citations */
+blockquote {
+  border-left: 4px solid var(--or);
+  margin: 0.8em 0;
+  padding: 0.3em 1em;
+  background: #fff8e1;
+  color: #444;
+  font-style: italic;
+  page-break-inside: avoid;
+}
+blockquote p { margin: 0.2em 0; }
+
+/* Séparateurs horizontaux */
+hr {
+  border: none;
+  border-top: 1px solid #ddd;
+  margin: 1.5em 0;
+}
+
+/* Images */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1em auto;
+}
+
+/* Diagrammes mermaid : on les laisse en texte/code pour le PDF (sinon nécessite un moteur JS) */
+pre.mermaid, code.language-mermaid {
+  background: #f0f4f8;
+  border-left: 3px solid var(--rose-light);
+  font-size: 8pt;
+}
+
+/* Notes de bas de page */
+.footnote, .footnotes {
+  font-size: 9pt;
+  color: #555;
+  border-top: 1px solid #ddd;
+  margin-top: 2em;
+  padding-top: 0.5em;
+}
+
+/* Table des matières si présente */
+nav#TOC, .toc {
+  background: #fcfcfc;
+  border: 1px solid var(--bord);
+  border-radius: 4px;
+  padding: 1em 1.5em;
+  margin: 1em 0 2em 0;
+  page-break-after: always;
+}
+nav#TOC > ul, .toc > ul { padding-left: 1em; }
+nav#TOC h1, nav#TOC h2 { border: none; margin-top: 0; }
+
+/* Sauts de page */
+.page-break, .pagebreak {
+  page-break-before: always;
+  break-before: page;
+}
+
+/* Éviter les coupures malheureuses */
+h1, h2, h3, h4, h5, h6 { page-break-after: avoid; break-after: avoid; }
+table, figure, pre { page-break-inside: avoid; break-inside: avoid; }
+
+/* Print : couleurs préservées (Edge headless le respecte) */
+@media print {
+  body { padding: 0; }
+  a { color: #1a4a8a; }
+}

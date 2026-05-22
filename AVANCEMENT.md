@@ -19,7 +19,7 @@
 | 5. Registre RGPD + éthique | C1, C4 | À relire | 100 % |
 | 6. Planning des sprints | C5 | À relire | 100 % |
 | 7. Support de soutenance | C1 → C5 | À relire | 100 % |
-| 8. Export PDF final | — | À faire | 0 % |
+| 8. Export PDF final | — | À relire | 100 % |
 
 **Légende statut :** À faire / En cours / À relire / Terminé
 
@@ -198,6 +198,22 @@
 
 ---
 
+## Livrable 8 — Export PDF final
+
+**Fichiers :** `livrables/pdf/*.pdf` + `livrables/html/*.html` + `scripts/export_pdf.ps1` + `scripts/print.css`
+**Branche :** `feat/export-pdf`
+
+- [x] Feuille de style `print.css` (A4, marges, couleurs, sauts de page, tableaux, etc.)
+- [x] Pipeline PowerShell `export_pdf.ps1` (Pandoc → HTML → Edge headless → PDF)
+- [x] Gestion robuste des chemins Windows avec espaces (URL-encoding)
+- [x] User-data-dir unique par invocation pour paralléliser sans conflit
+- [x] 7 PDFs individuels générés (1 par livrable Markdown)
+- [x] PDF monolithique `00-dossier-complet.pdf` (2,1 Mo, regroupe tous les livrables avec TOC global)
+- [x] `livrables/pdf/README.md` (description des PDFs + procédure de régénération)
+- [x] Pipeline reproductible : `./scripts/export_pdf.ps1` en ~15 secondes
+
+---
+
 ## Journal de bord
 
 | Date | Action / décision |
@@ -217,6 +233,8 @@
 | 2026-05-22 | Planning des sprints complet : Scrum 13 sprints (S0+S1-S12), 7 jalons, Gantt Mermaid macro + détaillé, vélocité 37 pts/sprint, buffer 15%, S8 essayage critique identifié. Branche `feat/planning` |
 | 2026-05-22 | Planning mergé dans `main` |
 | 2026-05-22 | Support de soutenance reveal.js : 30 slides couvrant les 5 compétences (C1-C5) avec matrice risques visuelle, timeline jalons, synthèse compétences, conclusion. Branche `feat/soutenance` |
+| 2026-05-22 | Soutenance mergée dans `main` |
+| 2026-05-22 | Pipeline export PDF Pandoc + Edge headless : 7 PDFs individuels + 1 dossier monolithique (2,1 Mo). Génération en ~15s. CSS d'impression A4 avec couleurs, tableaux, sauts de page. Branche `feat/export-pdf` |
 
 ---
 
