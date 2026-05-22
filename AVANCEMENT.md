@@ -15,7 +15,7 @@
 | 1. Note de cadrage | C1, C2 | À relire | 100 % |
 | 2. Backlog produit (user stories) | C2 | À relire | 100 % |
 | 3. Analyse des risques | C1, C4 | À relire | 100 % |
-| 4. Plan des ressources | C3 | À faire | 0 % |
+| 4. Plan des ressources | C3 | À relire | 100 % |
 | 5. Registre RGPD + éthique | C1, C4 | À faire | 0 % |
 | 6. Planning des sprints | C5 | À faire | 0 % |
 | 7. Support de soutenance | C1 → C5 | À faire | 0 % |
@@ -104,13 +104,25 @@
 
 ## Livrable 4 — Plan des ressources
 
-**Fichier :** `docs/03-ressources.md`
+**Fichiers :** `docs/03-ressources.md` (narratif détaillé), `livrables/budget-fashion-insta.xlsx` (pilotage), `scripts/generate_budget_xlsx.py` (source structurée)
 **Branche :** `feat/ressources`
 
-- [ ] Ressources humaines (rôles, compétences, ETP, sous-traitance)
-- [ ] Ressources techniques (stack mobile, backend, IA/ML, cloud, MLOps)
-- [ ] Ressources financières (estimation par poste + total)
-- [ ] Outillage de gestion (Jira, Git, CI/CD, monitoring)
+- [x] Vue d'ensemble budgétaire (MVP + run + total annuel)
+- [x] Ressources humaines détaillées (11 rôles, 8,2 ETP MVP, ~217 k€ chargés)
+- [x] Profils et compétences clés (DS junior, sous-traitant senior, équipe complète)
+- [x] Plan de montée en compétences du DS junior (40h formation + pair-programming + mentorat)
+- [x] Engagement formel sponsor sur ETP mobile (atténuation R02 critique)
+- [x] Stack technique complète (mobile Flutter, backend Python/FastAPI/PostgreSQL, IA self-hosted EU)
+- [x] Architecture macro souveraine (schéma)
+- [x] Volumes et dimensionnement (MAU, photos, inférences/jour, SLO latence)
+- [x] Budget MVP poste par poste (7 postes, total 455 k€)
+- [x] Budget run post-MVP 6 mois (365 k€)
+- [x] **Total annuel : 820 k€**
+- [x] Comparaison scénarios cloud (souverain vs AWS vs SaaS US) avec écart chiffré
+- [x] Postes hors-scope explicités (marketing, PSP, stocks, service client)
+- [x] Outillage projet et collaboration
+- [x] Export Excel 4 onglets (Synthèse, Détail RH, Détail infra, Scénarios cloud)
+- [x] Plan de mobilisation et de recrutement avec jalons
 
 ---
 
@@ -172,6 +184,8 @@
 | 2026-05-22 | Backlog produit complet : 53 user stories, 10 epics, 444 points (branche `feat/backlog`). Format Fashion-Insta enrichi (xlsx) + version narrative (md) + script Python source de vérité |
 | 2026-05-22 | Backlog mergé dans `main` |
 | 2026-05-22 | Analyse des risques complète : 36 risques sur 10 familles, 1 critique (R02 équipe mobile partagée), 10 élevés. Matrice I×P + plan d'actions préventives/correctives. Branche `feat/risques` |
+| 2026-05-22 | Analyse des risques mergée dans `main` |
+| 2026-05-22 | Plan des ressources complet : RH (8,2 ETP), stack technique (Flutter/Python/IA self-hosted EU), budget MVP 455 k€ / annuel 820 k€, comparaison scénarios cloud. Branche `feat/ressources` |
 
 ---
 
