@@ -17,7 +17,7 @@
 | 3. Analyse des risques | C1, C4 | À relire | 100 % |
 | 4. Plan des ressources | C3 | À relire | 100 % |
 | 5. Registre RGPD + éthique | C1, C4 | À relire | 100 % |
-| 6. Planning des sprints | C5 | À faire | 0 % |
+| 6. Planning des sprints | C5 | À relire | 100 % |
 | 7. Support de soutenance | C1 → C5 | À faire | 0 % |
 | 8. Export PDF final | — | À faire | 0 % |
 
@@ -153,14 +153,24 @@
 
 ## Livrable 6 — Planning des sprints
 
-**Fichier :** `docs/05-planning-sprints.md` + `livrables/planning-sprints.mmd`
+**Fichier :** `docs/05-planning-sprints.md`
 **Branche :** `feat/planning`
 
-- [ ] Découpage en sprints (durée, objectifs)
-- [ ] Roadmap macro (release MVP, release V1, V2)
-- [ ] Gantt (Mermaid)
-- [ ] Jalons clés (go/no-go, livraisons intermédiaires)
-- [ ] Cérémonies Scrum (sprint planning, daily, review, rétro)
+- [x] Méthodologie Scrum cadrée (sprints de 2 semaines, cérémonies)
+- [x] Cérémonies (Sprint Planning, Daily, Review, Retro, Refinement, COPIL, COTECH)
+- [x] DoR / DoD rappelés
+- [x] Roadmap macro 12 mois avec 7 jalons (J0 cadrage → J7 release V1)
+- [x] Gantt Mermaid macro (vue 12 mois)
+- [x] Gantt Mermaid détaillé (vue sprints)
+- [x] Découpage en 13 sprints (S0 + S1 à S12) avec capacité, thème, US ciblées
+- [x] Détail sprint par sprint (objectif, stories, points, risques surveillés)
+- [x] Sprint critique S8 identifié (essayage virtuel — 58 pts hors norme)
+- [x] Vélocité, capacité buffer (15%) documentés
+- [x] Plan de glissement (Should → post-MVP) et plan d'accélération
+- [x] Calendrier-type hebdomadaire détaillé
+- [x] Cadence des revues stakeholders
+- [x] Indicateurs de pilotage (vélocité, burndown, dette, qualité, latence)
+- [x] Couverture exhaustive des 444 points du backlog
 
 ---
 
@@ -196,6 +206,8 @@
 | 2026-05-22 | Plan des ressources complet : RH (8,2 ETP), stack technique (Flutter/Python/IA self-hosted EU), budget MVP 455 k€ / annuel 820 k€, comparaison scénarios cloud. Branche `feat/ressources` |
 | 2026-05-22 | Plan des ressources mergé dans `main` |
 | 2026-05-22 | Registre RGPD + éthique complet : 5 traitements (T1-T5), 2 AIPD (T2 et T3), charte éthique IA en 8 principes, conformité AI Act analysée, mesures techniques + organisationnelles (12+12), plan d'action en 4 phases. Branche `feat/rgpd` |
+| 2026-05-22 | RGPD mergé dans `main` |
+| 2026-05-22 | Planning des sprints complet : Scrum 13 sprints (S0+S1-S12), 7 jalons, Gantt Mermaid macro + détaillé, vélocité 37 pts/sprint, buffer 15%, S8 essayage critique identifié. Branche `feat/planning` |
 
 ---
 
