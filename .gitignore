@@ -1,0 +1,42 @@
+# OS / Système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editeurs
+.vscode/
+.idea/
+*.swp
+*~
+
+# Fichiers temporaires bureautique
+~$*
+*.tmp
+.~lock.*#
+
+# Python (au cas où on aurait besoin d'utilitaires)
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.env
+
+# Node (pour reveal.js)
+node_modules/
+package-lock.json
+yarn.lock
+.npm/
+
+# Builds / exports
+dist/
+build/
+*.pdf.draft
+
+# Logs
+*.log
+npm-debug.log*
+
+# Fichiers source HTML OpenClassrooms (volumineux, non utiles pour le repo)
+884-mission*
+885-livrables*
