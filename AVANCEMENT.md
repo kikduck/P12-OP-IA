@@ -18,7 +18,7 @@
 | 4. Plan des ressources | C3 | À relire | 100 % |
 | 5. Registre RGPD + éthique | C1, C4 | À relire | 100 % |
 | 6. Planning des sprints | C5 | À relire | 100 % |
-| 7. Support de soutenance | C1 → C5 | À faire | 0 % |
+| 7. Support de soutenance | C1 → C5 | À relire | 100 % |
 | 8. Export PDF final | — | À faire | 0 % |
 
 **Légende statut :** À faire / En cours / À relire / Terminé
@@ -176,18 +176,25 @@
 
 ## Livrable 7 — Support de soutenance
 
-**Dossier :** `livrables/soutenance/`
+**Fichier :** `slides/index.html` (reveal.js auto-suffisant via CDN) + `slides/README.md`
 **Branche :** `feat/soutenance`
 
-- [ ] Structure reveal.js initialisée
-- [ ] Slide d'introduction / contexte
-- [ ] Slides note de cadrage
-- [ ] Slides backlog (extraits + démarche)
-- [ ] Slides analyse des risques (matrice)
-- [ ] Slides ressources et planning
-- [ ] Slides RGPD / éthique
-- [ ] Slide conclusion / questions
-- [ ] Répétition / chronométrage
+- [x] Structure reveal.js initialisée (CDN, theme black + couleurs custom)
+- [x] Couverture + Agenda (slides 1-2)
+- [x] Contexte Fashion-Insta + vision + persona Léa (slides 3-4)
+- [x] Périmètre MVP 6 piliers + KPI SMART (slides 5-6)
+- [x] Décision stratégique souveraine hybride (slides 7-8)
+- [x] Parties prenantes (slide 9)
+- [x] **C2** — Backlog : chiffres-clés + exemple US-028 (slides 10-12)
+- [x] **C1** — Risques : matrice + top 5 + focus données perso (slides 13-16)
+- [x] **C3** — Ressources : RH + stack + budget (slides 17-20)
+- [x] **C4** — RGPD : registre + AI Act + charte éthique (slides 21-23)
+- [x] **C5** — Planning : timeline jalons + sprints + cérémonies (slides 24-27)
+- [x] Synthèse 5 compétences (slide 28)
+- [x] Risques résiduels + V1/V2 (slide 29)
+- [x] Conclusion + Q&A (slide 30)
+- [x] README slides (instructions ouverture + export PDF)
+- [ ] Répétition / chronométrage (à faire avant le jour J)
 
 ---
 
@@ -208,6 +215,8 @@
 | 2026-05-22 | Registre RGPD + éthique complet : 5 traitements (T1-T5), 2 AIPD (T2 et T3), charte éthique IA en 8 principes, conformité AI Act analysée, mesures techniques + organisationnelles (12+12), plan d'action en 4 phases. Branche `feat/rgpd` |
 | 2026-05-22 | RGPD mergé dans `main` |
 | 2026-05-22 | Planning des sprints complet : Scrum 13 sprints (S0+S1-S12), 7 jalons, Gantt Mermaid macro + détaillé, vélocité 37 pts/sprint, buffer 15%, S8 essayage critique identifié. Branche `feat/planning` |
+| 2026-05-22 | Planning mergé dans `main` |
+| 2026-05-22 | Support de soutenance reveal.js : 30 slides couvrant les 5 compétences (C1-C5) avec matrice risques visuelle, timeline jalons, synthèse compétences, conclusion. Branche `feat/soutenance` |
 
 ---
 
