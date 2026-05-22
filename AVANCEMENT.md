@@ -12,7 +12,7 @@
 
 | Livrable | Compétences visées | Statut | Avancement |
 |---|---|---|---|
-| 1. Note de cadrage | C1, C2 | À faire | 0 % |
+| 1. Note de cadrage | C1, C2 | À relire | 100 % |
 | 2. Backlog produit (user stories) | C2 | À faire | 0 % |
 | 3. Analyse des risques | C1, C4 | À faire | 0 % |
 | 4. Plan des ressources | C3 | À faire | 0 % |
@@ -30,13 +30,21 @@
 **Fichiers :** `docs/01-note-de-cadrage.md`, `docs/02-parties-prenantes.md`
 **Branche :** `feat/note-cadrage`
 
-- [ ] Contexte et enjeux métier
-- [ ] Vision produit
-- [ ] Périmètre fonctionnel (MVP vs versions ultérieures)
-- [ ] Objectifs SMART
-- [ ] Indicateurs de succès (KPI)
-- [ ] Cartographie des parties prenantes
-- [ ] Matrice RACI
+- [x] Contexte et enjeux métier
+- [x] Vision produit
+- [x] Persona principal défini (Léa, 32 ans)
+- [x] Périmètre fonctionnel (MVP vs versions ultérieures)
+- [x] Objectifs SMART (6 objectifs)
+- [x] Indicateurs de succès (KPI produit, business, IA, éthique/RGPD)
+- [x] Stratégie IA hybride souveraine documentée
+- [x] Stratégie de différenciation
+- [x] Hypothèses & contraintes
+- [x] Synthèse des risques majeurs
+- [x] Gouvernance projet (COPIL/COTECH)
+- [x] Cartographie des parties prenantes (internes + externes)
+- [x] Matrice Influence × Intérêt
+- [x] Matrice RACI complète
+- [x] Plan de communication
 
 ---
 
@@ -143,6 +151,8 @@
 | Date | Action / décision |
 |---|---|
 | 2026-05-22 | Initialisation du dépôt git, mise en place de l'arborescence, lecture des documents de contexte |
+| 2026-05-22 | **Décisions de cadrage** : persona = femmes 25-40 urbaines, MVP = 6 mois, stratégie IA = hybride souveraine (APIs cloud non sensibles + open source self-hosté EU pour photos perso), essayage = compositing 2D au MVP / génératif en V1, différenciation = Confiance & RGPD-by-design |
+| 2026-05-22 | Note de cadrage v1 + cartographie des parties prenantes + RACI rédigés (branche `feat/note-cadrage`) |
 
 ---
 
