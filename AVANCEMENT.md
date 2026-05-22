@@ -14,7 +14,7 @@
 |---|---|---|---|
 | 1. Note de cadrage | C1, C2 | À relire | 100 % |
 | 2. Backlog produit (user stories) | C2 | À relire | 100 % |
-| 3. Analyse des risques | C1, C4 | À faire | 0 % |
+| 3. Analyse des risques | C1, C4 | À relire | 100 % |
 | 4. Plan des ressources | C3 | À faire | 0 % |
 | 5. Registre RGPD + éthique | C1, C4 | À faire | 0 % |
 | 6. Planning des sprints | C5 | À faire | 0 % |
@@ -76,21 +76,29 @@
 
 ## Livrable 3 — Analyse des risques
 
-**Fichier :** `livrables/analyse-risques.xlsx`
+**Fichiers :** `livrables/analyse-risques.xlsx` (format Fashion-Insta), `docs/07-analyse-risques.md` (narratif), `scripts/generate_risques_xlsx.py` (source structurée)
 **Branche :** `feat/risques`
 
-- [ ] Risque équipe (Data Scientist junior + sous-traitance)
-- [ ] Risque délai (concurrence)
-- [ ] Risque ressources (dev mobile partagés)
-- [ ] Risque RGPD (images = données sensibles)
-- [ ] Risque cybersécurité (fuite de données)
-- [ ] Risque modèle IA (biais, qualité des recommandations)
-- [ ] Risque éthique (discrimination, body shaming)
-- [ ] Risque financier
-- [ ] Risque adoption utilisateur
-- [ ] Risque infrastructure / scaling
-- [ ] Cotation Impact × Probabilité × Criticité
-- [ ] Plan d'actions préventives et correctives
+- [x] Famille Équipe — 4 risques (R01 DS junior, R02 mobile partagée [CRITIQUE], R03 sous-traitant IA, R04 bus factor)
+- [x] Famille Délai — 3 risques (R05 concurrence, R06 scope creep, R07 interdépendances)
+- [x] Famille Budget — 2 risques (R08 surcoût souveraineté, R09 sous-traitance)
+- [x] Famille IA/Modèle — 6 risques (R10 qualité, R11 biais, R12 hallucinations, R13 drift, R14 latence, R15 essayage)
+- [x] Famille RGPD/Légal — 5 risques (R16 fuite photos, R17 RGPD, R18 AI Act, R19 sous-traitants, R20 Cloud Act)
+- [x] Famille Cybersécurité — 4 risques (R21 DDoS, R22 admin compromis, R23 vulnérabilité applicative, R24 adversarial ML)
+- [x] Famille Adoption — 4 risques (R25 UX intrusive, R26 MAU, R27 rétention, R28 App Store reviews)
+- [x] Famille Marché — 2 risques (R29 concurrent, R30 régulation)
+- [x] Famille Infrastructure — 3 risques (R31 panne cloud, R32 scaling, R33 sauvegardes)
+- [x] Famille Éthique — 3 risques (R34 stéréotypes, R35 body shaming, R36 crise réput.)
+- [x] Cotation Impact × Probabilité × Criticité (échelle 0-3)
+- [x] Niveau (Faible/Moyen/Élevé/Critique) avec code couleur
+- [x] Actions préventives détaillées pour chaque risque
+- [x] Actions correctives détaillées pour chaque risque
+- [x] Risk owner désigné implicitement par famille
+- [x] Matrice visuelle Impact × Probabilité avec localisation des risques
+- [x] Synthèse par famille avec criticité moyenne
+- [x] Focus pédagogique "risques données personnelles" (C1)
+- [x] Plan de suivi (gouvernance + indicateurs + revue)
+- [x] **TOTAL : 36 risques / 1 critique / 10 élevés / 23 moyens / 2 faibles**
 
 ---
 
@@ -162,6 +170,8 @@
 | 2026-05-22 | Note de cadrage v1 + cartographie des parties prenantes + RACI rédigés (branche `feat/note-cadrage`) |
 | 2026-05-22 | Note de cadrage mergée dans `main` |
 | 2026-05-22 | Backlog produit complet : 53 user stories, 10 epics, 444 points (branche `feat/backlog`). Format Fashion-Insta enrichi (xlsx) + version narrative (md) + script Python source de vérité |
+| 2026-05-22 | Backlog mergé dans `main` |
+| 2026-05-22 | Analyse des risques complète : 36 risques sur 10 familles, 1 critique (R02 équipe mobile partagée), 10 élevés. Matrice I×P + plan d'actions préventives/correctives. Branche `feat/risques` |
 
 ---
 
