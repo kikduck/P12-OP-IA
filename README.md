@@ -2,6 +2,8 @@
 
 > Projet 12 du parcours **OpenClassrooms — AI Engineer**
 > Objectif : cadrer de bout en bout un projet IA pour le groupe **Fashion-Insta** (application mobile de recommandation vestimentaire).
+>
+> **Dépôt GitHub :** [kikduck/P12-OP-IA](https://github.com/kikduck/P12-OP-IA)
 
 ---
 
@@ -37,17 +39,30 @@ Un **concurrent direct** prépare une application similaire : le **time-to-marke
 P12/
 ├── README.md                          ← Ce fichier
 ├── AVANCEMENT.md                      ← Tableau de bord de progression
-├── docs/                              ← Livrables au format Markdown
+├── docs/                              ← 7 livrables narratifs au format Markdown
 │   ├── 01-note-de-cadrage.md
 │   ├── 02-parties-prenantes.md
 │   ├── 03-ressources.md
 │   ├── 04-ethique-rgpd.md
-│   └── 05-planning-sprints.md
-├── livrables/                         ← Livrables finaux (formats bureautiques)
-│   ├── backlog-fashion-insta.xlsx
-│   ├── analyse-risques.xlsx
-│   ├── registre-rgpd.ods
-│   └── soutenance/                    ← Slides reveal.js
+│   ├── 05-planning-sprints.md
+│   ├── 06-backlog-stories.md
+│   └── 07-analyse-risques.md
+├── livrables/                         ← Livrables finaux (Excel + PDF)
+│   ├── backlog-fashion-insta.xlsx     ← 53 user stories / 10 epics / 444 pts
+│   ├── analyse-risques.xlsx           ← 36 risques / matrice I×P
+│   ├── budget-fashion-insta.xlsx      ← 890 k€ MVP + 1,14 M€ run
+│   ├── registre-rgpd.xlsx             ← 5 traitements + 2 AIPD
+│   └── pdf/                           ← 8 PDFs (dossier complet monolithique inclus)
+├── slides/                            ← Support de soutenance reveal.js (30 slides)
+│   ├── index.html
+│   └── README.md
+├── scripts/                           ← Générateurs reproductibles
+│   ├── generate_backlog_xlsx.py
+│   ├── generate_risques_xlsx.py
+│   ├── generate_budget_xlsx.py
+│   ├── generate_registre_rgpd_xlsx.py
+│   ├── export_pdf.ps1                 ← Pipeline MD → PDF (Pandoc + Edge)
+│   └── print.css                      ← Feuille de style d'impression
 └── ressources/                        ← Documents fournis (intacts)
     ├── Contexte_projet_Fashion_Insta.pdf
     ├── Expression_besoins_Fashion_Insta.pdf
@@ -56,25 +71,35 @@ P12/
 
 ---
 
-## Livrables attendus
+## Livrables produits (mappage compétences)
 
-1. **Note de cadrage** — vision, périmètre, objectifs, parties prenantes
-2. **Backlog produit** — user stories priorisées (format Scrum)
-3. **Analyse des risques** — matrice Impact × Probabilité × Criticité + actions
-4. **Plan ressources** — équipe, stack technique, budget
-5. **Registre RGPD** — modèle CNIL adapté au projet + considérations éthiques
-6. **Planning des sprints** — Gantt + découpage agile
-7. **Support de soutenance** — slides reveal.js
+| # | Livrable | Format | Compétence(s) |
+|---|---|---|---|
+| 1 | **Note de cadrage** — vision, périmètre, persona, objectifs, gouvernance | MD + PDF | C1, C2 |
+| 2 | **Parties prenantes & RACI** — cartographie + matrice influence × intérêt | MD + PDF | C1, C2 |
+| 3 | **Backlog produit** — 53 user stories priorisées MoSCoW + Fibonacci | MD + XLSX + PDF | **C2** |
+| 4 | **Analyse des risques** — 36 risques / matrice I×P / top 5 / focus données perso | MD + XLSX + PDF | **C1** |
+| 5 | **Plan ressources** — équipe, stack technique souveraine, budget | MD + XLSX + PDF | **C3** |
+| 6 | **Registre RGPD + Éthique IA** — 5 traitements / 2 AIPD / charte / AI Act | MD + XLSX + PDF | C1, **C4** |
+| 7 | **Planning des sprints** — Gantt Mermaid + 13 sprints + 7 jalons | MD + PDF | **C5** |
+| 8 | **Support de soutenance** — 30 slides reveal.js | HTML | toutes |
 
 L'avancement détaillé de chaque livrable est dans [`AVANCEMENT.md`](./AVANCEMENT.md).
+
+Pour la **soutenance**, le document à remettre au mentor est `livrables/pdf/00-dossier-complet.pdf` (2,1 Mo, TOC global).
 
 ---
 
 ## Workflow git
 
-- Branche principale : `main`
-- Une branche par livrable : `feat/note-cadrage`, `feat/backlog`, `feat/risques`, `feat/ressources`, `feat/rgpd`, `feat/planning`, `feat/soutenance`
-- Commits suivant [Conventional Commits](https://www.conventionalcommits.org/) : `feat:`, `docs:`, `chore:`, `fix:`…
+- Branche principale : `main` (toutes les fonctionnalités y sont mergées)
+- Une branche par livrable : `feat/note-cadrage`, `feat/backlog`, `feat/risques`, `feat/ressources`, `feat/rgpd`, `feat/planning`, `feat/soutenance`, `feat/export-pdf`
+- Chaque livrable : 1 commit `feat()` détaillé + 1 commit `merge()` no-ff vers `main` (préservation de la traçabilité)
+- Commits suivant [Conventional Commits](https://www.conventionalcommits.org/) : `feat:`, `docs:`, `chore:`, `fix:`, `merge:`…
+
+```bash
+git log --oneline --graph --all   # pour visualiser l'historique complet
+```
 
 ---
 

@@ -235,6 +235,8 @@
 | 2026-05-22 | Support de soutenance reveal.js : 30 slides couvrant les 5 compétences (C1-C5) avec matrice risques visuelle, timeline jalons, synthèse compétences, conclusion. Branche `feat/soutenance` |
 | 2026-05-22 | Soutenance mergée dans `main` |
 | 2026-05-22 | Pipeline export PDF Pandoc + Edge headless : 7 PDFs individuels + 1 dossier monolithique (2,1 Mo). Génération en ~15s. CSS d'impression A4 avec couleurs, tableaux, sauts de page. Branche `feat/export-pdf` |
+| 2026-05-22 | Export PDF mergé dans `main` |
+| 2026-05-22 | Création du dépôt GitHub public [kikduck/P12-OP-IA](https://github.com/kikduck/P12-OP-IA) et push de `main` + 8 branches `feat/*` (17 commits, historique complet préservé) |
 
 ---
 
