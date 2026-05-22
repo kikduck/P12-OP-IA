@@ -16,7 +16,7 @@
 | 2. Backlog produit (user stories) | C2 | À relire | 100 % |
 | 3. Analyse des risques | C1, C4 | À relire | 100 % |
 | 4. Plan des ressources | C3 | À relire | 100 % |
-| 5. Registre RGPD + éthique | C1, C4 | À faire | 0 % |
+| 5. Registre RGPD + éthique | C1, C4 | À relire | 100 % |
 | 6. Planning des sprints | C5 | À faire | 0 % |
 | 7. Support de soutenance | C1 → C5 | À faire | 0 % |
 | 8. Export PDF final | — | À faire | 0 % |
@@ -128,18 +128,26 @@
 
 ## Livrable 5 — Registre RGPD + éthique
 
-**Fichiers :** `livrables/registre-rgpd.ods`, `docs/04-ethique-rgpd.md`
+**Fichiers :** `livrables/registre-rgpd.xlsx` (xlsx généré, 7 onglets), `docs/04-ethique-rgpd.md` (narratif complet), `scripts/generate_registre_rgpd_xlsx.py` (source structurée), `ressources/registre-traitement-simplifie.ods` (modèle CNIL d'origine conservé)
 **Branche :** `feat/rgpd`
 
-- [ ] Fiche de traitement #1 — Compte utilisateur
-- [ ] Fiche de traitement #2 — Recommandation IA (photos garde-robe)
-- [ ] Fiche de traitement #3 — Préférences / styles
-- [ ] Fiche de traitement #4 — Commandes & paiements
-- [ ] Fiche de traitement #5 — Avis / feedback
-- [ ] DPO identifié, mesures de sécurité listées
-- [ ] Analyse d'impact (AIPD) — nécessité évaluée
-- [ ] Charte éthique IA (biais, transparence, explicabilité)
-- [ ] Conformité AI Act (classification du risque IA)
+- [x] Cadre réglementaire complet (RGPD, AI Act, Loi I&L, ePrivacy, DSP2, PCI-DSS, NIS2, DSA)
+- [x] Cartographie des 5 traitements (T1-T5) avec données sensibles + AIPD identifiées
+- [x] Fiche T1 — Gestion des comptes utilisatrices
+- [x] Fiche T2 — Recommandation IA basée sur photos de garde-robe (avec AIPD)
+- [x] Fiche T3 — Essayage virtuel 2D (avec AIPD)
+- [x] Fiche T4 — Recommandation basée sur préférences
+- [x] Fiche T5 — Tunnel d'achat, paiement et logistique
+- [x] DPO identifié, mesures de sécurité techniques (12) et organisationnelles (12) listées
+- [x] AIPD complète pour T2 (7 risques, 7 mitigations, avis DPO)
+- [x] AIPD complète pour T3 (spécificités selfie + visage)
+- [x] Principes RGPD (les 6) appliqués au projet
+- [x] Tous les droits utilisateurs (9 droits) implémentés et mappés aux user stories
+- [x] Charte éthique IA (8 principes : bénéfice, équité, transparence, supervision, robustesse, souveraineté, sobriété, bien-être)
+- [x] Gouvernance éthique (comité trimestriel, audit annuel, signalement)
+- [x] Conformité AI Act (classification "risque limité", obligations applicables, mesures volontaires)
+- [x] Plan d'action en 4 phases (M-1, M0-M6, M5-M6 pré-prod, M6+)
+- [x] **TOTAL : 5 traitements / 2 AIPD réalisées / 0 transferts hors UE / Cadre AI Act analysé**
 
 ---
 
@@ -186,6 +194,8 @@
 | 2026-05-22 | Analyse des risques complète : 36 risques sur 10 familles, 1 critique (R02 équipe mobile partagée), 10 élevés. Matrice I×P + plan d'actions préventives/correctives. Branche `feat/risques` |
 | 2026-05-22 | Analyse des risques mergée dans `main` |
 | 2026-05-22 | Plan des ressources complet : RH (8,2 ETP), stack technique (Flutter/Python/IA self-hosted EU), budget MVP 455 k€ / annuel 820 k€, comparaison scénarios cloud. Branche `feat/ressources` |
+| 2026-05-22 | Plan des ressources mergé dans `main` |
+| 2026-05-22 | Registre RGPD + éthique complet : 5 traitements (T1-T5), 2 AIPD (T2 et T3), charte éthique IA en 8 principes, conformité AI Act analysée, mesures techniques + organisationnelles (12+12), plan d'action en 4 phases. Branche `feat/rgpd` |
 
 ---
 
