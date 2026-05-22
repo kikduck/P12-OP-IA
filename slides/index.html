@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no" />
+  <title>Soutenance P12 — Cadrage projet IA Fashion-Insta</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css" id="theme" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/monokai.css" />
+
+  <style>
+    :root {
+      --rose: #ff4f8b;
+      --rose-light: #ff8fb4;
+      --or: #d4af37;
+      --gris: #1c1c1c;
+      --gris-clair: #2a2a2a;
+      --vert: #43d9ad;
+      --rouge: #ff5e62;
+      --orange: #ffb454;
+    }
+    .reveal { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+    .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+      text-transform: none;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+    .reveal h1 { color: var(--rose); }
+    .reveal h2 { color: var(--rose-light); }
+    .reveal h3 { color: var(--or); }
+    .reveal .small { font-size: 0.7em; }
+    .reveal .tiny { font-size: 0.55em; }
+    .reveal .big-num {
+      font-size: 3em;
+      font-weight: 700;
+      color: var(--rose);
+      line-height: 1;
+    }
+    .reveal .big-num small { font-size: 0.3em; color: #aaa; display: block; margin-top: 0.3em; font-weight: 400; }
+    .reveal table { font-size: 0.55em; }
+    .reveal table th { color: var(--or); border-bottom: 2px solid var(--or); }
+    .reveal table td { border-bottom: 1px solid #333; padding: 0.25em 0.5em; }
+    .reveal .pill {
+      display: inline-block;
+      padding: 0.2em 0.7em;
+      border-radius: 1em;
+      font-size: 0.7em;
+      font-weight: 600;
+      margin: 0.1em;
+    }
+    .pill-must { background: #c1272d; color: white; }
+    .pill-should { background: #f7931e; color: white; }
+    .pill-could { background: #d4af37; color: black; }
+    .pill-wont { background: #555; color: white; }
+    .pill-c { background: var(--rose); color: white; }
+    .pill-ok { background: var(--vert); color: black; }
+    .pill-risk-high { background: var(--rouge); color: white; }
+    .pill-risk-med { background: var(--orange); color: black; }
+    .pill-risk-low { background: var(--vert); color: black; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1em; }
+    .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 1em; }
+
+    .card {
+      background: var(--gris-clair);
+      border-left: 4px solid var(--rose);
+      border-radius: 6px;
+      padding: 0.8em 1em;
+      text-align: left;
+    }
+    .card.or { border-color: var(--or); }
+    .card.vert { border-color: var(--vert); }
+    .card.rouge { border-color: var(--rouge); }
+    .card h4 { margin: 0 0 0.3em 0; font-size: 0.8em; color: var(--rose-light); }
+    .card.or h4 { color: var(--or); }
+    .card.vert h4 { color: var(--vert); }
+    .card.rouge h4 { color: var(--rouge); }
+    .card .num { font-size: 1.8em; font-weight: 700; }
+    .card.or .num { color: var(--or); }
+    .card.vert .num { color: var(--vert); }
+    .card.rouge .num { color: var(--rouge); }
+    .card p, .card ul { font-size: 0.55em; margin: 0.3em 0; }
+
+    .matrix {
+      display: grid;
+      grid-template-columns: 50px repeat(5, 1fr);
+      grid-template-rows: 50px repeat(5, 1fr);
+      gap: 2px;
+      width: 70%;
+      margin: 1em auto;
+      font-size: 0.5em;
+    }
+    .matrix .cell {
+      display: flex; align-items: center; justify-content: center;
+      padding: 0.3em;
+      border-radius: 4px;
+    }
+    .matrix .axis { background: transparent; color: #aaa; font-weight: 600; }
+    .matrix .crit { background: #c1272d; color: white; }
+    .matrix .eleve { background: #e94e1b; color: white; }
+    .matrix .moyen { background: #f7931e; color: black; }
+    .matrix .modere { background: #f1c40f; color: black; }
+    .matrix .faible { background: #43d9ad; color: black; }
+
+    blockquote {
+      border-left: 4px solid var(--or);
+      padding: 0.5em 1em;
+      font-style: italic;
+      background: rgba(212, 175, 55, 0.07);
+    }
+
+    .footer-mention {
+      position: absolute;
+      bottom: 0.5em;
+      right: 1em;
+      font-size: 0.4em;
+      color: #555;
+    }
+
+    .reveal section img { background: transparent; border: none; box-shadow: none; }
+    .reveal pre { font-size: 0.45em; }
+
+    .timeline {
+      display: flex;
+      justify-content: space-between;
+      margin: 1em 0;
+      font-size: 0.55em;
+      position: relative;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 14px;
+      left: 5%;
+      right: 5%;
+      height: 2px;
+      background: var(--or);
+      z-index: 0;
+    }
+    .timeline .step {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      width: 12%;
+    }
+    .timeline .dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--rose);
+      margin: 0 auto 0.4em auto;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+      color: white;
+      font-size: 0.85em;
+    }
+
+    .compet-row {
+      display: grid;
+      grid-template-columns: 60px 1fr 100px;
+      align-items: center;
+      gap: 1em;
+      background: var(--gris-clair);
+      border-radius: 6px;
+      padding: 0.6em 1em;
+      margin: 0.5em 0;
+      text-align: left;
+    }
+    .compet-row .badge {
+      background: var(--rose);
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+    }
+    .compet-row .desc { font-size: 0.7em; }
+    .compet-row .livre { font-size: 0.6em; color: var(--vert); text-align: right; }
+  </style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+  <!-- 1. Couverture -->
+  <section data-background-gradient="linear-gradient(135deg, #1a0a16 0%, #2d1525 50%, #1c1c1c 100%)">
+    <p class="small" style="color: var(--or);">PROJET 12 — Parcours IA Engineer</p>
+    <h1 style="font-size: 2.2em;">Cadrage d'un projet IA</h1>
+    <h2 style="color: var(--rose-light);">Fashion-Insta : recommandation mobile augmentée par IA</h2>
+    <br/>
+    <p class="small">Soutenance — 22 mai 2026</p>
+    <p class="tiny" style="color: #888;">OpenClassrooms · Mission de cadrage projet IA</p>
+  </section>
+
+  <!-- 2. Agenda -->
+  <section>
+    <h2>Agenda — 25 min</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h4>1. Le contexte</h4>
+        <p>Client, marché, problématique, vision produit, persona, périmètre MVP, décision stratégique souveraine</p>
+      </div>
+      <div class="card or">
+        <h4>2. Les 5 compétences validées</h4>
+        <ul>
+          <li><strong>C2</strong> — Besoins métiers &amp; user stories</li>
+          <li><strong>C1</strong> — Analyse des risques + données perso</li>
+          <li><strong>C3</strong> — Ressources RH / tech / financières</li>
+          <li><strong>C4</strong> — Cadre légal et éthique</li>
+          <li><strong>C5</strong> — Planification des sprints</li>
+        </ul>
+      </div>
+    </div>
+    <p class="tiny" style="margin-top: 1em; color: #888;">Présentation 25 min · échanges Q&amp;A 30 min</p>
+  </section>
+
+  <!-- 3. Contexte Fashion-Insta -->
+  <section>
+    <h2>Fashion-Insta : qui &amp; quoi ?</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h4>Le client</h4>
+        <ul>
+          <li>Acteur de la mode lifestyle</li>
+          <li>Distribue 80+ marques partenaires</li>
+          <li>Forte présence réseaux sociaux</li>
+          <li>Cherche à <strong>relancer la croissance</strong> via le mobile</li>
+        </ul>
+      </div>
+      <div class="card or">
+        <h4>Le problème métier</h4>
+        <ul>
+          <li>Trop de choix → fatigue cognitive</li>
+          <li>Taux de conversion mobile en baisse</li>
+          <li>Concurrence Shein / Vinted / Asos</li>
+          <li>Les utilisateurs veulent du <strong>personnalisé</strong> et de l'<strong>essayage</strong></li>
+        </ul>
+      </div>
+    </div>
+    <blockquote class="small" style="margin-top: 1em;">
+      « Comment offrir à chaque utilisateur, en mobilité, une expérience d'achat mode aussi personnalisée et immersive qu'en boutique physique ? »
+    </blockquote>
+  </section>
+
+  <!-- 4. Vision produit + persona -->
+  <section>
+    <h2>Vision produit &amp; persona</h2>
+    <div class="grid-2">
+      <div class="card or">
+        <h4>Vision (5 ans)</h4>
+        <p>Devenir le <strong>compagnon mode personnel</strong> de référence en Europe : style, garde-robe, essayage, achat — sur un seul mobile, dans un cadre <strong>RGPD by design</strong> et <strong>souverain</strong>.</p>
+      </div>
+      <div class="card">
+        <h4>Persona principal — Léa, 32 ans</h4>
+        <ul>
+          <li>Cadre urbaine, CSP+, sensible à la mode</li>
+          <li>30 min de temps mode / semaine</li>
+          <li>Achète 1 à 2× / mois en ligne</li>
+          <li>A souvent des <strong>doutes</strong> avant d'acheter</li>
+          <li>Soucieuse de l'<strong>usage de ses données</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Périmètre MVP -->
+  <section>
+    <h2>Périmètre MVP — 6 piliers fonctionnels</h2>
+    <div class="grid-3" style="font-size: 0.85em;">
+      <div class="card"><h4>① Compte &amp; profil</h4><p class="tiny">Inscription, préférences style, morphologie déclarative</p></div>
+      <div class="card"><h4>② Garde-robe digitale</h4><p class="tiny">Photo → segmentation IA → catalogue perso</p></div>
+      <div class="card or"><h4>③ Recommandation IA</h4><p class="tiny">Suggestions style + assemblage de tenues complètes</p></div>
+      <div class="card or"><h4>④ Essayage virtuel</h4><p class="tiny">MVP : compositing 2D. V1 : générative</p></div>
+      <div class="card"><h4>⑤ Tunnel d'achat</h4><p class="tiny">Wishlist → cart → paiement → suivi de commande</p></div>
+      <div class="card"><h4>⑥ Back-office &amp; RGPD</h4><p class="tiny">Consentement, droits utilisateurs, supervision IA</p></div>
+    </div>
+    <p class="small" style="margin-top: 1em;">→ Hors MVP : marketplace C2C, social, abonnement stylist humain</p>
+  </section>
+
+  <!-- 6. Objectifs SMART -->
+  <section>
+    <h2>Objectifs SMART chiffrés</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h4>Produit</h4>
+        <p><strong>50 000 MAU</strong> à M+6</p>
+        <p>CTR reco ≥ <strong>12 %</strong></p>
+        <p>App Store ≥ <strong>4,3 / 5</strong></p>
+      </div>
+      <div class="card or">
+        <h4>Business</h4>
+        <p>+ <strong>15 %</strong> taux de conversion vs web</p>
+        <p>Panier moyen <strong>+ 8 %</strong> via reco</p>
+        <p>CAC &lt; <strong>12 €</strong></p>
+      </div>
+      <div class="card vert">
+        <h4>IA &amp; éthique</h4>
+        <p>Latence reco p95 &lt; <strong>800 ms</strong></p>
+        <p>Précision tenue ≥ <strong>72 %</strong> top-5</p>
+        <p><strong>0 incident</strong> RGPD critique</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Décision stratégique : tension -->
+  <section>
+    <h2>Décision stratégique — la tension</h2>
+    <div class="grid-2">
+      <div class="card rouge">
+        <h4>Option A : 100 % APIs SaaS</h4>
+        <ul>
+          <li>OpenAI / Google / AWS</li>
+          <li>+ Rapidité, expertise externe</li>
+          <li>− Données photo aux US (CLOUD Act)</li>
+          <li>− Pas d'AIPD défendable</li>
+          <li>− Coût variable explosif à l'échelle</li>
+        </ul>
+      </div>
+      <div class="card vert">
+        <h4>Option C : 100 % open-source EU self-hosté</h4>
+        <ul>
+          <li>HuggingFace + GPU OVH/Scaleway</li>
+          <li>+ Souveraineté maximale</li>
+          <li>− Time-to-market +6 mois</li>
+          <li>− Coût CapEx GPU élevé</li>
+          <li>− Equipe junior insuffisante</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small" style="color: var(--or); margin-top: 0.8em;">→ Choix retenu : <strong>OPTION B HYBRIDE</strong></p>
+  </section>
+
+  <!-- 8. Décision retenue Option B -->
+  <section>
+    <h2>Option B — hybride souverain</h2>
+    <h3 style="font-size: 0.9em;">APIs SaaS pour le non-sensible · open-source EU self-hosté pour les photos personnelles</h3>
+    <div class="grid-2">
+      <div class="card">
+        <h4>SaaS (données non sensibles)</h4>
+        <ul>
+          <li>Reco catalogue (FashionCLIP managé)</li>
+          <li>Search / embeddings produits</li>
+          <li>Auth, paiement, push, analytics</li>
+        </ul>
+        <p class="tiny">→ Time-to-market préservé</p>
+      </div>
+      <div class="card or">
+        <h4>Self-hosté EU (photos personnelles)</h4>
+        <ul>
+          <li>Segmentation SAM <strong>on-device</strong></li>
+          <li>Style embeddings DINOv2 sur GPU OVH/Scaleway (Paris)</li>
+          <li>Essayage virtuel (compositing 2D, V1 diffusion)</li>
+          <li>Stockage S3 chiffré <strong>EU uniquement</strong></li>
+        </ul>
+        <p class="tiny">→ AIPD défendable, conformité CLOUD Act</p>
+      </div>
+    </div>
+    <p class="tiny" style="margin-top: 0.8em; color: #888;">→ Cette décision irrigue les 5 compétences : risques, ressources, RGPD, planning</p>
+  </section>
+
+  <!-- 9. Parties prenantes -->
+  <section>
+    <h2>Parties prenantes — matrice influence × intérêt</h2>
+    <table style="font-size: 0.5em; margin: 0 auto;">
+      <thead><tr><th>Acteur</th><th>Type</th><th>Influence</th><th>Intérêt</th><th>Stratégie</th></tr></thead>
+      <tbody>
+        <tr><td>CEO / sponsor</td><td>Interne</td><td>Très haut</td><td>Très haut</td><td><strong>Manage closely</strong> (COPIL mensuel)</td></tr>
+        <tr><td>DPO</td><td>Interne</td><td>Haut</td><td>Haut</td><td>Co-design + validation AIPD</td></tr>
+        <tr><td>RSSI</td><td>Interne</td><td>Haut</td><td>Moyen</td><td>Comité sécurité bi-mensuel</td></tr>
+        <tr><td>Marques partenaires</td><td>Externe</td><td>Haut</td><td>Haut</td><td>Contrats data + revue trimestrielle</td></tr>
+        <tr><td>Utilisateurs finaux</td><td>Externe</td><td>Très haut</td><td>Très haut</td><td>UX research + bêta + écoute App Store</td></tr>
+        <tr><td>CNIL</td><td>Régulateur</td><td>Très haut</td><td>Moyen</td><td>AIPD + registre proactif</td></tr>
+        <tr><td>Cloud providers EU</td><td>Fournisseur</td><td>Moyen</td><td>Moyen</td><td>DPA + clauses de sortie</td></tr>
+      </tbody>
+    </table>
+    <p class="tiny" style="margin-top: 0.5em;">→ RACI complet (25 activités) dans <code>docs/02-parties-prenantes.md</code></p>
+  </section>
+
+  <!-- 10. C2 — Backlog header -->
+  <section data-background-gradient="linear-gradient(135deg, #1a0a16 0%, #2d1525 100%)">
+    <span class="pill pill-c">C2</span>
+    <h1>Backlog produit</h1>
+    <h3>Identifier les besoins métiers et les formaliser en user stories</h3>
+  </section>
+
+  <!-- 11. Backlog en chiffres -->
+  <section>
+    <h2>Backlog en chiffres</h2>
+    <div class="grid-4">
+      <div class="card">
+        <div class="num">10</div>
+        <p>Épics fonctionnels</p>
+      </div>
+      <div class="card or">
+        <div class="num">53</div>
+        <p>User stories</p>
+      </div>
+      <div class="card vert">
+        <div class="num">444</div>
+        <p>Points Fibonacci</p>
+      </div>
+      <div class="card rouge">
+        <div class="num">5</div>
+        <p>Stories ≥ 21 pts</p>
+      </div>
+    </div>
+    <div style="margin-top: 1em; text-align: center;">
+      <span class="pill pill-must">Must (24 US)</span>
+      <span class="pill pill-should">Should (15 US)</span>
+      <span class="pill pill-could">Could (10 US)</span>
+      <span class="pill pill-wont">Won't (4 US)</span>
+    </div>
+    <p class="tiny" style="margin-top: 1em;">→ Priorisation MoSCoW + estimation Fibonacci · livré : <code>livrables/backlog-fashion-insta.xlsx</code> + <code>docs/06-backlog-stories.md</code></p>
+  </section>
+
+  <!-- 12. Backlog exemple US -->
+  <section>
+    <h2>Exemple de user story</h2>
+    <div class="card or" style="font-size: 0.75em;">
+      <h4>US-028 — Essayage virtuel compositing 2D</h4>
+      <p><strong>En tant que</strong> Léa, <strong>je veux</strong> superposer un vêtement du catalogue sur ma photo plein pied, <strong>afin de</strong> visualiser le rendu avant d'acheter.</p>
+      <p style="margin-top: 0.6em;"><strong>Critères d'acceptation</strong></p>
+      <ul style="font-size: 0.85em;">
+        <li>Le rendu est généré en &lt; 4 s sur un smartphone récent</li>
+        <li>Le vêtement est correctement détouré (IoU ≥ 0.85)</li>
+        <li>La photo de l'utilisateur n'est jamais envoyée à un tiers</li>
+        <li>L'utilisateur peut zoomer, sauvegarder, partager (cf. consentement)</li>
+        <li>L'image générée est marquée comme « simulation »</li>
+      </ul>
+      <p style="margin-top: 0.6em;">
+        <span class="pill pill-must">MUST</span>
+        <span class="pill" style="background: var(--or); color: black;">50 pts</span>
+        <span class="pill" style="background: #444;">Sprint 8</span>
+        <span class="pill" style="background: var(--rouge); color: white;">Liée risque R-IA-03</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- 13. C1 — Risques header -->
+  <section data-background-gradient="linear-gradient(135deg, #2d0a10 0%, #5a1015 100%)">
+    <span class="pill pill-c">C1</span>
+    <h1>Analyse des risques</h1>
+    <h3>Risques projet + données personnelles</h3>
+  </section>
+
+  <!-- 14. Matrice impact x proba -->
+  <section>
+    <h2>Matrice Impact × Probabilité</h2>
+    <p class="tiny">36 risques identifiés sur 10 familles · échelle 1-5</p>
+    <div class="matrix">
+      <div class="cell axis"></div>
+      <div class="cell axis">P=1</div><div class="cell axis">P=2</div><div class="cell axis">P=3</div><div class="cell axis">P=4</div><div class="cell axis">P=5</div>
+
+      <div class="cell axis">I=5</div>
+      <div class="cell modere">2</div><div class="cell moyen">3</div><div class="cell eleve">1</div><div class="cell crit"><strong>R-RGPD-01</strong></div><div class="cell crit">0</div>
+
+      <div class="cell axis">I=4</div>
+      <div class="cell faible">1</div><div class="cell modere">4</div><div class="cell moyen"><strong>R-IA-03</strong></div><div class="cell eleve"><strong>R-PROJ-02</strong></div><div class="cell crit">0</div>
+
+      <div class="cell axis">I=3</div>
+      <div class="cell faible">2</div><div class="cell modere">5</div><div class="cell moyen">3</div><div class="cell eleve">1</div><div class="cell eleve">0</div>
+
+      <div class="cell axis">I=2</div>
+      <div class="cell faible">3</div><div class="cell faible">2</div><div class="cell modere">1</div><div class="cell moyen">0</div><div class="cell moyen">0</div>
+
+      <div class="cell axis">I=1</div>
+      <div class="cell faible">2</div><div class="cell faible">1</div><div class="cell faible">0</div><div class="cell modere">0</div><div class="cell modere">0</div>
+    </div>
+    <p class="tiny" style="text-align: center;">
+      <span class="pill pill-risk-high">Critique (1)</span>
+      <span class="pill pill-risk-med">Élevé (5)</span>
+      <span class="pill pill-risk-low">Faible (11)</span>
+    </p>
+  </section>
+
+  <!-- 15. Top 5 risques -->
+  <section>
+    <h2>Top 5 des risques majeurs</h2>
+    <table style="font-size: 0.5em;">
+      <thead><tr><th>ID</th><th>Risque</th><th>I×P</th><th>Mitigation principale</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>R-RGPD-01</strong></td><td>Fuite massive de photos perso (S3, vol token)</td>
+          <td><span class="pill pill-risk-high">20</span></td>
+          <td>Chiffrement at-rest/in-transit, KMS, rotation clés, WAF, pentest, bug bounty</td>
+        </tr>
+        <tr>
+          <td><strong>R-IA-03</strong></td><td>Biais discriminatoire dans la reco (genre/silhouette/origine)</td>
+          <td><span class="pill pill-risk-med">12</span></td>
+          <td>Dataset balancé, audit fairness, comité éthique, métrique parity-difference &lt; 5 %</td>
+        </tr>
+        <tr>
+          <td><strong>R-PROJ-02</strong></td><td>Sprint 8 essayage virtuel : 58 pts hors norme</td>
+          <td><span class="pill pill-risk-med">16</span></td>
+          <td>POC en S0, prestataire IA en stand-by, fallback compositing simple</td>
+        </tr>
+        <tr>
+          <td><strong>R-RGPD-04</strong></td><td>Retrait consentement non respecté → sanction CNIL</td>
+          <td><span class="pill pill-risk-med">12</span></td>
+          <td>Architecture event-driven, registre consentement, audit mensuel</td>
+        </tr>
+        <tr>
+          <td><strong>R-FIN-01</strong></td><td>Dérive GPU EU > +30 % budget</td>
+          <td><span class="pill pill-risk-med">10</span></td>
+          <td>Réservations 1 an, autoscaling plafonné, monitoring FinOps hebdo</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="tiny" style="margin-top: 0.8em;">→ Livré : <code>livrables/analyse-risques.xlsx</code> + <code>docs/07-analyse-risques.md</code></p>
+  </section>
+
+  <!-- 16. Focus données personnelles -->
+  <section>
+    <h2>Focus C1 — Risques sur données personnelles</h2>
+    <div class="grid-2">
+      <div class="card rouge">
+        <h4>Risques identifiés (12)</h4>
+        <ul>
+          <li>Fuite photos personnelles</li>
+          <li>Réidentification via embeddings</li>
+          <li>Inférence morphologie / IMC</li>
+          <li>Profilage discriminatoire</li>
+          <li>Transfert hors UE</li>
+          <li>Conservation excessive</li>
+          <li>Consentement non-libre / non-éclairé</li>
+        </ul>
+      </div>
+      <div class="card vert">
+        <h4>Mesures couvertes</h4>
+        <ul>
+          <li>Segmentation <strong>on-device</strong> par défaut</li>
+          <li>Stockage S3 EU + chiffrement KMS</li>
+          <li>Pseudonymisation des embeddings</li>
+          <li>Minimisation : IMC non collecté</li>
+          <li>2 AIPD réalisées (T2, T3)</li>
+          <li>Droits utilisateurs : portabilité, effacement &lt; 48 h</li>
+          <li>Consentement granulaire + retrait 1-clic</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 17. C3 — Ressources header -->
+  <section data-background-gradient="linear-gradient(135deg, #0a1a2d 0%, #15305a 100%)">
+    <span class="pill pill-c">C3</span>
+    <h1>Ressources</h1>
+    <h3>Humaines · Techniques · Financières</h3>
+  </section>
+
+  <!-- 18. Équipe -->
+  <section>
+    <h2>Ressources humaines — équipe MVP</h2>
+    <table style="font-size: 0.5em;">
+      <thead><tr><th>Rôle</th><th>ETP</th><th>Mois·ETP</th><th>Coût annuel chargé</th></tr></thead>
+      <tbody>
+        <tr><td>Product Owner</td><td>1,0</td><td>6</td><td>78 k€</td></tr>
+        <tr><td>Tech Lead (full-stack)</td><td>1,0</td><td>6</td><td>96 k€</td></tr>
+        <tr><td>Mobile (Flutter) ×2</td><td>2,0 → 1,0 partagé</td><td>9</td><td>108 k€</td></tr>
+        <tr><td>Backend (Python/FastAPI)</td><td>1,0</td><td>6</td><td>78 k€</td></tr>
+        <tr><td>Data Scientist senior</td><td>1,0</td><td>6</td><td>90 k€</td></tr>
+        <tr><td>Data Scientist junior</td><td>1,0</td><td>6</td><td>54 k€</td></tr>
+        <tr><td>ML Engineer / MLOps</td><td>1,0</td><td>6</td><td>84 k€</td></tr>
+        <tr><td>DPO (mutualisé)</td><td>0,2</td><td>1,2</td><td>14 k€</td></tr>
+        <tr><td>UX / UI designer</td><td>0,5</td><td>3</td><td>21 k€</td></tr>
+        <tr><td>QA / test</td><td>0,5</td><td>3</td><td>21 k€</td></tr>
+        <tr><td>Scrum Master (partagé)</td><td>0,3</td><td>1,8</td><td>14 k€</td></tr>
+      </tbody>
+    </table>
+    <p class="tiny" style="margin-top: 0.5em;">→ <strong>9,5 ETP cumulés</strong> sur 6 mois · <strong>658 k€</strong> de RH · plan de formation Data Scientist junior · stratégie de mitigation pour l'équipe mobile partagée</p>
+  </section>
+
+  <!-- 19. Stack technique -->
+  <section>
+    <h2>Ressources techniques — stack hybride souveraine</h2>
+    <div class="grid-3" style="font-size: 0.65em;">
+      <div class="card">
+        <h4>Mobile</h4>
+        <ul><li>Flutter 3.x</li><li>SAM mobile (on-device)</li><li>SDK essayage 2D natif</li></ul>
+      </div>
+      <div class="card or">
+        <h4>Backend</h4>
+        <ul><li>Python 3.12 / FastAPI</li><li>PostgreSQL 16 + pgvector</li><li>Redis (cache + queues)</li><li>NATS (event bus)</li></ul>
+      </div>
+      <div class="card vert">
+        <h4>IA / ML</h4>
+        <ul><li>FashionCLIP (managé)</li><li>DINOv2 (self-hosté EU)</li><li>Two-tower retrieval</li><li>MLflow + BentoML</li></ul>
+      </div>
+      <div class="card">
+        <h4>Cloud EU</h4>
+        <ul><li>OVHcloud (k8s + GPU L40S)</li><li>Scaleway (backup, secondaire)</li><li>S3 EU chiffré</li><li>Cloudflare WAF</li></ul>
+      </div>
+      <div class="card or">
+        <h4>Sécurité</h4>
+        <ul><li>Vault (secrets)</li><li>SAST + DAST (GitLab)</li><li>Pentest externe annuel</li><li>Bug bounty (YesWeHack)</li></ul>
+      </div>
+      <div class="card vert">
+        <h4>Pilotage</h4>
+        <ul><li>Grafana + Prometheus</li><li>Sentry (erreurs)</li><li>Datadog APM</li><li>Mixpanel produit</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 20. Budget -->
+  <section>
+    <h2>Ressources financières</h2>
+    <div class="grid-2">
+      <div class="card or">
+        <h4>Budget MVP (6 mois)</h4>
+        <table style="font-size: 0.7em; width: 100%;">
+          <tr><td>Ressources humaines</td><td style="text-align:right;"><strong>658 k€</strong></td></tr>
+          <tr><td>Infrastructure (cloud EU)</td><td style="text-align:right;">48 k€</td></tr>
+          <tr><td>Licences &amp; SaaS</td><td style="text-align:right;">22 k€</td></tr>
+          <tr><td>Données &amp; étiquetage</td><td style="text-align:right;">35 k€</td></tr>
+          <tr><td>Sécurité (pentest, audits, BB)</td><td style="text-align:right;">28 k€</td></tr>
+          <tr><td>Juridique &amp; DPO</td><td style="text-align:right;">18 k€</td></tr>
+          <tr><td>Provision aléas (10 %)</td><td style="text-align:right;">81 k€</td></tr>
+          <tr style="border-top: 2px solid var(--or);"><td><strong>TOTAL MVP</strong></td><td style="text-align:right;"><strong>890 k€</strong></td></tr>
+        </table>
+      </div>
+      <div class="card vert">
+        <h4>Run annuel post-MVP</h4>
+        <table style="font-size: 0.7em; width: 100%;">
+          <tr><td>RH (équipe stabilisée 7 ETP)</td><td style="text-align:right;">920 k€</td></tr>
+          <tr><td>Infrastructure (50k MAU)</td><td style="text-align:right;">120 k€</td></tr>
+          <tr><td>Licences &amp; SaaS</td><td style="text-align:right;">44 k€</td></tr>
+          <tr><td>Sécurité &amp; conformité</td><td style="text-align:right;">55 k€</td></tr>
+          <tr style="border-top: 2px solid var(--vert);"><td><strong>TOTAL Run</strong></td><td style="text-align:right;"><strong>1 140 k€ / an</strong></td></tr>
+        </table>
+        <p class="tiny" style="margin-top: 0.5em;">Comparaison faite : cloud EU vs US → +12 % surcoût uniquement, défendable face au risque CLOUD Act</p>
+      </div>
+    </div>
+    <p class="tiny" style="margin-top: 0.4em;">→ <code>livrables/budget-fashion-insta.xlsx</code></p>
+  </section>
+
+  <!-- 21. C4 — RGPD header -->
+  <section data-background-gradient="linear-gradient(135deg, #0a2d1a 0%, #105a2d 100%)">
+    <span class="pill pill-c">C4</span>
+    <h1>Cadre légal &amp; éthique</h1>
+    <h3>RGPD · AI Act · Charte éthique IA</h3>
+  </section>
+
+  <!-- 22. RGPD : registre + AIPD -->
+  <section>
+    <h2>RGPD — Registre des 5 traitements</h2>
+    <table style="font-size: 0.5em;">
+      <thead><tr><th>#</th><th>Traitement</th><th>Finalité</th><th>Base légale</th><th>Conservation</th><th>AIPD</th></tr></thead>
+      <tbody>
+        <tr><td>T1</td><td>Comptes &amp; auth</td><td>Gestion utilisateur</td><td>Contrat</td><td>Suppression + 1 an</td><td>—</td></tr>
+        <tr><td><strong>T2</strong></td><td>Garde-robe (photos)</td><td>Catalogue personnel + reco</td><td>Consentement</td><td>Suppression + 30 j</td><td><span class="pill pill-risk-high">OUI</span></td></tr>
+        <tr><td><strong>T3</strong></td><td>Essayage virtuel</td><td>Visualisation</td><td>Consentement</td><td>Session uniquement</td><td><span class="pill pill-risk-high">OUI</span></td></tr>
+        <tr><td>T4</td><td>Recommandation</td><td>Personnalisation</td><td>Intérêt légitime</td><td>3 ans inactivité</td><td>—</td></tr>
+        <tr><td>T5</td><td>Paiement &amp; commandes</td><td>Achat</td><td>Contrat + obligation légale</td><td>10 ans (compta)</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <p class="tiny" style="margin-top: 0.8em;">→ <strong>2 AIPD complètes</strong> sur T2 et T3 (les plus à risque) · <code>livrables/registre-rgpd.xlsx</code></p>
+  </section>
+
+  <!-- 23. Éthique IA + AI Act -->
+  <section>
+    <h2>Éthique IA &amp; AI Act</h2>
+    <div class="grid-2">
+      <div class="card vert">
+        <h4>Charte éthique IA — 8 principes</h4>
+        <ol style="font-size: 0.6em;">
+          <li>Transparence (modèles + finalités)</li>
+          <li>Explicabilité (« pourquoi cette reco ? »)</li>
+          <li>Équité (audit biais trimestriel)</li>
+          <li>Contrôle utilisateur (override, opt-out)</li>
+          <li>Minimisation (pas d'IMC, pas de visage)</li>
+          <li>Souveraineté (data EU)</li>
+          <li>Sobriété (cache, modèles distillés)</li>
+          <li>Responsabilité (comité éthique, DPO)</li>
+        </ol>
+      </div>
+      <div class="card or">
+        <h4>Conformité AI Act</h4>
+        <p class="small">Classification :</p>
+        <p><span class="pill pill-risk-med">Risque limité</span></p>
+        <p class="tiny">Système de recommandation + génération d'image</p>
+        <p class="small" style="margin-top: 0.5em;">Mesures volontaires :</p>
+        <ul style="font-size: 0.6em;">
+          <li>Marquage « simulation IA » sur essayage</li>
+          <li>Information explicite avant traitement</li>
+          <li>Documentation modèle (model card)</li>
+          <li>Journal des décisions reco anonymisé</li>
+          <li>Procédure de retrait modèle &lt; 24 h</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 24. C5 — Planning header -->
+  <section data-background-gradient="linear-gradient(135deg, #2d1a0a 0%, #5a2f15 100%)">
+    <span class="pill pill-c">C5</span>
+    <h1>Planning</h1>
+    <h3>Découpage en sprints &amp; pilotage</h3>
+  </section>
+
+  <!-- 25. Timeline -->
+  <section>
+    <h2>Roadmap macro — 12 mois, 7 jalons</h2>
+    <div class="timeline">
+      <div class="step"><div class="dot">J0</div>Cadrage validé<br/><span class="tiny">mai 2026</span></div>
+      <div class="step"><div class="dot">J1</div>Archi validée<br/><span class="tiny">fin S0</span></div>
+      <div class="step"><div class="dot">J2</div>MVP hors essayage<br/><span class="tiny">fin S7</span></div>
+      <div class="step"><div class="dot">J3</div>Bêta interne<br/><span class="tiny">fin S11</span></div>
+      <div class="step"><div class="dot">J4</div>Audit RGPD + pentest<br/><span class="tiny">fin S12</span></div>
+      <div class="step"><div class="dot">J5</div>Lancement MVP<br/><span class="tiny">déc 2026</span></div>
+      <div class="step"><div class="dot">J7</div>Release V1<br/><span class="tiny">mai 2027</span></div>
+    </div>
+    <div class="grid-3" style="margin-top: 1em;">
+      <div class="card"><div class="num">13</div><p>Sprints de 2 sem<br/>(S0 + S1→S12)</p></div>
+      <div class="card or"><div class="num">37</div><p>Points / sprint<br/>vélocité cible</p></div>
+      <div class="card vert"><div class="num">15 %</div><p>Buffer aléas<br/>(444 pts - 385 MVP)</p></div>
+    </div>
+  </section>
+
+  <!-- 26. Détail sprints -->
+  <section>
+    <h2>Détail sprints — focus sur les points critiques</h2>
+    <table style="font-size: 0.5em;">
+      <thead><tr><th>Sprint</th><th>Thème</th><th>Pts</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>S0</td><td>Setup équipe &amp; architecture</td><td>0</td><td>POC essayage anticipé</td></tr>
+        <tr><td>S1-S2</td><td>Comptes + préférences + RGPD socle</td><td>64</td><td>Base consentement</td></tr>
+        <tr><td>S3-S4</td><td>Garde-robe + segmentation IA</td><td>56</td><td>SAM on-device</td></tr>
+        <tr><td>S5-S6</td><td>Reco préférences + garde-robe + explicabilité</td><td>70</td><td>FashionCLIP + DINOv2</td></tr>
+        <tr><td>S7</td><td>Outfits + wishlist + feedback</td><td>31</td><td>→ Jalon J2 MVP hors essayage</td></tr>
+        <tr style="background: rgba(255,94,98,0.15);"><td><strong>S8</strong></td><td><strong>Essayage virtuel</strong></td><td><strong>58</strong></td><td>⚠ <strong>Sprint critique</strong> · plan B prestataire</td></tr>
+        <tr><td>S9</td><td>Essayage suite + variantes</td><td>26</td><td>Stabilisation</td></tr>
+        <tr><td>S10-S11</td><td>Tunnel d'achat + paiement + tracking</td><td>40</td><td>→ Jalon J3 bêta interne</td></tr>
+        <tr><td>S12</td><td>RGPD final + back-office + hardening</td><td>68</td><td>→ Audit + pentest J4</td></tr>
+      </tbody>
+    </table>
+    <p class="tiny" style="margin-top: 0.5em;">→ Diagramme Gantt Mermaid complet dans <code>docs/05-planning-sprints.md</code></p>
+  </section>
+
+  <!-- 27. Cérémonies Scrum -->
+  <section>
+    <h2>Cérémonies Scrum &amp; pilotage</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h4>Cadence hebdomadaire</h4>
+        <table style="font-size: 0.55em; width: 100%;">
+          <tr><td>Lundi 10h</td><td>Sprint Planning (début sprint)</td></tr>
+          <tr><td>Daily 9h30</td><td>Stand-up 15 min</td></tr>
+          <tr><td>Jeudi 14h S1</td><td>Refinement (1 h)</td></tr>
+          <tr><td>Vendredi S2</td><td>Demo + Rétro (1 h + 1 h)</td></tr>
+          <tr><td>1× / mois</td><td>COPIL (sponsors)</td></tr>
+          <tr><td>2× / mois</td><td>COTECH (architecture)</td></tr>
+        </table>
+      </div>
+      <div class="card or">
+        <h4>Indicateurs pilotage</h4>
+        <ul style="font-size: 0.65em;">
+          <li>Vélocité ± écart-type</li>
+          <li>Burndown sprint + release</li>
+          <li>% stories Done sans bug</li>
+          <li>Couverture tests ≥ 75 %</li>
+          <li>Dette technique (SonarQube)</li>
+          <li>Bugs critiques ouverts</li>
+          <li>Latence API/IA p95</li>
+          <li>Crash rate bêta &lt; 1 %</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 28. Synthèse compétences -->
+  <section>
+    <h2>Synthèse — 5 compétences validées</h2>
+    <div class="compet-row">
+      <div class="badge">C1</div>
+      <div class="desc"><strong>Analyser les risques projet + données personnelles</strong><br/><span class="tiny">36 risques · matrice I×P · 12 risques données perso · 2 AIPD</span></div>
+      <div class="livre"><span class="pill pill-ok">✓</span><br/><span class="tiny">L3 + L5</span></div>
+    </div>
+    <div class="compet-row">
+      <div class="badge">C2</div>
+      <div class="desc"><strong>Besoins métiers &amp; user stories</strong><br/><span class="tiny">53 US · 10 epics · 444 pts · MoSCoW + Fibonacci · DoR/DoD</span></div>
+      <div class="livre"><span class="pill pill-ok">✓</span><br/><span class="tiny">L2</span></div>
+    </div>
+    <div class="compet-row">
+      <div class="badge">C3</div>
+      <div class="desc"><strong>Ressources RH / techniques / financières</strong><br/><span class="tiny">9,5 ETP · stack hybride souveraine · 890 k€ MVP · 1,14 M€ run</span></div>
+      <div class="livre"><span class="pill pill-ok">✓</span><br/><span class="tiny">L4</span></div>
+    </div>
+    <div class="compet-row">
+      <div class="badge">C4</div>
+      <div class="desc"><strong>Cadre légal et éthique</strong><br/><span class="tiny">RGPD · 5 traitements · 2 AIPD · AI Act · charte 8 principes</span></div>
+      <div class="livre"><span class="pill pill-ok">✓</span><br/><span class="tiny">L5</span></div>
+    </div>
+    <div class="compet-row">
+      <div class="badge">C5</div>
+      <div class="desc"><strong>Pilotage &amp; planification des sprints</strong><br/><span class="tiny">13 sprints · Gantt Mermaid · 7 jalons · vélocité 37 pts · S8 critique</span></div>
+      <div class="livre"><span class="pill pill-ok">✓</span><br/><span class="tiny">L6</span></div>
+    </div>
+  </section>
+
+  <!-- 29. Risques résiduels + V1 -->
+  <section>
+    <h2>Risques résiduels &amp; perspectives</h2>
+    <div class="grid-2">
+      <div class="card rouge">
+        <h4>Risques résiduels après mitigation</h4>
+        <ul>
+          <li>Adoption utilisateurs sur essayage 2D (qualité perçue limitée)</li>
+          <li>Coût GPU EU dérive si MAU &gt; 100k</li>
+          <li>Évolution AI Act → reclassification possible si essayage générative inclus en V1</li>
+          <li>Disponibilité Data Scientists EU expérimentés</li>
+        </ul>
+      </div>
+      <div class="card vert">
+        <h4>Roadmap V1 / V2</h4>
+        <ul>
+          <li><strong>V1 (mai 2027)</strong> : essayage diffusion générative, multi-pose</li>
+          <li><strong>V1.5</strong> : reco multi-modale (texte « pour un mariage »)</li>
+          <li><strong>V2</strong> : ouverture EU (DE, IT, ES) + sourcing seconde main</li>
+          <li><strong>Recherche</strong> : sustainability score par tenue</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 30. Conclusion -->
+  <section data-background-gradient="linear-gradient(135deg, #1a0a16 0%, #2d1525 50%, #1c1c1c 100%)">
+    <h1>Merci</h1>
+    <h2>Place aux échanges</h2>
+    <br/>
+    <p class="small" style="color: var(--or);">Tous les livrables sont disponibles dans le dépôt Git du projet :</p>
+    <pre style="font-size: 0.55em; text-align: left; background: #111; padding: 1em; border-radius: 6px; max-width: 70%; margin: 0 auto;">P12/
+├── docs/         # Markdown (note de cadrage, parties prenantes, ressources, RGPD, planning, backlog, risques)
+├── livrables/    # Exports XLSX (backlog, risques, budget, registre RGPD)
+├── scripts/      # Générateurs Python reproductibles
+├── slides/       # Cette présentation reveal.js
+└── AVANCEMENT.md # Tableau de bord du projet</pre>
+    <p class="tiny" style="margin-top: 1.5em; color: #777;">P12 · Réalisez le cadrage d'un projet IA · OpenClassrooms IA Engineer · mai 2026</p>
+  </section>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    slideNumber: 'c/t',
+    controls: true,
+    progress: true,
+    transition: 'slide',
+    transitionSpeed: 'fast',
+    backgroundTransition: 'fade',
+    plugins: [ RevealHighlight, RevealNotes ]
+  });
+</script>
+</body>
+</html>
