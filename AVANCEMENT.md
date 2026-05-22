@@ -13,7 +13,7 @@
 | Livrable | Compétences visées | Statut | Avancement |
 |---|---|---|---|
 | 1. Note de cadrage | C1, C2 | À relire | 100 % |
-| 2. Backlog produit (user stories) | C2 | À faire | 0 % |
+| 2. Backlog produit (user stories) | C2 | À relire | 100 % |
 | 3. Analyse des risques | C1, C4 | À faire | 0 % |
 | 4. Plan des ressources | C3 | À faire | 0 % |
 | 5. Registre RGPD + éthique | C1, C4 | À faire | 0 % |
@@ -50,20 +50,27 @@
 
 ## Livrable 2 — Backlog produit
 
-**Fichier :** `livrables/backlog-fashion-insta.xlsx`
+**Fichiers :** `livrables/backlog-fashion-insta.xlsx` (export Fashion-Insta), `docs/06-backlog-stories.md` (source narrative), `scripts/generate_backlog_xlsx.py` (source structurée)
 **Branche :** `feat/backlog`
 
-- [ ] User stories — Authentification & gestion compte
-- [ ] User stories — Recommandation par garde-robe (Computer Vision)
-- [ ] User stories — Essayage virtuel
-- [ ] User stories — Recommandation par préférences
-- [ ] User stories — Feedback / avis
-- [ ] User stories — Tunnel d'achat (panier / commande / paiement)
-- [ ] User stories — Gestion RGPD côté utilisateur
-- [ ] User stories — Back-office / admin
-- [ ] Priorisation MoSCoW
-- [ ] Estimation Fibonacci (1, 3, 5, 8, 13, 20, 50, 100)
-- [ ] Critères d'acceptation (Definition of Done)
+- [x] User stories — Authentification & gestion compte (6 stories, 25 pts)
+- [x] User stories — Profil & préférences (5 stories, 26 pts)
+- [x] User stories — Garde-robe digitale (6 stories, 51 pts)
+- [x] User stories — Recommandation par garde-robe (5 stories, 66 pts)
+- [x] User stories — Recommandation par préférences (4 stories, 34 pts)
+- [x] User stories — Essayage virtuel 2D (5 stories, 89 pts)
+- [x] User stories — Feedback / avis (3 stories, 11 pts)
+- [x] User stories — Tunnel d'achat (7 stories, 48 pts)
+- [x] User stories — Gestion RGPD utilisateur (8 stories, 60 pts) — différenciation forte
+- [x] User stories — Back-office / admin (4 stories, 34 pts)
+- [x] Priorisation MoSCoW pour chaque story (44 Must / 7 Should / 2 Could)
+- [x] Estimation Fibonacci (1, 3, 5, 8, 13, 20, 50, 100)
+- [x] Critères d'acceptation rédigés pour chaque story
+- [x] Dépendances inter-stories explicitées
+- [x] Sprint cible affecté pour chaque story
+- [x] Definition of Ready / Definition of Done documentées
+- [x] Export Excel à 3 onglets (Backlog, Synthèse Epics, Légende)
+- [x] **TOTAL : 53 stories / 444 points / 10 epics**
 
 ---
 
@@ -153,6 +160,8 @@
 | 2026-05-22 | Initialisation du dépôt git, mise en place de l'arborescence, lecture des documents de contexte |
 | 2026-05-22 | **Décisions de cadrage** : persona = femmes 25-40 urbaines, MVP = 6 mois, stratégie IA = hybride souveraine (APIs cloud non sensibles + open source self-hosté EU pour photos perso), essayage = compositing 2D au MVP / génératif en V1, différenciation = Confiance & RGPD-by-design |
 | 2026-05-22 | Note de cadrage v1 + cartographie des parties prenantes + RACI rédigés (branche `feat/note-cadrage`) |
+| 2026-05-22 | Note de cadrage mergée dans `main` |
+| 2026-05-22 | Backlog produit complet : 53 user stories, 10 epics, 444 points (branche `feat/backlog`). Format Fashion-Insta enrichi (xlsx) + version narrative (md) + script Python source de vérité |
 
 ---
 
