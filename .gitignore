@@ -40,3 +40,9 @@ npm-debug.log*
 # Fichiers source HTML OpenClassrooms (volumineux, non utiles pour le repo)
 884-mission*
 885-livrables*
+
+# HTML intermediaires de l'export PDF (regenerables via scripts/export_pdf.ps1)
+livrables/html/
+
+# Repertoires temporaires Edge (au cas ou ils ne seraient pas nettoyes)
+edge-p12-*/
