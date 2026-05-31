@@ -1,9 +1,14 @@
 """Génération du backlog Excel Fashion-Insta à partir de la source unique de vérité.
 
-Le backlog est défini ici en Python (data first), puis exporté en xlsx au format
-du template Fashion-Insta (Titre / En tant que / Je veux / Afin de / Pondération
-/ Données nécessaires) enrichi de colonnes utiles (ID, Epic, MoSCoW, Sprint
-cible, Critères d'acceptation, Dépendances).
+Le backlog est défini ici en Python (data first), puis exporté en xlsx.
+Les 6 colonnes du template fourni sont reprises à l'identique
+(Titre / En tant que / Je veux / Afin de / Pondération / Données nécessaires)
+et complétées par 3 colonnes utiles à la priorisation et au pilotage :
+MoSCoW, Sprint cible, Critères d'acceptation.
+
+Les champs id / epic / dependances restent définis dans le modèle de données
+(ils servent à ordonner les stories et à produire la synthèse par epic) mais ne
+sont pas rendus comme colonnes du backlog.
 
 Source de vérité narrative : docs/06-backlog-stories.md
 """
@@ -439,10 +444,11 @@ def build_workbook(output_path: Path) -> None:
     # --- Onglet 1 : Backlog (vue principale, format Fashion-Insta enrichi)
     sheet = wb.create_sheet("Backlog")
 
+    # 6 colonnes du template fourni (ordre identique) + 3 colonnes ajoutées
     headers = [
-        "ID", "Epic", "Titre", "En tant que", "Je veux...", "...afin de...",
-        "MoSCoW", "Pondération", "Sprint cible", "Données nécessaires",
-        "Critères d'acceptation", "Dépendances",
+        "Titre", "En tant que", "Je veux...", "...afin de...",
+        "Pondération", "Données nécessaires",
+        "MoSCoW", "Sprint cible", "Critères d'acceptation",
     ]
     sheet.append(headers)
 
@@ -467,27 +473,30 @@ def build_workbook(output_path: Path) -> None:
         "W": "95A5A6",
     }
 
+    # Index de colonnes (1-based) : 1 Titre | 2 En tant que | 3 Je veux | 4 afin de
+    # | 5 Pondération | 6 Données | 7 MoSCoW | 8 Sprint cible | 9 Critères
     for story in STORIES:
         row = [
-            story.id, story.epic, story.titre, story.en_tant_que, story.je_veux,
-            story.afin_de, story.moscow, story.ponderation, story.sprint,
-            story.donnees, story.criteres, story.dependances,
+            story.titre, story.en_tant_que, story.je_veux, story.afin_de,
+            story.ponderation, story.donnees,
+            story.moscow, story.sprint, story.criteres,
         ]
         sheet.append(row)
         r = sheet.max_row
         for col_idx in range(1, len(headers) + 1):
             sheet.cell(row=r, column=col_idx).alignment = wrap
             sheet.cell(row=r, column=col_idx).border = border
+        # Pondération centrée
+        sheet.cell(row=r, column=5).alignment = center
+        # MoSCoW : cellule colorée + centrée
         moscow_cell = sheet.cell(row=r, column=7)
         moscow_cell.fill = PatternFill("solid", fgColor=moscow_colors.get(story.moscow, "FFFFFF"))
         moscow_cell.font = Font(bold=True, color="FFFFFF")
         moscow_cell.alignment = center
+        # Sprint cible centré
         sheet.cell(row=r, column=8).alignment = center
-        sheet.cell(row=r, column=9).alignment = center
-        sheet.cell(row=r, column=1).alignment = center
-        sheet.cell(row=r, column=2).alignment = center
 
-    widths = [9, 6, 28, 22, 35, 30, 9, 10, 11, 30, 50, 22]
+    widths = [28, 22, 35, 30, 11, 30, 9, 12, 50]
     for i, w in enumerate(widths, start=1):
         sheet.column_dimensions[get_column_letter(i)].width = w
 
@@ -540,51 +549,6 @@ def build_workbook(output_path: Path) -> None:
     sum_widths = [8, 38, 11, 16, 8, 10, 9, 9]
     for i, w in enumerate(sum_widths, start=1):
         summary.column_dimensions[get_column_letter(i)].width = w
-
-    # --- Onglet 3 : Légende
-    legend = wb.create_sheet("Légende")
-    legend["A1"] = "Légende du backlog Fashion-Insta"
-    legend["A1"].font = Font(bold=True, size=14, color="2C3E50")
-    legend["A3"] = "Priorisation MoSCoW"
-    legend["A3"].font = Font(bold=True, size=12)
-    legend_rows = [
-        ("M", "Must Have", "Indispensable au MVP — non négociable"),
-        ("S", "Should Have", "Important, livrable en fin de MVP ou hotfix"),
-        ("C", "Could Have", "Nice-to-have, si capacité disponible"),
-        ("W", "Won't Have (this time)", "Hors MVP — roadmap V1+"),
-    ]
-    for i, (code, name, desc) in enumerate(legend_rows, start=4):
-        legend.cell(row=i, column=1, value=code).font = Font(bold=True, color="FFFFFF")
-        legend.cell(row=i, column=1).fill = PatternFill("solid", fgColor=moscow_colors[code])
-        legend.cell(row=i, column=1).alignment = center
-        legend.cell(row=i, column=2, value=name).font = Font(bold=True)
-        legend.cell(row=i, column=3, value=desc)
-
-    legend["A10"] = "Pondération (Fibonacci)"
-    legend["A10"].font = Font(bold=True, size=12)
-    fibo_rows = [
-        (1, "Trivial (config, label, lien)"),
-        (3, "Simple (formulaire / écran statique)"),
-        (5, "Standard (CRUD basique sans IA)"),
-        (8, "Standard avec logique métier"),
-        (13, "Complexe avec intégration externe ou IA"),
-        (20, "Grosse feature IA + UX riche"),
-        (50, "Composant majeur multi-écrans + IA"),
-        (100, "Epic entière (à découper)"),
-    ]
-    for i, (val, desc) in enumerate(fibo_rows, start=11):
-        legend.cell(row=i, column=1, value=val).font = Font(bold=True)
-        legend.cell(row=i, column=1).alignment = center
-        legend.cell(row=i, column=3, value=desc)
-
-    legend["A20"] = "Source de vérité narrative"
-    legend["A20"].font = Font(bold=True, size=12)
-    legend["A21"] = "docs/06-backlog-stories.md"
-    legend["A22"] = "Note de cadrage : docs/01-note-de-cadrage.md"
-    legend["A23"] = "Parties prenantes : docs/02-parties-prenantes.md"
-
-    for col_idx, w in enumerate([8, 28, 60], start=1):
-        legend.column_dimensions[get_column_letter(col_idx)].width = w
 
     wb.save(output_path)
     print(f"Backlog généré : {output_path}")

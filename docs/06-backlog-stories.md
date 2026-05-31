@@ -790,7 +790,9 @@ Chaque story respecte le canevas :
 
 ## Annexe — Export Excel
 
-Le backlog complet est également disponible au format Fashion-Insta enrichi dans [`livrables/backlog-fashion-insta.xlsx`](../livrables/backlog-fashion-insta.xlsx) (3 onglets : Backlog, Synthèse Epics, Légende).
+Le backlog complet est également disponible dans [`livrables/backlog-fashion-insta.xlsx`](../livrables/backlog-fashion-insta.xlsx) (2 onglets : Backlog, Synthèse Epics).
+
+L'onglet **Backlog** reprend les **6 colonnes du template fourni** à l'identique (Titre, En tant que, Je veux…, …afin de…, Pondération, Données nécessaires) et y ajoute **3 colonnes** utiles à la priorisation et au pilotage : **MoSCoW**, **Sprint cible**, **Critères d'acceptation**. Le présent document Markdown conserve, lui, le détail complet (epic, dépendances story par story) pour la lecture humaine.
 
 Pour régénérer le fichier Excel à partir de la source Python :
 
