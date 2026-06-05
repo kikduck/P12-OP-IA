@@ -8,13 +8,13 @@ automatiquement par le pipeline `scripts/export_pdf.ps1`.
 | Fichier | Description | Compétences |
 |---|---|---|
 | `00-dossier-complet.pdf` | **Dossier monolithique** regroupant tous les livrables avec TOC global. À remettre au mentor. | toutes |
-| `01-note-de-cadrage.pdf` | Note de cadrage (contexte, vision, persona, périmètre, KPI, stratégie souveraine, gouvernance) | C1, C2 |
-| `02-parties-prenantes.pdf` | Cartographie des parties prenantes + matrice Influence × Intérêt + RACI complet | C1, C2 |
-| `03-ressources.pdf` | Plan des ressources humaines, techniques, financières | C3 |
-| `04-ethique-rgpd.pdf` | Registre des traitements + 2 AIPD + charte éthique IA + AI Act | C1, C4 |
-| `05-planning-sprints.pdf` | Planning des 13 sprints + Gantt Mermaid + jalons + cérémonies | C5 |
-| `06-backlog-stories.pdf` | Backlog narratif (53 user stories sur 10 epics, 444 pts Fibonacci) | C2 |
-| `07-analyse-risques.pdf` | 36 risques + matrice Impact × Probabilité + top 5 + plan de monitoring | C1 |
+| `01-note-de-cadrage.pdf` | Note de cadrage POC (contexte, vision, persona, périmètre, objectifs, stratégie Azure UE, gouvernance) | C1, C2 |
+| `02-parties-prenantes.pdf` | Parties prenantes (équipe POC) + matrice Influence × Intérêt + RACI simplifié | C1, C2 |
+| `03-ressources.pdf` | Plan des ressources : RH au TJM, stack Azure (UE), budget par use case + rentabilité | C3 |
+| `04-ethique-rgpd.pdf` | Registre des 5 traitements + 2 AIPD + charte éthique IA + AI Act | C1, C4 |
+| `05-planning-sprints.pdf` | Planning POC (S0 + 6 sprints) + Gantt Mermaid + jalons + cérémonies | C5 |
+| `06-backlog-stories.pdf` | Backlog narratif (16 user stories sur 8 use cases, 136 pts Fibonacci) | C2 |
+| `07-analyse-risques.pdf` | 10 risques + matrice Impact × Probabilité + top 4 + plan de monitoring | C1 |
 
 > Les versions Excel complémentaires (backlog, risques, registre RGPD, budget) sont dans
 > le dossier parent `livrables/`.
@@ -41,7 +41,7 @@ Pré-requis :
 - **Microsoft Edge** installé (présent par défaut sur Windows 10/11)
 - Si Edge n'est pas au chemin standard, passer le paramètre `-Edge "chemin\msedge.exe"`
 
-Durée typique : ~15 secondes pour les 8 PDFs sur une machine récente.
+Durée typique : ~15 secondes pour les 7 PDFs + le dossier complet sur une machine récente.
 
 ## Sources
 

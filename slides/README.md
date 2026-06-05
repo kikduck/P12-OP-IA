@@ -45,19 +45,18 @@ Reveal.js intègre un mode d'export PDF natif via Chrome :
 
 Le fichier `livrables/soutenance-fashion-insta.pdf` peut être généré ainsi en fin de projet.
 
-## Structure des slides
+## Structure des slides (recadrage POC)
 
 1. Couverture
 2. Agenda
-3-9. Contexte, vision, périmètre, KPI, décision stratégique souveraine, parties prenantes
-10-12. **C2** — Backlog (chiffres + exemple US-028)
-13-16. **C1** — Risques (matrice, top 5, focus données personnelles)
-17-20. **C3** — Ressources (RH, technique, financier)
-21-23. **C4** — RGPD + AI Act + Charte éthique IA
-24-27. **C5** — Planning (jalons, sprints, cérémonies)
-28. Synthèse 5 compétences
-29. Risques résiduels + perspectives V1/V2
-30. Conclusion / Q&A
+3-8. Contexte, vision, périmètre POC, choix technique **Azure (région UE)**, objectifs SMART, parties prenantes
+9-11. **C2** — Backlog (8 use cases / 16 US / 136 pts + exemple US-08)
+12-14. **C1** — Risques (10 essentiels + focus données personnelles)
+15-19. **C3** — Ressources (TJM, stack Azure, budget par use case ~49 k€, rentabilité)
+20-22. **C4** — RGPD (5 traitements / 2 AIPD) + AI Act + charte éthique
+23-25. **C5** — Planning (S0 + 6 sprints, 5 jalons, cérémonies)
+26. Synthèse 5 compétences
+27. Conclusion / Q&A
 
 ## Durée cible
 
