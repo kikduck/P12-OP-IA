@@ -164,11 +164,16 @@ foreach ($livrable in $livrables) {
     [void]$combined.AppendLine("")
     [void]$combined.AppendLine('<div class="page-break"></div>')
     [void]$combined.AppendLine("")
-    [void]$combined.AppendLine((Get-Content -Raw -Path $mdPath))
+    # Lecture explicite en UTF-8 : sinon Windows PowerShell 5.1 lit en ANSI (Windows-1252)
+    # et corrompt les accents des fichiers Markdown encodes en UTF-8.
+    [void]$combined.AppendLine((Get-Content -Raw -Encoding UTF8 -Path $mdPath))
     [void]$combined.AppendLine("")
 }
 
-Set-Content -Path $concatPath -Value $combined.ToString() -Encoding UTF8
+# Ecriture en UTF-8 SANS BOM : un BOM en tete empeche pandoc de detecter le bloc YAML
+# initial et peut perturber l'encodage. Set-Content -Encoding UTF8 (PS 5.1) ajoute un BOM.
+$utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+[System.IO.File]::WriteAllText($concatPath, $combined.ToString(), $utf8NoBom)
 
 $bigHtml = Join-Path $htmlDir "00-dossier-complet.html"
 $bigPdf  = Join-Path $pdfDir  "00-dossier-complet.pdf"
