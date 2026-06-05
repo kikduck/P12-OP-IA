@@ -4,7 +4,7 @@ Ce registre suit la structure du modèle CNIL (registre-traitement-simplifie.ods
 fourni en ressources) mais est livré en xlsx pour faciliter le versioning et la
 génération programmatique.
 
-5 traitements documentés couvrant tout le périmètre fonctionnel du MVP.
+5 traitements documentés couvrant tout le périmètre fonctionnel du POC.
 
 Source narrative : docs/04-ethique-rgpd.md
 """
@@ -121,8 +121,8 @@ TRAITEMENTS: list[Traitement] = [
         destinataires=[
             Destinataire("Service Produit Fashion-Insta", "Service interne", "Habilitation RBAC stricte"),
             Destinataire("Service Sécurité Fashion-Insta", "Service interne", "Pour investigation incidents — log d'accès"),
-            Destinataire("Hébergeur OVHcloud", "Sous-traitant", "DPA signé, certification HDS visée, région FR"),
-            Destinataire("Service email transactionnel (Mailjet, Sendinblue ou auto-hébergé)", "Sous-traitant", "Localisation EU, DPA signé"),
+            Destinataire("Hébergeur Azure (région France Central)", "Sous-traitant", "DPA signé, données hébergées en UE"),
+            Destinataire("Service email transactionnel (localisé UE)", "Sous-traitant", "Localisation UE, DPA signé"),
         ],
         mesures_securite=[
             Mesure("Chiffrement at-rest", "Chiffrement", "AES-256 sur BDD + stockage objet"),
@@ -158,7 +158,7 @@ TRAITEMENTS: list[Traitement] = [
                    "**Durée paramétrable par l'utilisatrice (30j / 90j / 1 an / indéfini, défaut 90j)** — purge automatique au seuil. En cas d'inactivité prolongée, purge après 24 mois.",
                    sensible=True),
             Donnee("Embeddings (représentations vectorielles)",
-                   "Vecteurs de style extraits par modèles open source self-hostés (FashionCLIP, DINOv2) — non-réversibles vers l'image originale dans une mesure raisonnable",
+                   "Vecteurs de style extraits via Azure Machine Learning (modèles type FashionCLIP/DINOv2) — non-réversibles vers l'image originale dans une mesure raisonnable",
                    "Idem photos source — supprimés à la suppression de la photo"),
             Donnee("Métadonnées de garde-robe",
                    "Catégorie, sous-catégorie, couleur dominante, ajout date, tags utilisatrice",
@@ -168,14 +168,14 @@ TRAITEMENTS: list[Traitement] = [
                    "13 mois (pour analyse drift et reproductibilité audit)"),
         ],
         destinataires=[
-            Destinataire("Service IA Fashion-Insta (interne)", "Service interne", "DS junior + Lead Backend — habilitation RBAC, logs d'accès photos uniquement sur justification"),
-            Destinataire("Sous-traitant DS (cabinet français)", "Sous-traitant", "DPA + clause de non-recopie + travail uniquement sur infra Fashion-Insta — pas de transfert vers leur infra"),
-            Destinataire("Hébergeur OVHcloud (région FR)", "Sous-traitant", "DPA + certification SecNumCloud visée"),
+            Destinataire("Service IA Fashion-Insta (interne)", "Service interne", "DS junior + développeur — habilitation RBAC, logs d'accès photos uniquement sur justification"),
+            Destinataire("Sous-traitant DS (cabinet français)", "Sous-traitant", "DPA + clause de non-recopie + travail uniquement sur l'environnement Azure de Fashion-Insta"),
+            Destinataire("Hébergeur Azure (région France Central)", "Sous-traitant", "DPA, données hébergées en UE"),
         ],
         mesures_securite=[
-            Mesure("Chiffrement at-rest AES-256", "Chiffrement", "Photos stockées chiffrées dans object storage OVH"),
+            Mesure("Chiffrement at-rest AES-256", "Chiffrement", "Photos stockées chiffrées dans Azure Blob Storage"),
             Mesure("Chiffrement in-transit TLS 1.3", "Chiffrement", "Aucune photo en clair sur le réseau"),
-            Mesure("Inférence souveraine 100% EU", "Souveraineté", "Modèles SAM/FashionCLIP self-hostés sur GPU OVH France — JAMAIS d'envoi à Big Tech US"),
+            Mesure("Inférence en région UE", "Localisation", "Modèles exécutés sur Azure Machine Learning en région France Central (UE)"),
             Mesure("Aucune donnée de production en dev/preprod", "Isolation", "Données synthétiques pour les tests"),
             Mesure("Contrôle d'accès strict avec log", "Contrôle d'accès", "Accès photo brute = action loguée + justifiée pour audit"),
             Mesure("Suppression des embeddings au retrait du consentement", "Effacement", "Job de purge déclenché par opt-out"),
@@ -194,7 +194,7 @@ TRAITEMENTS: list[Traitement] = [
         finalite_principale="Permettre à l'utilisatrice de visualiser un vêtement recommandé superposé sur sa photo (selfie) avant achat",
         sous_finalites=[
             "Acquisition de la photo selfie utilisatrice (corps entier)",
-            "Segmentation du corps (modèle SAM self-hosté EU)",
+            "Segmentation du corps (modèle exécuté sur Azure ML, région UE)",
             "Compositing 2D du vêtement sur la silhouette (warping TPS + blending)",
             "Variation couleur du vêtement (color transfer)",
             "Sauvegarde locale optionnelle du rendu (côté appareil utilisateur)",
@@ -215,12 +215,12 @@ TRAITEMENTS: list[Traitement] = [
         ],
         destinataires=[
             Destinataire("Service IA Fashion-Insta", "Service interne", "RBAC strict, log d'accès aux selfies"),
-            Destinataire("Hébergeur OVHcloud (région FR)", "Sous-traitant", "DPA + SecNumCloud visée"),
+            Destinataire("Hébergeur Azure (région France Central)", "Sous-traitant", "DPA, données hébergées en UE"),
         ],
         mesures_securite=[
-            Mesure("Chiffrement at-rest AES-256", "Chiffrement", "Selfies dans compartiment dédié, clé par utilisatrice envisageable"),
+            Mesure("Chiffrement at-rest AES-256", "Chiffrement", "Selfies dans un conteneur dédié (Azure Blob Storage)"),
             Mesure("Chiffrement in-transit TLS 1.3", "Chiffrement", ""),
-            Mesure("Inférence souveraine EU (GPU OVH)", "Souveraineté", "Aucun envoi du selfie hors UE"),
+            Mesure("Inférence en région UE", "Localisation", "Azure Machine Learning, région France Central — aucun envoi du selfie hors UE"),
             Mesure("Sauvegarde locale par défaut", "Minimisation", "Le rendu reste sur l'appareil ; le serveur ne conserve pas"),
             Mesure("Watermark discret sur les rendus", "Provenance", "Identifie l'origine Fashion-Insta"),
             Mesure("Audit annuel du pipeline", "Gouvernance", "Vérification absence de fuite"),
@@ -258,8 +258,8 @@ TRAITEMENTS: list[Traitement] = [
         destinataires=[
             Destinataire("Service IA Fashion-Insta", "Service interne", "RBAC"),
             Destinataire("Service Marketing (données agrégées anonymisées uniquement)", "Service interne", "Aucune donnée individuelle"),
-            Destinataire("Hébergeur OVHcloud", "Sous-traitant", "DPA"),
-            Destinataire("Algolia (recherche catalogue)", "Sous-traitant", "DPA, localisation EU, données catalogue uniquement (pas de profil utilisatrice transmis)"),
+            Destinataire("Hébergeur Azure (région France Central)", "Sous-traitant", "DPA, données hébergées en UE"),
+            Destinataire("Azure AI Search (recherche catalogue)", "Sous-traitant", "Région UE, données catalogue uniquement (pas de profil utilisatrice transmis)"),
         ],
         mesures_securite=[
             Mesure("Chiffrement at-rest AES-256", "Chiffrement", "PostgreSQL chiffré"),
@@ -475,7 +475,7 @@ def write_traitement_sheet(wb: Workbook, traitement: Traitement) -> None:
     # Transferts hors UE
     r = write_section_header(r, "8. Transferts hors Union Européenne")
     if not traitement.transferts_hors_ue:
-        sheet.cell(row=r, column=1, value="AUCUN — toutes les données restent dans l'Union Européenne (cloud souverain OVHcloud / Scaleway, sous-traitants EU uniquement)")
+        sheet.cell(row=r, column=1, value="AUCUN — toutes les données restent dans l'Union Européenne (Azure région France Central, sous-traitants EU uniquement)")
         sheet.merge_cells(start_row=r, start_column=1, end_row=r, end_column=4)
         c = sheet.cell(row=r, column=1)
         c.fill = PatternFill("solid", fgColor="A9DFBF")
