@@ -1,7 +1,13 @@
-"""Génération du fichier Excel budget Fashion-Insta (vue de pilotage).
+"""Génération du fichier Excel budget Fashion-Insta (POC).
 
-Synthèse chiffrée pour le COPIL/sponsor à partir des données du document
-docs/03-ressources.md (source narrative).
+Vue de pilotage chiffrée par use case (méthode TJM + Azure), à partir des
+données du document docs/03-ressources.md (source narrative).
+
+Onglets produits :
+  1. Synthèse budget (MUST / options / maintenance / total an 1)
+  2. Détail RH (jours-homme x TJM par use case)
+  3. Détail Azure (services, coût mensuel, durée POC)
+  4. Rentabilité (panier moyen x taux de conversion -> seuil)
 """
 
 from __future__ import annotations
@@ -16,11 +22,56 @@ HEADER_FILL = PatternFill("solid", fgColor="2C3E50")
 HEADER_FONT = Font(bold=True, color="FFFFFF", size=11)
 TOTAL_FILL = PatternFill("solid", fgColor="ECF0F1")
 HIGHLIGHT_FILL = PatternFill("solid", fgColor="FCF3CF")
+MUST_FILL = PatternFill("solid", fgColor="D5F5E3")
 THIN = Side(border_style="thin", color="999999")
 BORDER = Border(left=THIN, right=THIN, top=THIN, bottom=THIN)
 CENTER = Alignment(horizontal="center", vertical="center", wrap_text=True)
 LEFT_WRAP = Alignment(horizontal="left", vertical="center", wrap_text=True)
 RIGHT = Alignment(horizontal="right", vertical="center")
+
+# --- TJM (€ HT / jour) ---
+TJM = {
+    "PO": 600,
+    "DS": 400,          # Data Scientist junior
+    "IA": 800,          # Sous-traitant Data Scientist senior
+    "DEV": 450,
+    "UX": 450,
+    "DPO": 600,
+}
+
+# --- Use cases : (libellé, priorité, {profil: jours}) ---
+USE_CASES = [
+    ("UC1 — Compte & connexion", "MUST", {"DEV": 6, "PO": 1}),
+    ("UC2 — Profil & préférences", "MUST", {"DEV": 5, "UX": 2}),
+    ("UC3 — Garde-robe + recommandation + essayage 2D (cœur IA)", "MUST",
+     {"DS": 18, "IA": 12, "DEV": 12, "UX": 4}),
+    ("UC4 — Recommandation par préférences / tendances", "MUST", {"DS": 6, "DEV": 4}),
+    ("UC5 — Gestion des données personnelles (RGPD socle)", "MUST", {"DEV": 5, "DPO": 2}),
+    ("Transverse (gestion projet, archi, intégration, déploiement)", "MUST",
+     {"PO": 10, "DEV": 4, "UX": 3}),
+    ("UC6 — Avis / feedback", "Should", {"DEV": 4}),
+    ("UC7 — Tunnel d'achat + paiement", "Should", {"DEV": 12}),
+    ("UC8 — Back-office & RGPD avancée", "Could", {"DEV": 6}),
+]
+
+# --- Azure (service, coût mensuel €, mois) ; coût ponctuel via mois=None ---
+AZURE_MUST = [
+    ("App Service / Container Apps", 90, 3),
+    ("PostgreSQL Flexible (B-series)", 60, 3),
+    ("Blob Storage (photos chiffrées)", 30, 3),
+    ("Azure AI Vision / Custom Vision", 120, 3),
+    ("Azure ML — compute GPU essayage 2D (à la demande)", 500, None),
+    ("Key Vault + Application Insights", 40, 3),
+]
+AZURE_OPTIONS_EXTRA = 400  # part Azure additionnelle pour les options
+
+MAINTENANCE_RATE = 0.20
+
+# --- Rentabilité ---
+MAU = 10_000
+AOV = 70          # panier moyen €
+MARGE = 0.40      # marge commerciale nette
+CONVERSIONS = [0.020, 0.025, 0.030]
 
 
 def style_header(cell):
@@ -39,204 +90,180 @@ def style_cell(cell, alignment=LEFT_WRAP, fill=None, bold=False):
         cell.font = Font(bold=True)
 
 
+def uc_cost(profils: dict) -> int:
+    return sum(TJM[p] * j for p, j in profils.items())
+
+
+def azure_total(items) -> int:
+    total = 0
+    for _, mensuel, mois in items:
+        total += mensuel * (mois if mois else 1)
+    return total
+
+
 def build_budget_workbook(output_path: Path) -> None:
     wb = Workbook()
     wb.remove(wb.active)
 
-    # === Onglet 1 : Synthèse budget ===
+    rh_must = sum(uc_cost(p) for _, prio, p in USE_CASES if prio == "MUST")
+    rh_opt = sum(uc_cost(p) for _, prio, p in USE_CASES if prio != "MUST")
+    az_must = azure_total(AZURE_MUST)
+    az_opt = AZURE_OPTIONS_EXTRA
+
+    build_must = rh_must + az_must
+    build_full = build_must + rh_opt + az_opt
+    maint_must = round(build_must * MAINTENANCE_RATE)
+    maint_full = round(build_full * MAINTENANCE_RATE)
+
+    # === Onglet 1 : Synthèse ===
     syn = wb.create_sheet("Synthèse budget")
-    syn["A1"] = "Synthèse budgétaire — Fashion-Insta Mobile"
+    syn["A1"] = "Synthèse budgétaire — Fashion-Insta (POC)"
     syn["A1"].font = Font(bold=True, size=16, color="2C3E50")
-    syn.merge_cells("A1:D1")
+    syn.merge_cells("A1:C1")
 
-    headers = ["Poste", "MVP 6 mois (k€)", "Run 6 mois post-MVP (k€)", "Total annuel (k€)"]
     syn.append([])
-    syn.append(headers)
-    header_row = syn.max_row
-    for col in range(1, len(headers) + 1):
-        style_header(syn.cell(row=header_row, column=col))
+    syn.append(["Poste", "Détail", "Montant (€)"])
+    for col in range(1, 4):
+        style_header(syn.cell(row=syn.max_row, column=col))
 
-    items = [
-        ("Ressources humaines internes (chargées)", 217, 200, 417),
-        ("Sous-traitance IA", 100, 40, 140),
-        ("Infrastructure cloud souveraine", 50, 58, 108),
-        ("Licences & SaaS", 10, 14, 24),
-        ("Sécurité & conformité (audits, pentests, bug bounty)", 32, 15, 47),
-        ("Bêta-tests utilisatrices", 5, 3, 8),
-        ("Provision aléas (10 %)", 41, 35, 76),
+    rows = [
+        ("Ressources humaines — MUST", "use cases UC1-UC5 + transverse", rh_must, MUST_FILL),
+        ("Azure — MUST", "POC ~3 mois, région France Central", az_must, MUST_FILL),
+        ("BUILD MUST", "", build_must, TOTAL_FILL),
+        ("Ressources humaines — options", "UC6, UC7, UC8 (Should/Could)", rh_opt, None),
+        ("Azure — options", "part additionnelle", az_opt, None),
+        ("BUILD COMPLET (MUST + options)", "", build_full, TOTAL_FILL),
+        ("Maintenance MUST (20 %/an)", "provision annuelle", maint_must, None),
+        ("Maintenance complète (20 %/an)", "provision annuelle", maint_full, None),
+        ("COÛT TOTAL AN 1 — POC MUST", "build MUST + maintenance", build_must + maint_must, HIGHLIGHT_FILL),
+        ("COÛT TOTAL AN 1 — POC COMPLET", "build complet + maintenance", build_full + maint_full, HIGHLIGHT_FILL),
     ]
-    for poste, mvp, run, total in items:
-        syn.append([poste, mvp, run, total])
+    for poste, detail, montant, fill in rows:
+        syn.append([poste, detail, montant])
         r = syn.max_row
-        style_cell(syn.cell(row=r, column=1), alignment=LEFT_WRAP)
-        for col in (2, 3, 4):
-            style_cell(syn.cell(row=r, column=col), alignment=RIGHT)
+        bold = fill in (TOTAL_FILL, HIGHLIGHT_FILL)
+        style_cell(syn.cell(row=r, column=1), LEFT_WRAP, fill, bold)
+        style_cell(syn.cell(row=r, column=2), LEFT_WRAP, fill)
+        style_cell(syn.cell(row=r, column=3), RIGHT, fill, bold)
 
-    syn.append(["TOTAL Build & Run (hors marketing)",
-                sum(i[1] for i in items),
-                sum(i[2] for i in items),
-                sum(i[3] for i in items)])
-    r = syn.max_row
-    for col in range(1, 5):
-        style_cell(syn.cell(row=r, column=col),
-                   alignment=LEFT_WRAP if col == 1 else RIGHT,
-                   fill=TOTAL_FILL, bold=True)
-
-    syn.append([])
-    syn.append(["Marketing & acquisition (Direction Marketing)", "—", 250, 250])
-    r = syn.max_row
-    for col in range(1, 5):
-        style_cell(syn.cell(row=r, column=col),
-                   alignment=LEFT_WRAP if col == 1 else RIGHT,
-                   fill=HIGHLIGHT_FILL)
-
-    widths = [55, 18, 25, 20]
-    for i, w in enumerate(widths, start=1):
+    for i, w in enumerate([40, 38, 16], start=1):
         syn.column_dimensions[get_column_letter(i)].width = w
 
-    # === Onglet 2 : Détail RH ===
-    rh = wb.create_sheet("Détail RH")
-    rh["A1"] = "Détail des ressources humaines — Budget MVP (6 mois)"
+    # === Onglet 2 : Détail RH par use case ===
+    rh = wb.create_sheet("Détail RH par use case")
+    rh["A1"] = "Détail RH — jours-homme × TJM"
     rh["A1"].font = Font(bold=True, size=14, color="2C3E50")
-    rh.merge_cells("A1:F1")
+    rh.merge_cells("A1:D1")
 
-    rh_headers = ["Rôle", "Salaire annuel brut (€)", "Chargé ×1,45 (€)",
-                  "ETP MVP", "Durée MVP (an)", "Coût MVP (€)"]
     rh.append([])
-    rh.append(rh_headers)
-    for col in range(1, len(rh_headers) + 1):
+    rh.append(["TJM (€ HT/jour)", "", "", ""])
+    rh.append(["Chef de projet/PO", TJM["PO"], "Data Scientist junior", TJM["DS"]])
+    rh.append(["Sous-traitant IA senior", TJM["IA"], "Développeur", TJM["DEV"]])
+    rh.append(["UX/UI", TJM["UX"], "DPO (conseil)", TJM["DPO"]])
+    rh.append([])
+
+    rh.append(["Use case", "Priorité", "Détail (jours × TJM)", "Coût RH (€)"])
+    for col in range(1, 5):
         style_header(rh.cell(row=rh.max_row, column=col))
 
-    rh_items = [
-        ("Chef de projet IA", 70000, 101500, 1.0, 0.5),
-        ("Data Scientist junior", 45000, 65250, 1.0, 0.5),
-        ("Lead Backend", 70000, 101500, 1.0, 0.5),
-        ("Dev Backend", 55000, 79750, 1.0, 0.5),
-        ("Lead Mobile", 65000, 94250, 0.7, 0.5),
-        ("Dev Mobile (équivalent ×2 partagés)", 55000, 79750, 1.3, 0.5),
-        ("UX/UI Designer", 50000, 72500, 0.7, 0.5),
-        ("DevOps / SRE", 60000, 87000, 0.5, 0.5),
-        ("DPO (mutualisé)", 80000, 116000, 0.2, 0.5),
-        ("RSSI (mutualisé)", 85000, 123250, 0.1, 0.5),
-        ("Juridique (mutualisé)", 65000, 94250, 0.1, 0.5),
-    ]
-    total_etp = 0.0
-    total_cost = 0.0
-    for role, salaire, charge, etp, duree in rh_items:
-        cost = charge * etp * duree
-        total_etp += etp
-        total_cost += cost
-        rh.append([role, salaire, charge, etp, duree, round(cost)])
+    for libelle, prio, profils in USE_CASES:
+        detail = " ; ".join(f"{p} {j}j" for p, j in profils.items())
+        cost = uc_cost(profils)
+        rh.append([libelle, prio, detail, cost])
         r = rh.max_row
-        style_cell(rh.cell(row=r, column=1), alignment=LEFT_WRAP)
-        for col in range(2, 7):
-            style_cell(rh.cell(row=r, column=col), alignment=RIGHT)
+        fill = MUST_FILL if prio == "MUST" else None
+        style_cell(rh.cell(row=r, column=1), LEFT_WRAP, fill)
+        style_cell(rh.cell(row=r, column=2), CENTER, fill)
+        style_cell(rh.cell(row=r, column=3), LEFT_WRAP, fill)
+        style_cell(rh.cell(row=r, column=4), RIGHT, fill)
 
-    rh.append(["TOTAL", "", "", round(total_etp, 1), "", round(total_cost)])
-    r = rh.max_row
-    for col in range(1, 7):
-        style_cell(rh.cell(row=r, column=col),
-                   alignment=LEFT_WRAP if col == 1 else RIGHT,
-                   fill=TOTAL_FILL, bold=True)
+    rh.append(["TOTAL RH MUST", "", "", rh_must])
+    for col in range(1, 5):
+        style_cell(rh.cell(row=rh.max_row, column=col),
+                   RIGHT if col == 4 else LEFT_WRAP, TOTAL_FILL, True)
+    rh.append(["TOTAL RH options", "", "", rh_opt])
+    for col in range(1, 5):
+        style_cell(rh.cell(row=rh.max_row, column=col),
+                   RIGHT if col == 4 else LEFT_WRAP, TOTAL_FILL, True)
 
-    rh.append([])
-    rh.append(["Note", "Coût brut chargé avant mutualisation effective", "", "", "", ""])
-    rh.append(["Coût réel facturé au projet (après mutualisation DPO/RSSI/Juridique)",
-               "", "", "", "", 217000])
-    r = rh.max_row
-    rh.cell(row=r, column=6).fill = HIGHLIGHT_FILL
-    rh.cell(row=r, column=6).font = Font(bold=True)
-
-    rh_widths = [45, 22, 22, 12, 18, 18]
-    for i, w in enumerate(rh_widths, start=1):
+    for i, w in enumerate([52, 12, 38, 16], start=1):
         rh.column_dimensions[get_column_letter(i)].width = w
 
-    # === Onglet 3 : Détail infra ===
-    infra = wb.create_sheet("Détail infrastructure")
-    infra["A1"] = "Détail infrastructure cloud souveraine — Budget MVP (6 mois)"
-    infra["A1"].font = Font(bold=True, size=14, color="2C3E50")
-    infra.merge_cells("A1:D1")
+    # === Onglet 3 : Détail Azure ===
+    az = wb.create_sheet("Détail Azure")
+    az["A1"] = "Détail Azure — région France Central (UE), POC ~3 mois"
+    az["A1"].font = Font(bold=True, size=14, color="2C3E50")
+    az.merge_cells("A1:D1")
 
-    infra_headers = ["Brique", "Coût mensuel (€)", "Mois", "Total MVP (€)"]
-    infra.append([])
-    infra.append(infra_headers)
-    for col in range(1, len(infra_headers) + 1):
-        style_header(infra.cell(row=infra.max_row, column=col))
-
-    infra_items = [
-        ("GPU OVH (1× H100 + 1× L40S inférence)", 6500, 6),
-        ("Compute CPU Kubernetes (3-5 nodes)", 800, 6),
-        ("Stockage objet (photos chiffrées) + PostgreSQL + Redis", 600, 6),
-        ("CDN + WAF (Cloudflare EU)", 400, 6),
-        ("Monitoring (Grafana + Loki + Sentry)", 250, 6),
-        ("Backup Scaleway C14 (off-site)", 150, 6),
-    ]
-    total_infra = 0
-    for brique, mois, n in infra_items:
-        cost = mois * n
-        total_infra += cost
-        infra.append([brique, mois, n, cost])
-        r = infra.max_row
-        style_cell(infra.cell(row=r, column=1), alignment=LEFT_WRAP)
-        for col in (2, 3, 4):
-            style_cell(infra.cell(row=r, column=col), alignment=RIGHT)
-
-    infra.append(["TOTAL infrastructure MVP", "", "", total_infra])
-    r = infra.max_row
+    az.append([])
+    az.append(["Service", "Coût mensuel (€)", "Mois", "Total (€)"])
     for col in range(1, 5):
-        style_cell(infra.cell(row=r, column=col),
-                   alignment=LEFT_WRAP if col == 1 else RIGHT,
-                   fill=TOTAL_FILL, bold=True)
+        style_header(az.cell(row=az.max_row, column=col))
 
-    infra_widths = [55, 20, 10, 18]
-    for i, w in enumerate(infra_widths, start=1):
-        infra.column_dimensions[get_column_letter(i)].width = w
+    for service, mensuel, mois in AZURE_MUST:
+        total = mensuel * (mois if mois else 1)
+        az.append([service, mensuel, mois if mois else "ponctuel", total])
+        r = az.max_row
+        style_cell(az.cell(row=r, column=1), LEFT_WRAP)
+        for col in (2, 3, 4):
+            style_cell(az.cell(row=r, column=col), RIGHT)
 
-    # === Onglet 4 : Comparaison scénarios ===
-    comp = wb.create_sheet("Scénarios cloud")
-    comp["A1"] = "Comparaison scénarios cloud — Coût annuel (k€)"
-    comp["A1"].font = Font(bold=True, size=14, color="2C3E50")
-    comp.merge_cells("A1:D1")
+    az.append(["TOTAL Azure MUST", "", "", az_must])
+    for col in range(1, 5):
+        style_cell(az.cell(row=az.max_row, column=col),
+                   RIGHT if col == 4 else LEFT_WRAP, TOTAL_FILL, True)
 
-    comp_headers = ["Scénario", "Coût annuel (k€)", "Différenciation RGPD", "Risque Cloud Act"]
-    comp.append([])
-    comp.append(comp_headers)
-    for col in range(1, len(comp_headers) + 1):
-        style_header(comp.cell(row=comp.max_row, column=col))
+    for i, w in enumerate([48, 18, 12, 16], start=1):
+        az.column_dimensions[get_column_letter(i)].width = w
 
-    comp_items = [
-        ("CHOIX RETENU : hybride souverain (OVH + APIs EU)", 837, "Forte", "Nul"),
-        ("Hyperscaler US (AWS / GCP / Azure)", 610, "Affaiblie", "Présent"),
-        ("100 % SaaS US (Big Tech)", 480, "Détruite", "Présent"),
-    ]
-    for scenario, cost, diff, cloud_act in comp_items:
-        comp.append([scenario, cost, diff, cloud_act])
-        r = comp.max_row
-        if "CHOIX RETENU" in scenario:
-            for col in range(1, 5):
-                style_cell(comp.cell(row=r, column=col),
-                           alignment=LEFT_WRAP if col == 1 else CENTER,
-                           fill=HIGHLIGHT_FILL, bold=True)
-        else:
-            for col in range(1, 5):
-                style_cell(comp.cell(row=r, column=col),
-                           alignment=LEFT_WRAP if col == 1 else CENTER)
+    # === Onglet 4 : Rentabilité ===
+    re = wb.create_sheet("Rentabilité")
+    re["A1"] = "Étude de rentabilité — panier moyen × taux de conversion"
+    re["A1"].font = Font(bold=True, size=14, color="2C3E50")
+    re.merge_cells("A1:E1")
 
-    comp.append([])
-    comp.append(["Note : le surcoût de la souveraineté (+25 % vs AWS) est l'investissement explicite dans la différenciation 'Confiance & RGPD-by-design'.", "", "", ""])
-    comp.cell(row=comp.max_row, column=1).font = Font(italic=True)
-    comp.merge_cells(start_row=comp.max_row, start_column=1,
-                     end_row=comp.max_row, end_column=4)
+    re.append([])
+    re.append(["Hypothèse", "Valeur"])
+    for col in (1, 2):
+        style_header(re.cell(row=re.max_row, column=col))
+    for label, val in [
+        ("Utilisateurs actifs mensuels", MAU),
+        ("Panier moyen (AOV)", f"{AOV} €"),
+        ("Marge commerciale nette", f"{int(MARGE*100)} %"),
+        ("Coût total an 1 (POC MUST)", f"{build_must + maint_must} €"),
+    ]:
+        re.append([label, val])
+        style_cell(re.cell(row=re.max_row, column=1), LEFT_WRAP)
+        style_cell(re.cell(row=re.max_row, column=2), RIGHT)
 
-    comp_widths = [50, 18, 22, 18]
-    for i, w in enumerate(comp_widths, start=1):
-        comp.column_dimensions[get_column_letter(i)].width = w
+    re.append([])
+    re.append(["Taux de conversion", "Commandes/mois", "CA add./mois (€)",
+               "Marge/mois (€)", "Seuil de rentabilité (mois)"])
+    for col in range(1, 6):
+        style_header(re.cell(row=re.max_row, column=col))
+
+    cout_an1 = build_must + maint_must
+    for conv in CONVERSIONS:
+        cmd = round(MAU * conv)
+        ca = cmd * AOV
+        marge = ca * MARGE
+        seuil = round(cout_an1 / marge, 1)
+        re.append([f"{conv*100:.1f} %", cmd, ca, round(marge), seuil])
+        r = re.max_row
+        fill = HIGHLIGHT_FILL if abs(conv - 0.025) < 1e-9 else None
+        style_cell(re.cell(row=r, column=1), CENTER, fill, fill is not None)
+        for col in (2, 3, 4, 5):
+            style_cell(re.cell(row=r, column=col), RIGHT, fill, fill is not None)
+
+    for i, w in enumerate([20, 18, 20, 18, 26], start=1):
+        re.column_dimensions[get_column_letter(i)].width = w
 
     wb.save(output_path)
-    print(f"Budget généré : {output_path}")
-    print(f"Total MVP   : {sum(i[1] for i in items)} k€")
-    print(f"Total run   : {sum(i[2] for i in items)} k€")
-    print(f"Total annuel : {sum(i[3] for i in items)} k€")
+    print(f"Budget POC généré : {output_path}")
+    print(f"  Build MUST    : {build_must} €  (RH {rh_must} + Azure {az_must})")
+    print(f"  Build complet : {build_full} €")
+    print(f"  Maintenance MUST/an : {maint_must} €")
+    print(f"  Coût total an 1 (MUST) : {build_must + maint_must} €")
 
 
 if __name__ == "__main__":

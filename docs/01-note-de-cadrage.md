@@ -1,18 +1,20 @@
-# Note de cadrage — Projet Fashion-Insta
+# Note de cadrage — Projet Fashion-Insta (POC)
 
 > **Projet** : Application mobile de recommandation vestimentaire propulsée par l'IA
+> **Nature** : **Proof of Concept (POC)** — durée ~3 mois
 > **Sponsor** : Direction Générale du groupe Fashion-Insta
 > **Chef de projet** : Kilian Matignon (AI Engineer)
-> **Version** : 1.0 — 2026-05-22
-> **Statut** : Validé pour démarrage du projet
+> **Version** : 2.0 — recadrage POC
 
 ---
 
 ## Synthèse exécutive
 
-Fashion-Insta lance une **application mobile** qui combine **Computer Vision** et **moteurs de recommandation** pour proposer aux clientes des vêtements adaptés à leur garde-robe et à leurs goûts. La proposition de valeur repose sur trois piliers : (1) **recommandation personnalisée** à partir des photos de la garde-robe de l'utilisatrice, (2) **essayage virtuel 2D** permettant de visualiser un vêtement sur soi avant achat, (3) **confiance RGPD-by-design** comme axe de différenciation face à la concurrence.
+Fashion-Insta souhaite une **application mobile** qui combine **Computer Vision** et **recommandation** pour proposer aux clientes des vêtements adaptés à leur garde-robe et à leurs goûts.
 
-Le MVP est planifié sur **6 mois** avec une approche IA **hybride souveraine** : APIs cloud pour les traitements non sensibles, modèles open source self-hostés en Union Européenne pour tout ce qui touche aux données personnelles (photos). Le projet vise une mise en production de la V1 en **Q4 2026**, avant le lancement annoncé du concurrent direct.
+Cette note cadre un **POC** dont l'objectif est de **démontrer la faisabilité et la valeur** des briques IA clés — recommandation à partir de la garde-robe photographiée et **essayage virtuel 2D** — tout en respectant le **RGPD** (les photos sont des données personnelles).
+
+Le POC s'appuie sur les services **Microsoft Azure** déployés en **région France Central (UE)** : mise en route rapide, coût maîtrisé à l'usage, et données hébergées en Union Européenne (argument RGPD réaliste). Un **concurrent direct** prépare une application similaire : le **time-to-market** est un enjeu fort.
 
 ---
 
@@ -20,255 +22,186 @@ Le MVP est planifié sur **6 mois** avec une approche IA **hybride souveraine** 
 
 ### 1.1 Contexte marché
 
-Le secteur de la **mode en ligne** poursuit sa croissance (+8 % par an en France) avec un déplacement marqué vers le **m-commerce** (mobile-first). Les acteurs historiques font face à une attente forte de **personnalisation** et de **services à valeur ajoutée** au-delà du simple catalogue. L'**IA générative et la Computer Vision** sont identifiées comme des leviers majeurs : essayage virtuel, conseil styliste personnalisé, anti-retour (un vêtement bien recommandé est moins souvent retourné, ce qui a un impact direct sur la marge et l'empreinte logistique).
+Le secteur de la **mode en ligne** poursuit sa croissance avec un déplacement vers le **m-commerce**. Les clientes attendent davantage de **personnalisation** et de services à valeur ajoutée (essayage virtuel, conseil). Une bonne recommandation réduit aussi les **retours produits**, ce qui a un impact direct sur la marge.
 
 ### 1.2 Contexte interne — Fashion-Insta
 
-Fashion-Insta est un **groupe de mode multimarque** disposant :
-- d'un catalogue produit important multi-marques,
-- d'une base clients fidélisée,
-- d'une équipe IT structurée mais sollicitée par d'autres projets en parallèle (notamment une autre application mobile en cours),
-- d'un **Data Scientist junior** récemment recruté, qui s'appuiera sur un **sous-traitant IA expérimenté** pour les briques techniques pointues.
+Fashion-Insta est un groupe de mode multimarque disposant d'un catalogue important et d'une base clients fidélisée. Côté équipe :
+
+- un **Data Scientist junior** récemment recruté,
+- qui s'appuie sur un **sous-traitant IA expérimenté** pour les briques techniques pointues,
+- une équipe mobile **partagée** avec un autre projet en cours.
 
 ### 1.3 Pression concurrentielle
 
-Un **concurrent direct** prépare une application similaire. Le **time-to-market** est donc un facteur de succès critique : être le premier à proposer ces services confère un avantage en termes de notoriété, d'acquisition d'utilisatrices et de stock d'apprentissage pour les modèles IA (effet boule de neige des données).
+Un **concurrent direct** prépare une application similaire. Être le premier à proposer ces services est un avantage (notoriété, acquisition, données d'apprentissage).
 
 ### 1.4 Enjeu éthique & légal
 
-Les images personnelles (selfies, garde-robe) sont des **données personnelles sensibles**. La conformité **RGPD** et la prise en compte précoce de l'**AI Act européen** ne sont pas optionnelles : elles conditionnent la confiance des utilisatrices et donc l'adoption.
+Les photos (garde-robe, selfies) sont des **données personnelles**. La conformité **RGPD** et la prise en compte de l'**AI Act** conditionnent la confiance des utilisatrices et donc l'adoption.
 
 ---
 
 ## 2. Vision produit
 
-> **Fashion-Insta Mobile aide chaque cliente à composer la tenue qui lui ressemble, à partir de ce qu'elle possède déjà et de ce qu'elle aime, en respectant sa vie privée.**
-
-### Proposition de valeur
+> **Aider chaque cliente à composer la tenue qui lui ressemble, à partir de ce qu'elle possède déjà et de ce qu'elle aime, en respectant sa vie privée.**
 
 | Pour qui | Quoi | Comment | Différence |
 |---|---|---|---|
-| Femmes 25-40 ans, urbaines, fashion-conscious | Une app mobile qui recommande des vêtements personnalisés et permet de les "essayer" virtuellement | À partir des photos de leur garde-robe et de leurs préférences, via une IA RGPD-by-design | Confiance et souveraineté des données : leurs photos ne quittent pas l'UE et ne sont jamais envoyées à des Big Tech |
+| Femmes 25-40 ans, urbaines, sensibles à la mode | Une app qui recommande des vêtements personnalisés et permet de les « essayer » virtuellement | À partir des photos de leur garde-robe et de leurs préférences | Recommandation utile **+ RGPD-by-design** (données hébergées en UE) |
 
 ---
 
-## 3. Personas
-
-### 3.1 Persona principal — Léa, 32 ans
+## 3. Persona principal — Léa, 32 ans
 
 | Caractéristique | Détail |
 |---|---|
-| Profil | Cadre dans une grande ville française, célibataire, vit en couple |
-| Revenu | 45–60 k€/an |
-| Habitudes shopping | 70 % en ligne, 30 % en magasin, budget mode ~2 000 €/an |
-| Pain points | (1) Manque de temps pour faire les magasins, (2) garde-robe pleine mais "rien à se mettre", (3) achats en ligne avec essayage hasardeux → beaucoup de retours, (4) saturation de recommandations génériques sur les sites e-commerce |
-| Attentes | Conseil personnalisé, gain de temps, vêtements assortis à ce qu'elle a déjà, garantie que ses photos restent privées |
-| Tech | Utilisatrice avancée d'Instagram, Pinterest, applications de productivité |
-
-### 3.2 Personas secondaires (Roadmap V1+)
-
-- **Sarah, 26 ans** — Gen Z, sensible aux tendances, viralité réseaux sociaux
-- **Camille, 42 ans** — Mère active, recherche un dressing fonctionnel + capsule wardrobe
+| Profil | Cadre en ville, achète surtout en ligne |
+| Pain points | (1) Manque de temps, (2) « rien à se mettre » malgré une garde-robe pleine, (3) achats en ligne avec essayage hasardeux → retours, (4) recommandations génériques |
+| Attentes | Conseil personnalisé, gain de temps, vêtements assortis à ce qu'elle a déjà, photos qui restent privées |
 
 ---
 
 ## 4. Périmètre fonctionnel
 
-### 4.1 Périmètre du MVP (6 mois)
+Le périmètre est exprimé sous forme de **use cases**, priorisés en **MoSCoW**. Le POC se concentre sur le **MUST** (cœur de la preuve de concept). Les autres use cases sont **facultatifs** et chiffrés en supplément (cf. [plan des ressources](./03-ressources.md)).
 
-Doit faire **MUST HAVE** :
+### 4.1 Use cases du POC (MUST)
 
-| # | Fonctionnalité | Description courte |
+| # | Use case | Description |
 |---|---|---|
-| F1 | Authentification | Création de compte par email + mot de passe, connexion sécurisée |
-| F2 | Profil & préférences | Saisie des styles préférés, marques favorites, blogs/influenceurs |
-| F3 | Garde-robe digitale | Photographier des vêtements et constituer une collection |
-| F4 | Recommandation à partir de la garde-robe | Suggestions de vêtements complémentaires à partir des photos |
-| F5 | Recommandation à partir des préférences | Suggestions basées sur styles/marques/sources d'inspiration |
-| F6 | Essayage virtuel 2D | Compositing 2D : afficher le vêtement suggéré sur une photo de l'utilisatrice |
-| F7 | Personnalisation visuelle | Changer la couleur du vêtement suggéré, basculer T-shirt MC ↔ ML |
-| F8 | Avis sur recommandations | Like / Dislike / Note → feedback loop pour le modèle |
-| F9 | Tunnel d'achat | Panier, commande, choix livraison, paiement |
-| F10 | Gestion RGPD utilisateur | Accès, modification, suppression des données ; choix durée conservation ; purge auto en cas d'inactivité ; désinscription des recommandations |
-| F11 | Back-office produit minimal | Catalogue, stocks, marques, gestion contenus (sera principalement intégré au SI existant) |
+| **UC1** | Compte & connexion | Création de compte email + mot de passe, connexion sécurisée |
+| **UC2** | Profil & préférences | Styles préférés, marques favorites, sources d'inspiration |
+| **UC3** | Garde-robe + recommandation + essayage 2D | Photographier ses vêtements, recevoir des recommandations complémentaires, et visualiser un vêtement sur sa photo (compositing 2D) — **cœur IA** |
+| **UC4** | Recommandation par préférences | Suggestions basées sur styles / marques / tendances |
+| **UC5** | Gestion des données personnelles | Consentement, accès, modification, suppression, durée de conservation, purge auto |
 
-### 4.2 Hors périmètre MVP (Roadmap V1 / V2)
+### 4.2 Use cases facultatifs (Should / Could)
 
-| Version | Fonctionnalités envisagées |
-|---|---|
-| **V1** (M+9 à M+12) | Essayage virtuel **génératif** (diffusion type IDM-VTON), recommandation multi-utilisatrices (looks d'amies, communauté), intégration Pinterest/Instagram |
-| **V2** (M+12+) | Conseil styliste IA conversationnel (LLM agentique), styling pour événements ("tenue pour mariage"), capsule wardrobe automatique, déclinaisons hommes & enfants, marketplace seconde main |
+| # | Use case | Priorité |
+|---|---|---|
+| UC6 | Avis / feedback sur les recommandations | Should |
+| UC7 | Tunnel d'achat + paiement | Should |
+| UC8 | Back-office & gestion RGPD avancée | Could |
 
-### 4.3 Hors scope durable (non envisagé)
+### 4.3 Hors périmètre POC
 
-- Vente d'articles hors catalogue du groupe Fashion-Insta
-- Stockage des photos hors UE
-- Revente de données à des tiers (engagement de différenciation)
+- Essayage virtuel **génératif** (diffusion) — envisagé après le POC.
+- Fonctions sociales/communautaires, déclinaisons homme/enfant, marketplace.
+- Vente d'articles hors catalogue du groupe ; stockage des photos hors UE.
 
 ---
 
-## 5. Objectifs SMART
+## 5. Objectifs SMART (POC)
 
 | ID | Objectif | Mesure | Échéance |
 |---|---|---|---|
-| O1 | Mettre en production une application mobile (iOS + Android) intégrant les fonctions F1 à F10 | Application disponible sur App Store et Google Play, taux de crash < 1 % | **M+6** (fin Q4 2026) |
-| O2 | Atteindre 50 000 inscriptions actives mensuelles (MAU) à 3 mois post-lancement | Reporting analytics MAU | M+9 |
-| O3 | Atteindre un Click-Through Rate (CTR) de ≥ 12 % sur les recommandations | Telemetry produit | M+9 |
-| O4 | Atteindre 100 % de conformité RGPD validée par le DPO et un audit externe | Rapport d'audit | M+5 (avant mise en production) |
-| O5 | Maintenir un coût d'infrastructure IA ≤ 0,15 € par utilisatrice active mensuelle | FinOps reporting | M+9 |
-| O6 | Aucune fuite de données personnelles, aucune sanction CNIL | Suivi incidents sécurité | Continu |
+| O1 | Livrer un POC fonctionnel couvrant UC1 à UC5 | Démo de bout en bout sur un jeu de test | Fin du POC (~M+3) |
+| O2 | Valider la qualité de la recommandation | Precision@5 ≥ 0,60 sur l'échantillon de test | Fin POC |
+| O3 | Valider l'essayage virtuel 2D | Rendu jugé « convaincant » par ≥ 70 % d'un panel de testeuses | Fin POC |
+| O4 | Respecter le RGPD sur les données photos | Consentement + droits + hébergement UE validés par le DPO | Avant la démo |
+| O5 | Tenir le budget POC | ≤ ~50 k€ pour le périmètre MUST | Fin POC |
 
 ---
 
 ## 6. Indicateurs de succès (KPI)
 
-### 6.1 KPI produit & business
+### 6.1 KPI produit & business (projection si passage à l'échelle)
 
-| Indicateur | Cible MVP | Cible V1 (M+12) |
-|---|---|---|
-| Inscriptions actives mensuelles (MAU) | 50 k | 250 k |
-| Rétention J+30 | ≥ 35 % | ≥ 45 % |
-| Sessions par utilisatrice par semaine | ≥ 3 | ≥ 5 |
-| Taux de conversion (recommandation → achat) | ≥ 2,5 % | ≥ 4 % |
-| Panier moyen (AOV) | ≥ 70 € | ≥ 85 € |
-| Taux de retour produit | ≤ 18 % (vs ~24 % marché) | ≤ 15 % |
-
-### 6.2 KPI qualité IA
-
-| Indicateur | Cible MVP |
+| Indicateur | Hypothèse de projection |
 |---|---|
-| Precision@5 sur recommandations | ≥ 0,65 |
-| CTR sur recommandations affichées | ≥ 12 % |
-| Latence p95 de l'essayage virtuel 2D | < 3 s |
-| Latence p95 d'une recommandation | < 800 ms |
-| Drift du modèle (mensuel) | À surveiller, déclencheur de ré-entraînement |
+| Taux de conversion (recommandation → achat) | ~2,5 % |
+| Panier moyen (AOV) | ~70 € |
+| Marge commerciale nette | ~40 % |
+| Réduction du taux de retour | objectif à confirmer en pilote |
 
-### 6.3 KPI éthique & RGPD
+> Ces valeurs alimentent l'**étude de rentabilité** du [plan des ressources](./03-ressources.md).
 
-| Indicateur | Cible |
+### 6.2 KPI qualité IA (POC)
+
+| Indicateur | Cible POC |
 |---|---|
-| % d'utilisatrices ayant compris les paramètres RGPD (test UX) | ≥ 80 % |
-| Délai moyen de réponse à une demande RGPD | < 72 h |
-| Représentativité du dataset d'entraînement (morphologies, ethnies) | Audit annuel + correction |
-| Demandes de suppression honorées dans les 30 jours | 100 % |
+| Precision@5 sur recommandations | ≥ 0,60 |
+| Latence d'une recommandation | < 1,5 s |
+| Latence de l'essayage 2D | < 4 s |
 
 ---
 
-## 7. Stratégie IA — Hybride souveraine
+## 7. Stratégie technique — Azure, région UE
 
-Le choix structurant : **les photos personnelles ne quittent jamais l'UE et ne transitent jamais par des Big Tech US**. C'est la condition de notre positionnement "Confiance & RGPD-by-design".
+Le choix structurant pour un POC : **rapidité de mise en œuvre + coût maîtrisé + conformité RGPD réaliste**.
 
-### 7.1 Briques techniques par type de donnée
+- **Services managés Azure** (région **France Central**) : App Service, PostgreSQL, Blob Storage, Azure AI Vision, Azure Machine Learning.
+- **Données personnelles hébergées en UE** : les photos restent en région française → soutient l'engagement RGPD sans le coût d'une infrastructure 100 % auto-hébergée.
+- **Chiffrement** at-rest (stockage) et in-transit (TLS), secrets dans **Key Vault**.
 
-| Brique | Donnée traitée | Sensibilité | Approche | Fournisseur cible |
-|---|---|---|---|---|
-| Détection/classification vêtements du **catalogue** | Photos produit du groupe | Standard | API SaaS | Google Vision / AWS Rekognition / Azure CV |
-| Recherche produit | Catalogue + requêtes | Standard | API SaaS / vector DB managé | Algolia / OpenSearch |
-| **Segmentation de la garde-robe utilisatrice** | **Photos perso** | **Sensible** | **Open source self-hosté** | Segment Anything (SAM), YOLO fine-tuné |
-| **Embeddings de style** sur photos perso | **Photos perso** | **Sensible** | **Open source self-hosté** | FashionCLIP / DINOv2 |
-| Recommandation (matching style / catalogue) | Embeddings + préférences | Sensible | Self-hosté | LightGBM / Two-Tower / Retrieval |
-| **Essayage virtuel 2D** (compositing) | **Photos perso** | **Sensible** | **Self-hosté** | Pipeline custom : SAM + warping + blending |
-| Conseil texte (V1+) | Préférences + catalogue | Sensible | API EU souveraine | Mistral AI / OVH AI Endpoints |
-
-### 7.2 Infrastructure souveraine
-
-- **Cloud souverain européen** pour les traitements sur données personnelles : **OVHcloud** ou **Scaleway**, en région française, garantissant l'immunité au Cloud Act.
-- **Chiffrement at-rest et in-transit** (TLS 1.3, AES-256), gestion des secrets via Vault.
-- **Pas de transfert hors UE**, validé contractuellement par DPA (Data Processing Agreements) avec chaque fournisseur.
-
-### 7.3 Roadmap d'évolution
-
-- **MVP** : compositing 2D pour l'essayage (faible coût, déploiement rapide, qualité "bonne").
-- **V1** : passage à un modèle génératif (diffusion) self-hosté sur GPU dédié pour l'essayage virtuel photo-réaliste.
+> Détails et chiffrage dans le [plan des ressources](./03-ressources.md).
 
 ---
 
 ## 8. Stratégie de différenciation
 
-Face au concurrent direct, nous ne nous battrons **pas sur la qualité brute de l'IA** (course aux GPU coûteuse) mais sur **la confiance et la transparence**.
+Face au concurrent, on ne se bat **pas** sur la puissance brute des modèles mais sur :
 
-### Promesses de différenciation
-
-1. **"Vos photos ne quittent pas la France"** — argument marketing fort, vérifiable techniquement, opposable à toute Big Tech.
-2. **Paramétrage RGPD granulaire** dès l'onboarding : pas de cases pré-cochées, choix transparents.
-3. **Explicabilité** : "Pourquoi cette recommandation ?" → l'app indique le ou les vêtements de la garde-robe qui ont guidé la suggestion.
-4. **Bien-être** : éviter le body shaming, ne pas afficher de tailles vexantes, représentativité des morphologies dans les visuels.
-5. **Sobriété** : option "moins d'IA, plus simple" pour les utilisatrices qui veulent un usage frugal et basse-conso.
+1. **Utilité de la recommandation** à partir de la garde-robe réelle de l'utilisatrice (pas seulement le catalogue).
+2. **RGPD-by-design** : consentement clair (cases non pré-cochées), données hébergées en UE, droits faciles à exercer.
+3. **Transparence** : « pourquoi cette recommandation ? » expliqué simplement.
 
 ---
 
 ## 9. Hypothèses & contraintes
 
-### 9.1 Hypothèses validantes
+### 9.1 Hypothèses
 
-- Le catalogue produit existant (multi-marques) expose une **API stable** et alimente quotidiennement les stocks.
-- Le **sous-traitant IA** est mobilisable dès le démarrage et sur la durée du projet.
-- Le **budget** est sécurisé pour les 6 mois du MVP + 6 mois post-MVP.
-- L'équipe mobile actuelle libère **2 à 3 développeurs** sur le projet à compter de M+1.
-- L'utilisatrice cible **accepte de photographier** sa garde-robe (UX à valider en bêta-test).
+- Le catalogue produit expose une API utilisable pour le POC.
+- Le **sous-traitant IA** est mobilisable sur la durée du POC.
+- L'utilisatrice cible **accepte de photographier** sa garde-robe (à valider en test).
 
-### 9.2 Contraintes structurantes
+### 9.2 Contraintes
 
 | Contrainte | Type | Conséquence |
 |---|---|---|
-| Délai : 6 mois pour le MVP | Délai | Périmètre MVP strict, discipline MoSCoW |
-| Data Scientist junior | Compétence | Sous-traitance + transfert de compétences planifié |
-| Équipe mobile partagée | Ressource | Synchronisation forte avec l'autre projet mobile |
-| Données photos = sensibles | Réglementaire | Souveraineté EU, AIPD obligatoire, chiffrement |
-| Concurrent direct | Marché | Discipline de portée, pas de scope creep |
-| Conformité AI Act | Réglementaire | Documentation modèles, audit biais, mécanismes de recours |
+| POC ~3 mois, budget ~50 k€ (MUST) | Délai / coût | Périmètre MUST strict, MoSCoW |
+| Data Scientist junior | Compétence | Sous-traitance + transfert de compétences |
+| Équipe mobile partagée | Ressource | Synchronisation avec l'autre projet |
+| Photos = données personnelles | Réglementaire | RGPD, hébergement UE, chiffrement |
+| Concurrent direct | Marché | Discipline de portée |
 
 ---
 
 ## 10. Risques majeurs — synthèse
 
-Vue d'ensemble (l'analyse détaillée se trouve dans [`livrables/analyse-risques.xlsx`](../livrables/analyse-risques.xlsx)).
+Vue d'ensemble (détail dans [`07-analyse-risques.md`](./07-analyse-risques.md)).
 
 | ID | Famille | Risque | Criticité |
 |---|---|---|---|
-| R1 | Équipe | Sous-dimensionnement IA (DS junior) | Élevée |
-| R2 | Délai | Glissement par concurrence d'autres projets mobiles | Élevée |
-| R3 | RGPD | Fuite de photos personnelles | Critique |
-| R4 | Modèle IA | Biais de représentativité (morphologies/ethnies) | Élevée |
-| R5 | Adoption | UX d'onboarding photos jugée intrusive | Moyenne |
-| R6 | Financier | Dépassement budgétaire infra IA (GPU EU plus chers) | Moyenne |
-| R7 | Légal | Non-conformité AI Act au lancement | Moyenne |
+| R1 | Équipe | Équipe mobile partagée → glissement | Élevée |
+| R2 | Équipe | DS junior + dépendance au sous-traitant | Élevée |
+| R3 | RGPD | Fuite / mauvaise gestion des photos | Élevée |
+| R4 | Modèle IA | Qualité de recommandation insuffisante | Moyenne |
+| R5 | Modèle IA | Essayage 2D jugé peu réaliste | Moyenne |
+| R6 | Adoption | Onboarding photos jugé intrusif | Moyenne |
+| R7 | Budget | Dépassement du budget POC | Moyenne |
 
 ---
 
-## 11. Gouvernance projet
+## 11. Gouvernance projet (POC)
 
 | Instance | Fréquence | Participants | Décisions |
 |---|---|---|---|
-| Comité de pilotage (COPIL) | Bimensuel | Sponsor, Chef de projet, DSI, DPO, métier | Go/No-Go, arbitrages stratégiques, budget |
-| Comité technique (COTECH) | Hebdomadaire | Chef de projet, leads tech, DS, sous-traitant | Arbitrages techniques, dépendances, qualité |
-| Sprint review | Toutes les 2 semaines | Équipe + métier | Validation incréments produit |
-| Daily stand-up | Quotidien | Équipe | Synchronisation |
+| Comité de pilotage (COPIL) | Mensuel | Sponsor, Chef de projet, DPO | Go/No-Go, arbitrages, budget |
+| Point d'équipe | Hebdomadaire | Équipe + sous-traitant | Avancement, blocages, technique |
+| Revue de sprint | Toutes les 2 semaines | Équipe + métier | Validation des incréments |
 
 → Détails dans [`02-parties-prenantes.md`](./02-parties-prenantes.md) et [`05-planning-sprints.md`](./05-planning-sprints.md).
 
 ---
 
-## 12. Validation de cadrage
-
-Cette note de cadrage doit être validée par :
-
-- [ ] **Sponsor exécutif** (Direction Générale Fashion-Insta)
-- [ ] **Métier** (Direction Marketing / Direction Mode)
-- [ ] **DSI**
-- [ ] **DPO** (sur la stratégie RGPD)
-- [ ] **Direction juridique** (sur la conformité AI Act)
-
-Le COPIL de lancement officialise le **Go projet**.
-
----
-
 ## Annexes
 
-- [Liste détaillée des parties prenantes et matrice RACI](./02-parties-prenantes.md)
-- [Plan des ressources](./03-ressources.md)
-- [Note éthique & RGPD](./04-ethique-rgpd.md)
+- [Parties prenantes & RACI](./02-parties-prenantes.md)
+- [Plan des ressources & budget](./03-ressources.md)
+- [Éthique & RGPD](./04-ethique-rgpd.md)
 - [Planning des sprints](./05-planning-sprints.md)
-- [Backlog produit](../livrables/backlog-fashion-insta.xlsx)
-- [Analyse des risques](../livrables/analyse-risques.xlsx)
-- [Registre RGPD](../livrables/registre-rgpd.ods)
+- [Backlog produit](./06-backlog-stories.md)
+- [Analyse des risques](./07-analyse-risques.md)
