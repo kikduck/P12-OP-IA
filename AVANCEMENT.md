@@ -32,8 +32,8 @@ Décisions structurantes issues du retour tuteur :
 | 5. Plan des ressources | C3 | Recadré POC | 100 % |
 | 6. Registre RGPD + éthique | C1, C4 | Recadré POC | 100 % |
 | 7. Planning des sprints | C5 | Recadré POC | 100 % |
-| 8. Support de soutenance | C1 → C5 | Recadré POC | 100 % |
-| 9. Export PDF final | — | À régénérer | — |
+| 8. Support de soutenance | C1 → C5 | Enrichi (audit + notes) | 100 % |
+| 9. Export PDF final | — | Terminé | 100 % |
 
 **Légende statut :** À faire / En cours / Recadré POC / À régénérer / Terminé
 
@@ -104,7 +104,8 @@ Décisions structurantes issues du retour tuteur :
 - [x] Budget **par use case** (MUST ~49 k€ < 50 k€ ; complet ~60 k€)
 - [x] **Maintenance +20 %/an** (~10 k€ MUST)
 - [x] **Étude de rentabilité** (seuil ~8,4 mois, sensibilité au taux de conversion)
-- [x] Export Excel 4 onglets (Synthèse, Détail RH par use case, Détail Azure, Rentabilité)
+- [x] **Projection 3 ans** (taux de conversion croissant) + **graphique coûts cumulés vs marge cumulée**
+- [x] Export Excel 5 onglets (Synthèse, Détail RH par use case, Détail Azure, Rentabilité, Projection 3 ans)
 
 ---
 
@@ -158,7 +159,7 @@ Décisions structurantes issues du retour tuteur :
 
 **Fichiers :** `livrables/pdf/*.pdf` + `scripts/export_pdf.ps1` + `scripts/print.css`
 
-- [ ] **À régénérer** après le recadrage POC (`./scripts/export_pdf.ps1`)
+- [x] Régénéré le 2026-08-03 (docs de l'audit référentiel inclus : projection 3 ans, RGPD vulgarisé, burndown, recueil des besoins, impact environnemental)
 
 ---
 
@@ -176,6 +177,13 @@ Décisions structurantes issues du retour tuteur :
 | 2026-06-05 | Parties prenantes (02) : équipe POC réduite + RACI simplifié |
 | 2026-06-05 | Planning (05) : **S0 + 6 sprints (~3 mois)**, 5 jalons, S4 critique |
 | 2026-06-05 | Slides recadrées POC (nouveaux chiffres) + README/AVANCEMENT mis à jour |
+| 2026-06-12 | Budget : ajout onglet **Projection 3 ans** + **graphique** coûts cumulés vs marge cumulée (taux de conversion croissant) ; `docs/03-ressources.md` complété (§6.4). Risques & RGPD déjà couverts. |
+| 2026-06-12 | Audit référentiel : comblé 4 manques — **C2** démarche de recueil des besoins (06), **C4** obligations RGPD vulgarisées (04), **C1** impact environnemental / juste dimensionnement Azure (07), **C5** burndown chart + suivi SCRUM (05). |
+| 2026-06-12 | Mise au format de rendu : **livrable 2 = tableur unique** (`generate_livrable2_tableur.py` regroupe budget + registre RGPD + risques, 17 onglets) ; `build_rendu.py` produit les 3 livrables nommés `Nom_Prénom_n°_..._052026` dans `livrables/rendu/`. |
+| 2026-06-12 | **Registre RGPD simplifié** (niveau étudiant / lisible) : suppression du jargon technique, libellés de sections en langage clair, colonne « IA ? » dans la liste. 5 traitements (T2/T3 = IA, AIPD). |
+| 2026-08-03 | **Préparation soutenance** : slides enrichies (contexte aligné sur le brief officiel, slide « Du besoin au backlog » C2, slide « Projection 3 ans », obligations RGPD en clair, burndown, impact environnemental) + **notes de présentateur** sur chaque slide (touche `S`). |
+| 2026-08-03 | Régénération complète : 4 xlsx sources, 8 PDF (`export_pdf.ps1`), 3 livrables de rendu (`build_rendu.py`) + zip `FashionInsta_Matignon_Kilian.zip`. |
+| 2026-08-03 | **Fiches de révision** créées dans `revision/` (déroulé minuté, script par slide, fiches livrables, glossaire, Q&A anticipées, chiffres clés). |
 
 ---
 

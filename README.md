@@ -54,9 +54,16 @@ P12/
 │   ├── budget-fashion-insta.xlsx      ← POC ~49 k€ MUST + maintenance + rentabilité
 │   ├── registre-rgpd.xlsx             ← 5 traitements + 2 AIPD
 │   └── pdf/                           ← PDFs (dossier complet monolithique inclus)
-├── slides/                            ← Support de soutenance reveal.js
+├── slides/                            ← Support de soutenance reveal.js (29 slides + notes présentateur)
 │   ├── index.html
 │   └── README.md
+├── revision/                          ← Fiches de révision pour la soutenance
+│   ├── 00-deroule-soutenance.md       ← Format, timing, checklist jour J
+│   ├── 01-script-presentation.md      ← Script minuté slide par slide (~20 min)
+│   ├── 02-fiches-livrables.md         ← Chaque livrable : contenu, méthode, preuve
+│   ├── 03-glossaire.md                ← Termes techniques expliqués simplement
+│   ├── 04-questions-reponses.md       ← ~40 Q&A anticipées pour la discussion
+│   └── 05-chiffres-cles.md            ← Les chiffres à connaître par cœur
 ├── scripts/                           ← Générateurs reproductibles
 │   ├── generate_backlog_xlsx.py
 │   ├── generate_risques_xlsx.py
