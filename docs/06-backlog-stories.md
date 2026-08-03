@@ -7,6 +7,21 @@
 
 ---
 
+## Démarche de recueil des besoins
+
+Avant d'écrire le backlog, les besoins métiers ont été recueillis puis formalisés :
+
+| Étape | Comment | Résultat |
+|---|---|---|
+| **1. Atelier de cadrage** | Atelier / brainstorming avec le métier (équipe Fashion-Insta) pour exprimer les attentes | **Document d'expression des besoins** (brief) |
+| **2. Récupération du brief** | Le document d'expression des besoins issu de l'atelier a été **récupéré et relu** | Liste des fonctionnalités attendues |
+| **3. Vérification de la compréhension** | Reformulation des besoins, questions de clarification, validation avec le PO/métier | Besoins **compris et partagés** |
+| **4. Formalisation** | Traduction des besoins en **use cases** puis en **user stories** priorisées | Le présent backlog |
+
+> En clair : on part du **document d'expression des besoins** (réalisé en atelier), on s'assure de l'avoir bien compris, puis on le transforme en user stories estimées et priorisées.
+
+---
+
 ## Méthodologie
 
 ### Format des user stories

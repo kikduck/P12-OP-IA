@@ -99,11 +99,39 @@ gantt
 
 ---
 
-## 5. Suivi du POC
+## 5. Suivi et pilotage du projet
+
+### 5.1 Outils de suivi SCRUM
+
+| Cérémonie / outil | Rôle dans le pilotage |
+|---|---|
+| **Daily Scrum** (15 min/jour) | Synchroniser l'équipe, remonter les blocages au plus tôt |
+| **Sprint Review** (fin de sprint) | Démontrer l'incrément au métier et recueillir le feedback |
+| **Rétrospective** (fin de sprint) | Améliorer la façon de travailler sprint après sprint |
+| **Tableau Kanban** (GitHub Projects) | Visualiser l'avancement des stories (À faire / En cours / Fait) |
+| **Burndown chart** | Suivre le « reste à faire » en points et anticiper les dérapages |
+
+### 5.2 Burndown chart (exemple — sprint à 22 points)
+
+Le **burndown chart** compare l'**idéal** (consommation régulière des points) au **réel** : si la courbe réelle reste au-dessus de l'idéale, le sprint est en retard.
+
+```mermaid
+xychart-beta
+    title "Burndown — Sprint type (22 points sur 10 jours)"
+    x-axis "Jours du sprint" [J1, J2, J3, J4, J5, J6, J7, J8, J9, J10]
+    y-axis "Points restants" 0 --> 22
+    line "Idéal" [22, 19.8, 17.6, 15.4, 13.2, 11, 8.8, 6.6, 4.4, 2.2]
+    line "Réel" [22, 22, 20, 18, 16, 15, 12, 8, 5, 0]
+```
+
+> 📉 Lecture : ici l'équipe démarre un peu lentement (courbe réelle au-dessus de l'idéale jusqu'à J6) puis **rattrape** pour livrer les 22 points à J10. Un burndown qui ne descend pas = alerte à traiter en daily.
+
+### 5.3 Indicateurs de suivi
 
 | Indicateur | Cible | Outil |
 |---|---|---|
 | Vélocité (pts / sprint) | ~22 | Tableau Kanban (GitHub Projects) |
+| Reste à faire (par sprint) | → 0 à la fin du sprint | **Burndown chart** |
 | Stories livrées | 100 % des MUST | Dashboard |
 | Qualité reco (precision@5) | ≥ 0,60 | Évaluation sur jeu de test |
 | Latence essayage | quelques secondes | Application Insights |
@@ -119,6 +147,7 @@ gantt
 - Planning POC réaliste : S0 + 6 sprints, 136 points, 5 jalons.
 - Gantt Mermaid versionnable.
 - Gestion de capacité (buffer, plan de glissement).
+- Suivi/pilotage : daily, review, rétrospective, Kanban et **burndown chart**.
 - Indicateurs de suivi chiffrés.
 
 ---

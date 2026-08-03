@@ -173,6 +173,20 @@ Objectif : estimer en combien de temps le POC se rembourse, à partir du **panie
 
 > 📌 Estimation **d'ordre de grandeur** : le POC se rembourse en **environ 8 à 9 mois** dans l'hypothèse médiane, ce qui valide l'intérêt d'un passage à l'échelle si la preuve de concept est concluante.
 
+### 6.4 Projection sur 3 ans (coûts vs rentabilité)
+
+Le **taux de conversion progresse avec l'adoption** du produit. On projette donc 3 années avec un taux croissant, des coûts récurrents limités à la maintenance après l'an 1, et on compare les **coûts cumulés** à la **marge cumulée**.
+
+| Année | Taux de conversion | Coût de l'année | Coût cumulé | Marge de l'année | Marge cumulée |
+|---|---|---|---|---|---|
+| **An 1** | 2,0 % | ~58,5 k€ (build + maint.) | ~58,5 k€ | ~67 k€ | ~67 k€ |
+| **An 2** | 2,5 % | ~9,8 k€ (maintenance) | ~68,3 k€ | ~84 k€ | ~151 k€ |
+| **An 3** | 3,0 % | ~9,8 k€ (maintenance) | ~78 k€ | ~101 k€ | ~252 k€ |
+
+> 📈 La **marge cumulée dépasse les coûts cumulés dès la 1ʳᵉ année** (hypothèse de passage à l'échelle), puis l'écart se creuse fortement grâce à la montée du taux de conversion et à des coûts récurrents faibles. Le **graphique « Coûts cumulés vs marge cumulée »** est disponible dans l'onglet **Projection 3 ans** du fichier [`livrables/budget-fashion-insta.xlsx`](../livrables/budget-fashion-insta.xlsx).
+>
+> ⚠️ Hypothèse volontairement optimiste d'un déploiement à l'échelle (10 000 MAU) : à l'échelle réduite d'un POC, la marge réelle serait moindre — l'objectif ici est de **démontrer l'ordre de grandeur de la rentabilité** sur 3 ans.
+
 ---
 
 ## 7. Couverture de l'objectif pédagogique

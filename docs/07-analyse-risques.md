@@ -89,6 +89,22 @@ Ces risques sont maintenus à une probabilité modérée **grâce à l'investiss
 
 ---
 
+## Impact environnemental — infrastructure au juste besoin
+
+Le projet prend en compte son **empreinte environnementale** en dimensionnant l'infrastructure **au plus près du besoin réel**, grâce au cloud **Azure** :
+
+| Levier | Mise en œuvre | Bénéfice environnemental |
+|---|---|---|
+| **Pay-as-you-go** | On ne paie/consomme que les ressources réellement utilisées (pas de serveurs allumés en permanence) | Moins d'énergie gaspillée |
+| **GPU à la demande** | Le calcul IA lourd (essayage 2D, entraînement) tourne **ponctuellement**, puis s'éteint | Pas de GPU qui tourne pour rien |
+| **Services managés** | Mutualisation des serveurs Azure (datacenters optimisés) plutôt qu'un parc auto-hébergé | Meilleur taux d'utilisation matériel |
+| **Stockage maîtrisé** | Purge automatique des données après 90 j, photos optionnelles | Moins de stockage = moins de ressources |
+| **Région France Central** | Datacenters Azure avec un **mix électrique peu carboné** | Émissions de CO₂ réduites |
+
+> 🌱 Pour un POC, ce **« juste dimensionnement »** évite d'investir dans une infrastructure surdimensionnée : on consomme uniquement ce qui est nécessaire à la démonstration de faisabilité, ce qui limite à la fois le **coût** et l'**impact environnemental**.
+
+---
+
 ## Suivi des risques
 
 - **Revue des risques** à chaque revue de sprint (toutes les 2 semaines).

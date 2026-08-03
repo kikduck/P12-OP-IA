@@ -18,6 +18,18 @@
 
 > On s'appuie sur les **lignes directrices de la CNIL** (IA, sécurité, AIPD) et de l'**EDPB**.
 
+### 1.1 Nos obligations RGPD expliquées simplement (pour tous)
+
+Sans jargon, voici les principales **obligations** que le projet doit respecter :
+
+1. **Demander l'accord avant de collecter** — On ne prend les photos d'une utilisatrice que si **elle a coché elle-même** une case de consentement (jamais pré-cochée). Elle peut **retirer son accord** quand elle veut.
+2. **Ne collecter que le nécessaire** — On ne demande **que** les données utiles au service (les photos sont **optionnelles**), et on les **supprime** au bout d'un temps défini (90 jours par défaut).
+3. **Laisser l'utilisatrice maîtresse de ses données** — Elle peut à tout moment **voir, corriger, exporter ou supprimer** ses données et ses photos.
+4. **Protéger les données** — Les photos sont **chiffrées**, hébergées **en Europe (Azure région France)**, et accessibles seulement par les personnes autorisées.
+5. **Prévenir en cas de problème** — En cas de fuite, on **alerte la CNIL sous 72 h** et on informe les utilisatrices concernées.
+
+> 💡 Pour ce projet étudiant (POC), on retient surtout les obligations **1, 3 et 4** : consentement clair, droits de l'utilisatrice, et sécurité/hébergement en UE.
+
 ---
 
 ## 2. Cartographie des traitements

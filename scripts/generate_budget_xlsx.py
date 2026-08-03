@@ -15,6 +15,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from openpyxl import Workbook
+from openpyxl.chart import LineChart, Reference, Series
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
@@ -73,6 +74,10 @@ AOV = 70          # panier moyen €
 MARGE = 0.40      # marge commerciale nette
 CONVERSIONS = [0.020, 0.025, 0.030]
 
+# --- Projection sur 3 ans (le taux de conversion évolue par année) ---
+# Hypothèse d'adoption progressive du POC une fois passé à l'échelle.
+PROJECTION_CONV = {1: 0.020, 2: 0.025, 3: 0.030}  # taux de conversion par année
+
 
 def style_header(cell):
     cell.fill = HEADER_FILL
@@ -101,10 +106,8 @@ def azure_total(items) -> int:
     return total
 
 
-def build_budget_workbook(output_path: Path) -> None:
-    wb = Workbook()
-    wb.remove(wb.active)
-
+def add_budget_sheets(wb: Workbook) -> None:
+    """Ajoute les onglets de dimensionnement (budget + rentabilité) au classeur."""
     rh_must = sum(uc_cost(p) for _, prio, p in USE_CASES if prio == "MUST")
     rh_opt = sum(uc_cost(p) for _, prio, p in USE_CASES if prio != "MUST")
     az_must = azure_total(AZURE_MUST)
@@ -258,12 +261,83 @@ def build_budget_workbook(output_path: Path) -> None:
     for i, w in enumerate([20, 18, 20, 18, 26], start=1):
         re.column_dimensions[get_column_letter(i)].width = w
 
-    wb.save(output_path)
-    print(f"Budget POC généré : {output_path}")
+    # === Onglet 5 : Projection 3 ans (coûts vs rentabilité) + graphique ===
+    pr = wb.create_sheet("Projection 3 ans")
+    pr["A1"] = "Projection sur 3 ans — coûts cumulés vs marge cumulée"
+    pr["A1"].font = Font(bold=True, size=14, color="2C3E50")
+    pr.merge_cells("A1:F1")
+
+    pr.append([])
+    pr.append([
+        "Le taux de conversion progresse avec l'adoption : "
+        f"An 1 {PROJECTION_CONV[1]*100:.1f} % · An 2 {PROJECTION_CONV[2]*100:.1f} % "
+        f"· An 3 {PROJECTION_CONV[3]*100:.1f} %."
+    ])
+    pr.merge_cells(f"A{pr.max_row}:F{pr.max_row}")
+    pr.cell(row=pr.max_row, column=1).alignment = LEFT_WRAP
+
+    pr.append([])
+    header = ["Année", "Taux de conversion", "Coût de l'année (€)",
+              "Coût cumulé (€)", "Marge de l'année (€)", "Marge cumulée (€)"]
+    pr.append(header)
+    header_row = pr.max_row
+    for col in range(1, len(header) + 1):
+        style_header(pr.cell(row=header_row, column=col))
+
+    cout_cumule = 0
+    marge_cumule = 0
+    for annee in (1, 2, 3):
+        conv = PROJECTION_CONV[annee]
+        # Coût : an 1 = build MUST + maintenance ; années suivantes = maintenance seule.
+        cout_annee = (build_must + maint_must) if annee == 1 else maint_must
+        marge_annee = round(MAU * conv * AOV * MARGE * 12)
+        cout_cumule += cout_annee
+        marge_cumule += marge_annee
+        pr.append([f"An {annee}", f"{conv*100:.1f} %", cout_annee,
+                   cout_cumule, marge_annee, marge_cumule])
+        r = pr.max_row
+        style_cell(pr.cell(row=r, column=1), CENTER, bold=True)
+        style_cell(pr.cell(row=r, column=2), CENTER)
+        for col in (3, 4, 5, 6):
+            style_cell(pr.cell(row=r, column=col), RIGHT)
+    last_row = pr.max_row
+
+    for i, w in enumerate([12, 20, 20, 20, 20, 20], start=1):
+        pr.column_dimensions[get_column_letter(i)].width = w
+
+    chart = LineChart()
+    chart.title = "Coûts cumulés vs marge cumulée sur 3 ans"
+    chart.style = 12
+    chart.y_axis.title = "€"
+    chart.x_axis.title = "Année"
+    chart.height = 9
+    chart.width = 18
+
+    cats = Reference(pr, min_col=1, min_row=header_row + 1, max_row=last_row)
+    cout_ref = Reference(pr, min_col=4, min_row=header_row, max_row=last_row)
+    marge_ref = Reference(pr, min_col=6, min_row=header_row, max_row=last_row)
+    chart.add_data(cout_ref, titles_from_data=True)
+    chart.add_data(marge_ref, titles_from_data=True)
+    chart.set_categories(cats)
+    chart.series[0].graphicalProperties.line.solidFill = "C0392B"  # coûts (rouge)
+    chart.series[0].graphicalProperties.line.width = 28000
+    chart.series[1].graphicalProperties.line.solidFill = "27AE60"  # marge (vert)
+    chart.series[1].graphicalProperties.line.width = 28000
+    pr.add_chart(chart, f"A{last_row + 3}")
+
     print(f"  Build MUST    : {build_must} €  (RH {rh_must} + Azure {az_must})")
     print(f"  Build complet : {build_full} €")
     print(f"  Maintenance MUST/an : {maint_must} €")
     print(f"  Coût total an 1 (MUST) : {build_must + maint_must} €")
+    print("  + Onglet 'Projection 3 ans' avec graphique coûts vs marge cumulés")
+
+
+def build_budget_workbook(output_path: Path) -> None:
+    wb = Workbook()
+    wb.remove(wb.active)
+    add_budget_sheets(wb)
+    wb.save(output_path)
+    print(f"Budget POC généré : {output_path}")
 
 
 if __name__ == "__main__":

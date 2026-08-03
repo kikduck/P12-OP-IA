@@ -172,10 +172,8 @@ FAMILY_COLORS = {
 }
 
 
-def build_workbook(output_path: Path) -> None:
-    wb = Workbook()
-    wb.remove(wb.active)
-
+def add_risques_sheets(wb: Workbook) -> None:
+    """Ajoute les onglets d'analyse des risques au classeur fourni."""
     # === Onglet 1 : Risques ===
     sheet = wb.create_sheet("Risques")
     headers = [
@@ -380,6 +378,11 @@ def build_workbook(output_path: Path) -> None:
     for col_idx, w in enumerate([20, 22, 60], start=1):
         legend.column_dimensions[get_column_letter(col_idx)].width = w
 
+
+def build_workbook(output_path: Path) -> None:
+    wb = Workbook()
+    wb.remove(wb.active)
+    add_risques_sheets(wb)
     wb.save(output_path)
     print(f"Analyse des risques (POC) générée : {output_path}")
     print(f"Total risques : {len(RISKS)}")
