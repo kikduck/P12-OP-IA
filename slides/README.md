@@ -49,20 +49,24 @@ Le fichier `livrables/soutenance-fashion-insta.pdf` peut être généré ainsi e
 
 1. Couverture
 2. Agenda
-3-8. Contexte, vision, périmètre POC, choix technique **Azure (région UE)**, objectifs SMART, parties prenantes
-9-11. **C2** — Backlog (8 use cases / 16 US / 136 pts + exemple US-08)
-12-14. **C1** — Risques (10 essentiels + focus données personnelles)
-15-19. **C3** — Ressources (TJM, stack Azure, budget par use case ~49 k€, rentabilité)
-20-22. **C4** — RGPD (5 traitements / 2 AIPD) + AI Act + charte éthique
-23-25. **C5** — Planning (S0 + 6 sprints, 5 jalons, cérémonies)
-26. Synthèse 5 compétences
-27. Conclusion / Q&A
+3-8. Contexte (constats du brief), vision, périmètre POC, choix technique **Azure (région UE)**, objectifs SMART, parties prenantes
+9-12. **C2** — Backlog (démarche de recueil des besoins + 8 use cases / 16 US / 136 pts + exemple US-08)
+13-15. **C1** — Risques (10 essentiels + focus données personnelles)
+16-21. **C3** — Ressources (TJM, stack Azure + impact environnemental, budget par use case ~49 k€, rentabilité ~8,4 mois, projection 3 ans)
+22-24. **C4** — RGPD (5 traitements / 2 AIPD + obligations « en clair ») + AI Act + charte éthique
+25-27. **C5** — Planning (S0 + 6 sprints, 5 jalons, cérémonies + burndown)
+28. Synthèse 5 compétences
+29. Conclusion / Q&A
+
+**Notes de présentateur** : chaque slide contient le script oral dans `<aside class="notes">` — appuyer sur `S` pour la vue présentateur (script + chrono + slide suivante).
 
 ## Durée cible
 
-- Présentation : **25 minutes**
-- Q&A : **30 minutes**
-- Total soutenance : **55 minutes**
+- Présentation : **~20 minutes** (vérifier la durée exacte sur la page « Livrables et soutenance » OpenClassrooms)
+- Discussion / Q&A : ~10 minutes (l'évaluateur joue un rôle : répondre en restant dans le scénario Fashion-Insta)
+- Débrief : ~5 minutes
+
+Le déroulé minuté complet est dans `revision/01-script-presentation.md`.
 
 ## Modifier la présentation
 

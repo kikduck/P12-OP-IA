@@ -194,6 +194,9 @@
     <br/>
     <p class="small">Soutenance — 2026</p>
     <p class="tiny" style="color: #888;">OpenClassrooms · Mission de cadrage projet IA · périmètre POC</p>
+    <aside class="notes">
+      Se présenter (AI Engineer, rôle de chef de projet / PO sur la mission). Annoncer l'objet : le cadrage complet d'un POC d'application IA pour Fashion-Insta — pas une ligne de code, un dossier de cadrage. Durée annoncée : ~20 minutes puis échanges.
+    </aside>
   </section>
 
   <!-- 2. Agenda -->
@@ -216,6 +219,9 @@
       </div>
     </div>
     <p class="tiny" style="margin-top: 1em; color: #888;">Projet étudiant · périmètre volontairement resserré (Proof of Concept)</p>
+    <aside class="notes">
+      Annoncer le plan : d'abord le contexte et les choix structurants (POC, Azure UE), puis un passage en revue organisé par compétence : C2 backlog, C1 risques, C3 ressources, C4 légal/éthique, C5 planning. Préciser que chaque partie correspond à un livrable remis.
+    </aside>
   </section>
 
   <!-- 3. Contexte Fashion-Insta -->
@@ -223,27 +229,31 @@
     <h2>Fashion-Insta : qui &amp; quoi ?</h2>
     <div class="grid-2">
       <div class="card">
-        <h4>Le client</h4>
+        <h4>Le client &amp; le besoin</h4>
         <ul>
-          <li>Acteur de la mode lifestyle</li>
-          <li>Distribue de nombreuses marques partenaires</li>
-          <li>Forte présence réseaux sociaux</li>
-          <li>Cherche à <strong>relancer la croissance</strong> via le mobile</li>
+          <li>Groupe de mode <strong>multimarque</strong> (catalogue riche, base clients fidélisée)</li>
+          <li>Veut une <strong>app mobile IA</strong> : recommandation à partir de la garde-robe + préférences</li>
+          <li>Avec <strong>essayage virtuel</strong> et e-commerce intégré</li>
+          <li>Besoins recueillis en <strong>atelier métier</strong> (animé par Alicia)</li>
         </ul>
       </div>
-      <div class="card or">
-        <h4>Le problème métier</h4>
+      <div class="card rouge">
+        <h4>Les constats du brief (facteurs de risque)</h4>
         <ul>
-          <li>Trop de choix → fatigue cognitive</li>
-          <li>Taux de conversion mobile en baisse</li>
-          <li>Concurrence Shein / Vinted / Asos</li>
-          <li>Les utilisateurs veulent du <strong>personnalisé</strong> et de l'<strong>essayage</strong></li>
+          <li>Data Scientist <strong>junior</strong>, épaulé par un <strong>sous-traitant</strong></li>
+          <li><strong>Délais courts</strong> : un concurrent prépare la même app</li>
+          <li>Développeurs mobiles <strong>partagés</strong> sur une autre app urgente</li>
+          <li>Photos = <strong>données personnelles sensibles</strong></li>
+          <li>Sécurité des données = enjeu majeur de <strong>confiance</strong></li>
         </ul>
       </div>
     </div>
     <blockquote class="small" style="margin-top: 1em;">
       « Peut-on prouver, via un POC, qu'une recommandation IA basée sur la garde-robe + un essayage virtuel apporte de la valeur, dans un cadre RGPD ? »
     </blockquote>
+    <aside class="notes">
+      Présenter le client : Fashion-Insta, groupe de mode multimarque, qui veut lancer une application mobile de recommandation vestimentaire par IA. Les besoins ont été recueillis en atelier avec le métier. Insister sur les 5 constats du brief : ils justifient toute la suite (risques R1, R2, R3, R8 ; choix d'un POC resserré ; RGPD-by-design). Terminer sur la question à laquelle le POC répond.
+    </aside>
   </section>
 
   <!-- 4. Vision produit + persona -->
@@ -266,6 +276,9 @@
         </ul>
       </div>
     </div>
+    <aside class="notes">
+      La vision : un compagnon mode personnel, différencié par le RGPD-by-design. Le persona Léa incarne la cible : cadre urbaine pressée, achète en ligne, doute avant d'acheter, attentive à ses données. Tous les use cases sont écrits de son point de vue (« En tant que Léa… »).
+    </aside>
   </section>
 
   <!-- 5. Périmètre POC -->
@@ -280,6 +293,9 @@
       <div class="card vert"><h4>UC6-8 — Options</h4><p class="tiny"><span class="pill pill-should">Should</span><span class="pill pill-could">Could</span> Feedback, achat, back-office</p></div>
     </div>
     <p class="small" style="margin-top: 1em;">→ 5 use cases MUST (cœur du POC) + 3 options chiffrées en supplément</p>
+    <aside class="notes">
+      Décision structurante issue du retour tuteur : raisonner par use case (8 au total), pas par longue liste de fonctionnalités. Le POC se concentre sur les 5 MUST ; UC3 est le cœur IA (garde-robe + recommandation + essayage 2D). Le tunnel d'achat (UC7) est volontairement en option : le POC prouve la valeur de l'IA, pas le e-commerce que Fashion-Insta sait déjà faire. Hors périmètre : essayage génératif, fonctions sociales.
+    </aside>
   </section>
 
   <!-- 6. Stratégie technique : Azure UE -->
@@ -301,6 +317,9 @@
         <p class="tiny">Adapté à un POC étudiant : pragmatique et défendable.</p>
       </div>
     </div>
+    <aside class="notes">
+      Choix technique assumé : services managés Azure en région France Central. Trois arguments : rapidité de mise en route pour un POC de 3 mois, paiement à l'usage (coût maîtrisé, ~1,5 k€ sur le POC), et données personnelles hébergées en UE — argument RGPD réaliste, sans le surcoût d'un auto-hébergement souverain. Si on me demande une alternative : AWS/GCP équivalents, ou OVHcloud pour du souverain — mais moins de services IA prêts à l'emploi.
+    </aside>
   </section>
 
   <!-- 7. Objectifs SMART POC -->
@@ -325,6 +344,9 @@
         <p>Données hébergées <strong>en UE</strong></p>
       </div>
     </div>
+    <aside class="notes">
+      Objectifs SMART de niveau POC : démontrer la faisabilité (precision@5 ≥ 0,60 sur la reco, essayage 2D convaincant pour ≥ 70 % d'un panel), dans le budget (≤ ~50 k€ MUST), avec validation DPO avant la démo. Precision@5 = proportion de recommandations pertinentes parmi les 5 premières proposées.
+    </aside>
   </section>
 
   <!-- 8. Parties prenantes -->
@@ -343,6 +365,9 @@
       </tbody>
     </table>
     <p class="tiny" style="margin-top: 0.5em;">→ RACI simplifié dans <code>docs/02-parties-prenantes.md</code></p>
+    <aside class="notes">
+      Équipe POC volontairement restreinte. Trois points à souligner : le sponsor est géré de près via le COPIL mensuel ; le binôme DS junior + sous-traitant IA senior organise un transfert de compétences (réponse au constat du brief) ; le DPO a un droit de veto sur la conformité. Une matrice RACI de 12 activités précise qui Réalise, qui est responsable (A), qui est Consulté, Informé.
+    </aside>
   </section>
 
   <!-- 9. C2 — Backlog header -->
@@ -350,6 +375,35 @@
     <span class="pill pill-c">C2</span>
     <h1>Backlog produit</h1>
     <h3>Identifier les besoins métiers et les formaliser en user stories</h3>
+    <aside class="notes">
+      Transition : première compétence, C2 — partir des besoins métiers et les formaliser en user stories. Livrable associé : le backlog Excel.
+    </aside>
+  </section>
+
+  <!-- 9bis. Démarche de recueil des besoins (C2) -->
+  <section>
+    <h2>Du besoin métier au backlog</h2>
+    <div class="timeline" style="font-size: 0.6em; margin: 1.5em 0;">
+      <div class="step" style="width: 22%;"><div class="dot">1</div><strong>Atelier métier</strong><br/>Brainstorming animé par Alicia avec les équipes</div>
+      <div class="step" style="width: 22%;"><div class="dot">2</div><strong>Brief récupéré</strong><br/>Document d'expression des besoins</div>
+      <div class="step" style="width: 22%;"><div class="dot">3</div><strong>Compréhension vérifiée</strong><br/>Reformulation + questions + validation métier</div>
+      <div class="step" style="width: 22%;"><div class="dot">4</div><strong>Formalisation</strong><br/>Use cases → user stories priorisées</div>
+    </div>
+    <div class="grid-2" style="margin-top: 1em;">
+      <div class="card">
+        <h4>Format des user stories</h4>
+        <p class="small"><strong>En tant que</strong> [persona], <strong>je veux</strong> [action], <strong>afin de</strong> [bénéfice]</p>
+        <p class="tiny">+ critères d'acceptation + données nécessaires</p>
+      </div>
+      <div class="card or">
+        <h4>Priorisation &amp; estimation</h4>
+        <p class="small"><strong>MoSCoW</strong> (Must / Should / Could) &amp; <strong>Fibonacci</strong> (1, 3, 5, 8, 13, 20)</p>
+        <p class="tiny">+ Definition of Ready / Definition of Done</p>
+      </div>
+    </div>
+    <aside class="notes">
+      Montrer la démarche C2 : on ne part pas de rien, les besoins ont été exprimés en atelier métier (document d'expression des besoins fourni). Je l'ai relu, reformulé, validé, puis traduit en 8 use cases et 16 user stories. Chaque story suit le format standard, est priorisée MoSCoW et estimée en points Fibonacci (échelle relative de complexité, pas des jours). DoR = conditions pour entrer en sprint ; DoD = conditions pour être considérée finie.
+    </aside>
   </section>
 
   <!-- 10. Backlog en chiffres -->
@@ -379,6 +433,9 @@
       <span class="pill pill-could">Could (1 US)</span>
     </div>
     <p class="tiny" style="margin-top: 1em;">→ Backlog <strong>global</strong> (logique POC) · MoSCoW + Fibonacci · <code>livrables/backlog-fashion-insta.xlsx</code> + <code>docs/06-backlog-stories.md</code></p>
+    <aside class="notes">
+      Les chiffres à retenir : 8 use cases, 16 user stories, 136 points, dont 11 Must / 4 Should / 1 Could. UC3 (cœur IA) concentre à lui seul 5 stories et 62 points — c'est normal, c'est l'objet du POC. Le fichier Excel reprend les 6 colonnes du template fourni + 3 colonnes de pilotage (MoSCoW, sprint cible, critères d'acceptation).
+    </aside>
   </section>
 
   <!-- 11. Backlog exemple US -->
@@ -402,6 +459,9 @@
         <span class="pill" style="background: var(--rouge); color: white;">Liée risque R5</span>
       </p>
     </div>
+    <aside class="notes">
+      Dérouler l'exemple : US-08, l'essayage virtuel 2D, la story la plus lourde (20 points). Montrer le lien entre besoins → story → critères d'acceptation → risque (R5 : essayage jugé peu réaliste, avec un plan B « affichage côte à côte ») → sprint 4. C'est cette traçabilité qui fait un bon backlog.
+    </aside>
   </section>
 
   <!-- 12. C1 — Risques header -->
@@ -409,6 +469,9 @@
     <span class="pill pill-c">C1</span>
     <h1>Analyse des risques</h1>
     <h3>Risques projet + données personnelles</h3>
+    <aside class="notes">
+      Transition : compétence C1, analyser les risques du projet et ceux liés aux données personnelles. Livrable associé : l'onglet risques du tableur.
+    </aside>
   </section>
 
   <!-- 13. Synthèse risques -->
@@ -429,6 +492,9 @@
       </tbody>
     </table>
     <p class="tiny" style="margin-top: 0.6em;">→ Cotation Impact (0-3) × Probabilité (0-3) · <code>livrables/analyse-risques.xlsx</code></p>
+    <aside class="notes">
+      Méthode : pour chaque risque, un facteur, un événement redouté, une conséquence, une cotation Impact × Probabilité (0-3 chacun) qui donne la criticité, puis des actions préventives et correctives. 10 risques essentiels (logique POC, resserrés depuis 36). Les 4 risques élevés viennent tous directement du brief : équipe mobile partagée (R1), DS junior dépendant du sous-traitant (R2), fuite de photos (R3), concurrent plus rapide (R8). Chacun a un plan d'action dédié.
+    </aside>
   </section>
 
   <!-- 14. Focus données personnelles -->
@@ -456,6 +522,9 @@
       </div>
     </div>
     <p class="tiny" style="margin-top: 0.6em;">→ L'investissement préventif (RGPD-by-design) maintient ces risques à un niveau maîtrisé.</p>
+    <aside class="notes">
+      Focus demandé par la compétence C1 : les risques sur les données personnelles. R3 (fuite de photos), R9 (non-conformité RGPD/AI Act), R10 (vulnérabilité applicative). En face, les mesures : chiffrement at-rest et in-transit, hébergement Azure UE, RBAC + journalisation, pas de données réelles en environnement de test, DPO et 2 AIPD. Message clé : ces risques restent « moyens » parce qu'on investit en prévention — sans cela ils seraient critiques. En cas de fuite avérée : notification CNIL sous 72 h et information des utilisatrices.
+    </aside>
   </section>
 
   <!-- 15. C3 — Ressources header -->
@@ -463,6 +532,9 @@
     <span class="pill pill-c">C3</span>
     <h1>Ressources</h1>
     <h3>Humaines · Techniques · Financières</h3>
+    <aside class="notes">
+      Transition : compétence C3, dimensionner les ressources humaines, techniques et financières. Livrable associé : l'onglet dimensionnement du tableur. Méthode validée avec le tuteur : chiffrage par use case, RH au TJM, +20 % de maintenance par an, étude de rentabilité.
+    </aside>
   </section>
 
   <!-- 16. Équipe + TJM -->
@@ -480,6 +552,9 @@
       </tbody>
     </table>
     <p class="tiny" style="margin-top: 0.6em;">→ Équipe POC <strong>restreinte</strong> · chiffrage en <strong>jours-homme × TJM</strong> · DS junior épaulé par un sous-traitant senior</p>
+    <aside class="notes">
+      TJM = taux journalier moyen, coût complet employeur pour les internes, prix de prestation pour l'externe. L'équipe reflète le brief : DS junior à 400 €/j encadré par un sous-traitant senior à 800 €/j (le plus cher, mobilisé ponctuellement sur UC3), un développeur, un UX, un PO, un DPO mutualisé. Le chiffrage se fait en jours-homme × TJM, use case par use case.
+    </aside>
   </section>
 
   <!-- 17. Stack technique Azure -->
@@ -499,7 +574,11 @@
         <ul><li>Azure Key Vault (secrets)</li><li>Application Insights (monitoring)</li></ul>
       </div>
     </div>
-    <blockquote class="tiny" style="margin-top: 1em;">🔒 Tous les services en <strong>région France Central</strong> → données personnelles hébergées en UE.</blockquote>
+    <blockquote class="tiny" style="margin-top: 1em;">🔒 Tous les services en <strong>région France Central</strong> → données personnelles hébergées en UE.
+    <br/>🌱 <strong>Juste dimensionnement</strong> : pay-as-you-go, GPU à la demande, purge à 90 j → coût <em>et</em> empreinte environnementale limités.</blockquote>
+    <aside class="notes">
+      Détailler la stack : App Service pour le backend, PostgreSQL pour les données structurées, Blob Storage chiffré pour les photos, Azure AI Vision pour détecter et catégoriser les vêtements, Azure ML avec GPU à la demande pour la segmentation, les embeddings et le compositing 2D de l'essayage, Key Vault et Application Insights pour la sécurité et la supervision. Point impact environnemental : infrastructure au juste besoin — on ne paie et ne consomme que ce qui sert au POC (GPU éteints entre deux usages, purge des données à 90 jours, datacenters français au mix électrique peu carboné).
+    </aside>
   </section>
 
   <!-- 18. Budget POC -->
@@ -534,6 +613,9 @@
       </div>
     </div>
     <p class="tiny" style="margin-top: 0.3em;">→ <code>livrables/budget-fashion-insta.xlsx</code> (généré par <code>scripts/generate_budget_xlsx.py</code>)</p>
+    <aside class="notes">
+      Budget par use case : chaque montant = jours × TJM des profils mobilisés. UC3, cœur IA, concentre logiquement la moitié du budget (24 k€ : DS 18 j, sous-traitant 12 j, dev 12 j, UX 4 j). Total MUST ~49 k€ dont seulement ~1,5 k€ d'Azure — dans l'ordre de grandeur des 50 k€ validé avec le tuteur. S'y ajoutent 20 % de maintenance par an (~10 k€) : correctifs, coûts récurrents cloud, supervision, ré-entraînement léger. Options UC6-8 : ~10,3 k€ de plus si on veut le POC complet.
+    </aside>
   </section>
 
   <!-- 19. Rentabilité -->
@@ -558,6 +640,35 @@
       </div>
     </div>
     <p class="tiny" style="margin-top: 0.4em;">Sensibilité : 2,0 % → ~10,5 mois · 3,0 % → ~7,0 mois</p>
+    <aside class="notes">
+      Étude de rentabilité demandée par le tuteur : panier moyen × taux de conversion. 10 000 utilisateurs actifs × 2,5 % = 250 commandes/mois, × 70 € = 17 500 € de CA, × 40 % de marge = 7 000 €/mois. Rapporté au coût an 1 (~59 k€), le POC se rembourse en ~8,4 mois. Tester la sensibilité : à 2 % → 10,5 mois ; à 3 % → 7 mois. Hypothèse assumée d'un passage à l'échelle post-POC.
+    </aside>
+  </section>
+
+  <!-- 19bis. Projection 3 ans -->
+  <section>
+    <h2>Projection sur 3 ans</h2>
+    <table style="font-size: 0.6em; margin: 0 auto;">
+      <thead><tr><th>Année</th><th>Taux de conversion</th><th>Coût de l'année</th><th>Coût cumulé</th><th>Marge cumulée</th></tr></thead>
+      <tbody>
+        <tr><td><strong>An 1</strong></td><td>2,0 %</td><td>~58,5 k€ (build + maint.)</td><td>~58,5 k€</td><td>~67 k€</td></tr>
+        <tr><td><strong>An 2</strong></td><td>2,5 %</td><td>~9,8 k€ (maintenance)</td><td>~68,3 k€</td><td>~151 k€</td></tr>
+        <tr><td><strong>An 3</strong></td><td>3,0 %</td><td>~9,8 k€ (maintenance)</td><td>~78 k€</td><td><strong>~252 k€</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="grid-2" style="margin-top: 1em;">
+      <div class="card vert">
+        <h4>Lecture</h4>
+        <p class="small">Le <strong>taux de conversion croît avec l'adoption</strong> ; après l'an 1, il ne reste que la maintenance → <strong>l'écart marge / coûts se creuse</strong>.</p>
+      </div>
+      <div class="card or">
+        <h4>Graphique</h4>
+        <p class="small">Courbes <strong>coûts cumulés vs marge cumulée</strong> dans l'onglet « Projection 3 ans » du tableur budget.</p>
+      </div>
+    </div>
+    <aside class="notes">
+      Projection demandée par le tuteur : le taux de conversion évolue par année (2 % → 2,5 % → 3 %). L'an 1 porte le build + la maintenance (~58,5 k€) ; ensuite ~9,8 k€/an de maintenance seulement. La marge cumulée dépasse les coûts cumulés dès l'an 1 et atteint ~252 k€ contre ~78 k€ de coûts en an 3. Préciser honnêtement : hypothèse optimiste d'un déploiement à 10 000 utilisateurs actifs — l'objectif est de montrer l'ordre de grandeur, le POC seul ne génère pas cette marge.
+    </aside>
   </section>
 
   <!-- 20. C4 — RGPD header -->
@@ -565,6 +676,9 @@
     <span class="pill pill-c">C4</span>
     <h1>Cadre légal &amp; éthique</h1>
     <h3>RGPD · AI Act · Charte éthique IA</h3>
+    <aside class="notes">
+      Transition : compétence C4, intégrer les contraintes légales et éthiques de la collecte de données. Livrable associé : le registre RGPD (modèle CNIL) dans le tableur. Textes applicables : RGPD, Loi Informatique &amp; Libertés, AI Act, ePrivacy, et DSP2/PCI-DSS pour l'option paiement.
+    </aside>
   </section>
 
   <!-- 21. RGPD : registre + AIPD -->
@@ -581,6 +695,10 @@
       </tbody>
     </table>
     <p class="tiny" style="margin-top: 0.8em;">→ <strong>2 AIPD</strong> sur T2 et T3 (photos + IA + profilage) · hébergement <strong>Azure région UE</strong> · <code>livrables/registre-rgpd.xlsx</code></p>
+    <p class="tiny" style="color:#9ad;">En clair : consentement jamais pré-coché · minimisation (photos optionnelles, purge 90 j) · droits accès / rectification / effacement / portabilité · chiffrement + hébergement UE · notification CNIL &lt; 72 h en cas de fuite.</p>
+    <aside class="notes">
+      Le registre des traitements est une obligation de l'article 30 du RGPD — modèle CNIL simplifié. 5 traitements, dont 2 impliquant l'IA sur des images de personnes : T2 (photos de garde-robe) et T3 (essayage virtuel avec selfie, donc visage). Ces deux-là cumulent données sensibles + IA + profilage → AIPD obligatoire (article 35), les deux concluent à un risque résiduel acceptable. Savoir redonner les 5 obligations « en clair » listées en bas de slide. Spécificité T3 : rendu stocké en local par défaut, pas côté serveur.
+    </aside>
   </section>
 
   <!-- 22. Éthique IA + AI Act -->
@@ -611,6 +729,9 @@
         </ul>
       </div>
     </div>
+    <aside class="notes">
+      Côté éthique : charte en 6 principes — pas de manipulation, équité (datasets variés, signalement possible), transparence (« pourquoi cette reco ? »), supervision humaine, confidentialité, bien-être (pas de body shaming). Côté AI Act : notre système est classé « risque limité » — c'est de la recommandation et de la vision, pas de l'évaluation de personnes ni de la biométrie d'identification. Obligations principales : transparence (dire que c'est de l'IA, marquer l'essayage comme simulation) et documentation des modèles (model cards).
+    </aside>
   </section>
 
   <!-- 23. C5 — Planning header -->
@@ -618,6 +739,9 @@
     <span class="pill pill-c">C5</span>
     <h1>Planning</h1>
     <h3>Découpage en sprints &amp; pilotage</h3>
+    <aside class="notes">
+      Transition : dernière compétence, C5 — piloter le projet en planifiant les sprints. Méthodologie Scrum, sprints de 2 semaines.
+    </aside>
   </section>
 
   <!-- 24. Timeline POC -->
@@ -641,6 +765,9 @@
       </tbody>
     </table>
     <p class="tiny" style="margin-top: 0.5em;">→ Gantt Mermaid complet dans <code>docs/05-planning-sprints.md</code></p>
+    <aside class="notes">
+      Planning : S0 de setup (archi Azure, CI/CD, design system) puis 6 sprints de 2 semaines, ~3 mois au total, vélocité cible ~22 points pour 136 points à livrer. L'ordre suit la logique de valeur et de dépendances : compte/consentement d'abord, puis garde-robe + IA, recommandation, essayage (S4, sprint critique à 28 points — surveillé de près, plan B côte à côte), RGPD complet, et enfin les options. 5 jalons de J0 (go POC) à J4 (démo + go/no-go produit). Si la capacité manque, les Should/Could de S6 glissent hors POC.
+    </aside>
   </section>
 
   <!-- 25. Cérémonies Scrum -->
@@ -660,14 +787,18 @@
         <h4>Indicateurs de suivi</h4>
         <ul style="font-size: 0.65em;">
           <li>Vélocité (~22 pts / sprint)</li>
+          <li><strong>Burndown chart</strong> (reste à faire → 0)</li>
+          <li>Kanban (GitHub Projects)</li>
           <li>Stories MUST livrées (100 %)</li>
           <li>Qualité reco (precision@5 ≥ 0,60)</li>
-          <li>Latence essayage</li>
           <li>Conformité RGPD (validation DPO)</li>
         </ul>
       </div>
     </div>
     <p class="tiny" style="margin-top: 0.6em;">Plan de glissement : décaler les options (UC6-8) hors POC si la capacité manque.</p>
+    <aside class="notes">
+      Pilotage au quotidien : daily de 15 minutes, review et rétrospective à chaque fin de sprint, COPIL mensuel avec le sponsor et le DPO. Outils : tableau Kanban (GitHub Projects) et burndown chart — la courbe du « reste à faire » en points ; si elle reste au-dessus de l'idéale, le sprint dérape et on le voit dès le daily. La revue des risques se fait à chaque revue de sprint.
+    </aside>
   </section>
 
   <!-- 26. Synthèse compétences -->
@@ -698,6 +829,9 @@
       <div class="desc"><strong>Pilotage &amp; planification des sprints</strong><br/><span class="tiny">S0 + 6 sprints · 136 pts · Gantt Mermaid · 5 jalons · S4 essayage critique</span></div>
       <div class="livre"><span class="pill pill-ok">✓</span><br/><span class="tiny">L6</span></div>
     </div>
+    <aside class="notes">
+      Synthèse : les 5 compétences du référentiel sont couvertes, chacune adossée à un livrable concret. Reprendre en une phrase chacune : C1 → 10 risques cotés dont un focus données personnelles ; C2 → 16 stories / 136 points issues des besoins métiers ; C3 → ~49 k€ MUST chiffrés par use case au TJM + rentabilité ~8,4 mois ; C4 → registre 5 traitements, 2 AIPD, AI Act risque limité ; C5 → S0 + 6 sprints, 5 jalons, burndown.
+    </aside>
   </section>
 
   <!-- 27. Conclusion -->
@@ -713,6 +847,9 @@
 ├── slides/       # Cette présentation reveal.js
 └── AVANCEMENT.md # Tableau de bord du projet</pre>
     <p class="tiny" style="margin-top: 1.5em; color: #777;">P12 · Réalisez le cadrage d'un projet IA (POC) · OpenClassrooms IA Engineer</p>
+    <aside class="notes">
+      Conclure en 3 phrases : le cadrage démontre qu'un POC à ~49 k€ sur ~3 mois peut prouver la valeur de la recommandation IA et de l'essayage virtuel, dans un cadre RGPD solide (hébergement UE, 2 AIPD) ; les risques majeurs du brief sont identifiés et couverts par des plans d'action ; la recommandation est de lancer le POC (jalon J0). Puis ouvrir la discussion.
+    </aside>
   </section>
 
 </div>
