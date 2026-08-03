@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no" />
+  <title>Soutenance P12 — Cadrage projet IA Fashion-Insta</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css" id="theme" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/monokai.css" />
+
+  <style>
+    :root {
+      --rose: #ff4f8b;
+      --rose-light: #ff8fb4;
+      --or: #d4af37;
+      --gris: #1c1c1c;
+      --gris-clair: #2a2a2a;
+      --vert: #43d9ad;
+      --rouge: #ff5e62;
+      --orange: #ffb454;
+    }
+    .reveal { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+    .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+      text-transform: none;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+    .reveal h1 { color: var(--rose); }
+    .reveal h2 { color: var(--rose-light); }
+    .reveal h3 { color: var(--or); }
+    .reveal .small { font-size: 0.7em; }
+    .reveal .tiny { font-size: 0.55em; }
+    .reveal .big-num {
+      font-size: 3em;
+      font-weight: 700;
+      color: var(--rose);
+      line-height: 1;
+    }
+    .reveal .big-num small { font-size: 0.3em; color: #aaa; display: block; margin-top: 0.3em; font-weight: 400; }
+    .reveal table { font-size: 0.55em; }
+    .reveal table th { color: var(--or); border-bottom: 2px solid var(--or); }
+    .reveal table td { border-bottom: 1px solid #333; padding: 0.25em 0.5em; }
+    .reveal .pill {
+      display: inline-block;
+      padding: 0.2em 0.7em;
+      border-radius: 1em;
+      font-size: 0.7em;
+      font-weight: 600;
+      margin: 0.1em;
+    }
+    .pill-must { background: #c1272d; color: white; }
+    .pill-should { background: #f7931e; color: white; }
+    .pill-could { background: #d4af37; color: black; }
+    .pill-wont { background: #555; color: white; }
+    .pill-c { background: var(--rose); color: white; }
+    .pill-ok { background: var(--vert); color: black; }
+    .pill-risk-high { background: var(--rouge); color: white; }
+    .pill-risk-med { background: var(--orange); color: black; }
+    .pill-risk-low { background: var(--vert); color: black; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1em; }
+    .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 1em; }
+
+    .card {
+      background: var(--gris-clair);
+      border-left: 4px solid var(--rose);
+      border-radius: 6px;
+      padding: 0.8em 1em;
+      text-align: left;
+    }
+    .card.or { border-color: var(--or); }
+    .card.vert { border-color: var(--vert); }
+    .card.rouge { border-color: var(--rouge); }
+    .card h4 { margin: 0 0 0.3em 0; font-size: 0.8em; color: var(--rose-light); }
+    .card.or h4 { color: var(--or); }
+    .card.vert h4 { color: var(--vert); }
+    .card.rouge h4 { color: var(--rouge); }
+    .card .num { font-size: 1.8em; font-weight: 700; }
+    .card.or .num { color: var(--or); }
+    .card.vert .num { color: var(--vert); }
+    .card.rouge .num { color: var(--rouge); }
+    .card p, .card ul { font-size: 0.55em; margin: 0.3em 0; }
+
+    .matrix {
+      display: grid;
+      grid-template-columns: 50px repeat(5, 1fr);
+      grid-template-rows: 50px repeat(5, 1fr);
+      gap: 2px;
+      width: 70%;
+      margin: 1em auto;
+      font-size: 0.5em;
+    }
+    .matrix .cell {
+      display: flex; align-items: center; justify-content: center;
+      padding: 0.3em;
+      border-radius: 4px;
+    }
+    .matrix .axis { background: transparent; color: #aaa; font-weight: 600; }
+    .matrix .crit { background: #c1272d; color: white; }
+    .matrix .eleve { background: #e94e1b; color: white; }
+    .matrix .moyen { background: #f7931e; color: black; }
+    .matrix .modere { background: #f1c40f; color: black; }
+    .matrix .faible { background: #43d9ad; color: black; }
+
+    blockquote {
+      border-left: 4px solid var(--or);
+      padding: 0.5em 1em;
+      font-style: italic;
+      background: rgba(212, 175, 55, 0.07);
+    }
+
+    .footer-mention {
+      position: absolute;
+      bottom: 0.5em;
+      right: 1em;
+      font-size: 0.4em;
+      color: #555;
+    }
+
+    .reveal section img { background: transparent; border: none; box-shadow: none; }
+    .reveal pre { font-size: 0.45em; }
+
+    .timeline {
+      display: flex;
+      justify-content: space-between;
+      margin: 1em 0;
+      font-size: 0.55em;
+      position: relative;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 14px;
+      left: 5%;
+      right: 5%;
+      height: 2px;
+      background: var(--or);
+      z-index: 0;
+    }
+    .timeline .step {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      width: 12%;
+    }
+    .timeline .dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--rose);
+      margin: 0 auto 0.4em auto;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+      color: white;
+      font-size: 0.85em;
+    }
+
+    .compet-row {
+      display: grid;
+      grid-template-columns: 60px 1fr 100px;
+      align-items: center;
+      gap: 1em;
+      background: var(--gris-clair);
+      border-radius: 6px;
+      padding: 0.6em 1em;
+      margin: 0.5em 0;
+      text-align: left;
+    }
+    .compet-row .badge {
+      background: var(--rose);
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+    }
+    .compet-row .desc { font-size: 0.7em; }
+    .compet-row .livre { font-size: 0.6em; color: var(--vert); text-align: right; }
+  </style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+  <!-- 1. Couverture -->
+  <section data-background-gradient="linear-gradient(135deg, #1a0a16 0%, #2d1525 50%, #1c1c1c 100%)">
+    <p class="small" style="color: var(--or);">PROJET 12 — Parcours IA Engineer</p>
+    <h1 style="font-size: 2.2em;">Cadrage d'un projet IA</h1>
+    <h2 style="color: var(--rose-light);">Fashion-Insta : POC de recommandation mode par IA</h2>
+    <br/>
+    <p class="small">Soutenance — 2026</p>
+    <p class="tiny" style="color: #888;">OpenClassrooms · Mission de cadrage projet IA · périmètre POC</p>
+    <aside class="notes">
+      Se présenter (AI Engineer, rôle de chef de projet / PO sur la mission). Annoncer l'objet : le cadrage complet d'un POC d'application IA pour Fashion-Insta — pas une ligne de code, un dossier de cadrage. Durée annoncée : ~20 minutes puis échanges.
+    </aside>
+  </section>
+
+  <!-- 2. Agenda -->
+  <section>
+    <h2>Agenda</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h4>1. Le contexte</h4>
+        <p>Client, problématique, vision produit, persona, périmètre <strong>POC</strong> et choix technique <strong>Azure (région UE)</strong></p>
+      </div>
+      <div class="card or">
+        <h4>2. Les 5 compétences validées</h4>
+        <ul>
+          <li><strong>C2</strong> — Besoins métiers &amp; user stories</li>
+          <li><strong>C1</strong> — Analyse des risques + données perso</li>
+          <li><strong>C3</strong> — Ressources RH / tech / financières</li>
+          <li><strong>C4</strong> — Cadre légal et éthique</li>
+          <li><strong>C5</strong> — Planification des sprints</li>
+        </ul>
+      </div>
+    </div>
+    <p class="tiny" style="margin-top: 1em; color: #888;">Projet étudiant · périmètre volontairement resserré (Proof of Concept)</p>
+    <aside class="notes">
+      Annoncer le plan : d'abord le contexte et les choix structurants (POC, Azure UE), puis un passage en revue organisé par compétence : C2 backlog, C1 risques, C3 ressources, C4 légal/éthique, C5 planning. Préciser que chaque partie correspond à un livrable remis.
+    </aside>
+  </section>
+
+  <!-- 3. Contexte Fashion-Insta -->
+  <section>
+    <h2>Fashion-Insta : qui &amp; quoi ?</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h4>Le client &amp; le besoin</h4>
+        <ul>
+          <li>Groupe de mode <strong>multimarque</strong> (catalogue riche, base clients fidélisée)</li>
+          <li>Veut une <strong>app mobile IA</strong> : recommandation à partir de la garde-robe + préférences</li>
+          <li>Avec <strong>essayage virtuel</strong> et e-commerce intégré</li>
+          <li>Besoins recueillis en <strong>atelier métier</strong> (animé par Alicia)</li>
+        </ul>
+      </div>
+      <div class="card rouge">
+        <h4>Les constats du brief (facteurs de risque)</h4>
+        <ul>
+          <li>Data Scientist <strong>junior</strong>, épaulé par un <strong>sous-traitant</strong></li>
+          <li><strong>Délais courts</strong> : un concurrent prépare la même app</li>
+          <li>Développeurs mobiles <strong>partagés</strong> sur une autre app urgente</li>
+          <li>Photos = <strong>données personnelles sensibles</strong></li>
+          <li>Sécurité des données = enjeu majeur de <strong>confiance</strong></li>
+        </ul>
+      </div>
+    </div>
+    <blockquote class="small" style="margin-top: 1em;">
+      « Peut-on prouver, via un POC, qu'une recommandation IA basée sur la garde-robe + un essayage virtuel apporte de la valeur, dans un cadre RGPD ? »
+    </blockquote>
+    <aside class="notes">
+      Présenter le client : Fashion-Insta, groupe de mode multimarque, qui veut lancer une application mobile de recommandation vestimentaire par IA. Les besoins ont été recueillis en atelier avec le métier. Insister sur les 5 constats du brief : ils justifient toute la suite (risques R1, R2, R3, R8 ; choix d'un POC resserré ; RGPD-by-design). Terminer sur la question à laquelle le POC répond.
+    </aside>
+  </section>
+
+  <!-- 4. Vision produit + persona -->
+  <section>
+    <h2>Vision produit &amp; persona</h2>
+    <div class="grid-2">
+      <div class="card or">
+        <h4>Vision</h4>
+        <p>Devenir le <strong>compagnon mode personnel</strong> : style, garde-robe, essayage, achat — sur mobile, dans un cadre <strong>RGPD by design</strong> avec hébergement <strong>UE (Azure France Central)</strong>.</p>
+        <p class="tiny">Le POC valide d'abord la faisabilité et la valeur des briques IA.</p>
+      </div>
+      <div class="card">
+        <h4>Persona principal — Léa, 32 ans</h4>
+        <ul>
+          <li>Cadre urbaine, CSP+, sensible à la mode</li>
+          <li>30 min de temps mode / semaine</li>
+          <li>Achète 1 à 2× / mois en ligne</li>
+          <li>A souvent des <strong>doutes</strong> avant d'acheter</li>
+          <li>Soucieuse de l'<strong>usage de ses données</strong></li>
+        </ul>
+      </div>
+    </div>
+    <aside class="notes">
+      La vision : un compagnon mode personnel, différencié par le RGPD-by-design. Le persona Léa incarne la cible : cadre urbaine pressée, achète en ligne, doute avant d'acheter, attentive à ses données. Tous les use cases sont écrits de son point de vue (« En tant que Léa… »).
+    </aside>
+  </section>
+
+  <!-- 5. Périmètre POC -->
+  <section>
+    <h2>Périmètre POC — use cases</h2>
+    <div class="grid-3" style="font-size: 0.8em;">
+      <div class="card"><h4>UC1 — Compte &amp; connexion</h4><p class="tiny"><span class="pill pill-must">MUST</span> Inscription, login, sécurité</p></div>
+      <div class="card"><h4>UC2 — Profil &amp; préférences</h4><p class="tiny"><span class="pill pill-must">MUST</span> Styles &amp; marques favorites</p></div>
+      <div class="card or"><h4>UC3 — Garde-robe + reco + essayage 2D</h4><p class="tiny"><span class="pill pill-must">MUST</span> <strong>cœur IA</strong> du POC</p></div>
+      <div class="card or"><h4>UC4 — Reco par préférences</h4><p class="tiny"><span class="pill pill-must">MUST</span> Sans photo de garde-robe</p></div>
+      <div class="card"><h4>UC5 — Données personnelles (RGPD)</h4><p class="tiny"><span class="pill pill-must">MUST</span> Consentement, droits, purge</p></div>
+      <div class="card vert"><h4>UC6-8 — Options</h4><p class="tiny"><span class="pill pill-should">Should</span><span class="pill pill-could">Could</span> Feedback, achat, back-office</p></div>
+    </div>
+    <p class="small" style="margin-top: 1em;">→ 5 use cases MUST (cœur du POC) + 3 options chiffrées en supplément</p>
+    <aside class="notes">
+      Décision structurante issue du retour tuteur : raisonner par use case (8 au total), pas par longue liste de fonctionnalités. Le POC se concentre sur les 5 MUST ; UC3 est le cœur IA (garde-robe + recommandation + essayage 2D). Le tunnel d'achat (UC7) est volontairement en option : le POC prouve la valeur de l'IA, pas le e-commerce que Fashion-Insta sait déjà faire. Hors périmètre : essayage génératif, fonctions sociales.
+    </aside>
+  </section>
+
+  <!-- 6. Stratégie technique : Azure UE -->
+  <section>
+    <h2>Choix technique — Azure, région UE</h2>
+    <div class="grid-2">
+      <div class="card vert">
+        <h4>Pourquoi Azure (France Central)</h4>
+        <ul>
+          <li>Services <strong>managés</strong> → mise en route rapide (POC)</li>
+          <li><strong>Paiement à l'usage</strong> → coût maîtrisé sur 3 mois</li>
+          <li>Services IA prêts à l'emploi (Vision, ML)</li>
+          <li>Région <strong>UE</strong> → données hébergées en Europe</li>
+        </ul>
+      </div>
+      <div class="card or">
+        <h4>Argument RGPD réaliste</h4>
+        <p>Les photos (données personnelles) <strong>restent en UE</strong>, ce qui soutient l'engagement « RGPD-by-design » <strong>sans le surcoût</strong> d'une infrastructure 100 % auto-hébergée.</p>
+        <p class="tiny">Adapté à un POC étudiant : pragmatique et défendable.</p>
+      </div>
+    </div>
+    <aside class="notes">
+      Choix technique assumé : services managés Azure en région France Central. Trois arguments : rapidité de mise en route pour un POC de 3 mois, paiement à l'usage (coût maîtrisé, ~1,5 k€ sur le POC), et données personnelles hébergées en UE — argument RGPD réaliste, sans le surcoût d'un auto-hébergement souverain. Si on me demande une alternative : AWS/GCP équivalents, ou OVHcloud pour du souverain — mais moins de services IA prêts à l'emploi.
+    </aside>
+  </section>
+
+  <!-- 7. Objectifs SMART POC -->
+  <section>
+    <h2>Objectifs SMART du POC</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h4>Faisabilité IA</h4>
+        <p>Reco garde-robe : <strong>precision@5 ≥ 0,60</strong></p>
+        <p>Essayage 2D : rendu en <strong>quelques secondes</strong></p>
+      </div>
+      <div class="card or">
+        <h4>Valeur business</h4>
+        <p>Projection conversion <strong>2,5 %</strong></p>
+        <p>Panier moyen <strong>70 €</strong></p>
+        <p>Rentabilité <strong>~8,4 mois</strong></p>
+      </div>
+      <div class="card vert">
+        <h4>Conformité</h4>
+        <p><strong>Validation DPO</strong> avant la démo</p>
+        <p>5 traitements + <strong>2 AIPD</strong></p>
+        <p>Données hébergées <strong>en UE</strong></p>
+      </div>
+    </div>
+    <aside class="notes">
+      Objectifs SMART de niveau POC : démontrer la faisabilité (precision@5 ≥ 0,60 sur la reco, essayage 2D convaincant pour ≥ 70 % d'un panel), dans le budget (≤ ~50 k€ MUST), avec validation DPO avant la démo. Precision@5 = proportion de recommandations pertinentes parmi les 5 premières proposées.
+    </aside>
+  </section>
+
+  <!-- 8. Parties prenantes -->
+  <section>
+    <h2>Parties prenantes (équipe POC)</h2>
+    <table style="font-size: 0.5em; margin: 0 auto;">
+      <thead><tr><th>Acteur</th><th>Type</th><th>Rôle</th><th>Stratégie</th></tr></thead>
+      <tbody>
+        <tr><td>Sponsor (DG)</td><td>Interne</td><td>Finance, arbitre</td><td><strong>Gérer de près</strong> (COPIL mensuel)</td></tr>
+        <tr><td>Chef de projet / PO</td><td>Interne</td><td>Pilotage, priorisation</td><td>Au cœur du dispositif</td></tr>
+        <tr><td>Métier (Alicia)</td><td>Interne</td><td>Besoins, validation produit</td><td>Revue de sprint</td></tr>
+        <tr><td>DS junior + sous-traitant IA</td><td>Int. / Ext.</td><td>Modèles IA (cœur UC3)</td><td>Transfert de compétences</td></tr>
+        <tr><td>Développeur / UX</td><td>Interne</td><td>App, backend Azure, UX</td><td>Specs claires</td></tr>
+        <tr><td>DPO</td><td>Interne</td><td>Conformité RGPD / AIPD</td><td>Veto possible</td></tr>
+        <tr><td>Utilisatrices testeuses</td><td>Externe</td><td>Retours du POC</td><td>Tests + feedback</td></tr>
+      </tbody>
+    </table>
+    <p class="tiny" style="margin-top: 0.5em;">→ RACI simplifié dans <code>docs/02-parties-prenantes.md</code></p>
+    <aside class="notes">
+      Équipe POC volontairement restreinte. Trois points à souligner : le sponsor est géré de près via le COPIL mensuel ; le binôme DS junior + sous-traitant IA senior organise un transfert de compétences (réponse au constat du brief) ; le DPO a un droit de veto sur la conformité. Une matrice RACI de 12 activités précise qui Réalise, qui est responsable (A), qui est Consulté, Informé.
+    </aside>
+  </section>
+
+  <!-- 9. C2 — Backlog header -->
+  <section data-background-gradient="linear-gradient(135deg, #1a0a16 0%, #2d1525 100%)">
+    <span class="pill pill-c">C2</span>
+    <h1>Backlog produit</h1>
+    <h3>Identifier les besoins métiers et les formaliser en user stories</h3>
+    <aside class="notes">
+      Transition : première compétence, C2 — partir des besoins métiers et les formaliser en user stories. Livrable associé : le backlog Excel.
+    </aside>
+  </section>
+
+  <!-- 9bis. Démarche de recueil des besoins (C2) -->
+  <section>
+    <h2>Du besoin métier au backlog</h2>
+    <div class="timeline" style="font-size: 0.6em; margin: 1.5em 0;">
+      <div class="step" style="width: 22%;"><div class="dot">1</div><strong>Atelier métier</strong><br/>Brainstorming animé par Alicia avec les équipes</div>
+      <div class="step" style="width: 22%;"><div class="dot">2</div><strong>Brief récupéré</strong><br/>Document d'expression des besoins</div>
+      <div class="step" style="width: 22%;"><div class="dot">3</div><strong>Compréhension vérifiée</strong><br/>Reformulation + questions + validation métier</div>
+      <div class="step" style="width: 22%;"><div class="dot">4</div><strong>Formalisation</strong><br/>Use cases → user stories priorisées</div>
+    </div>
+    <div class="grid-2" style="margin-top: 1em;">
+      <div class="card">
+        <h4>Format des user stories</h4>
+        <p class="small"><strong>En tant que</strong> [persona], <strong>je veux</strong> [action], <strong>afin de</strong> [bénéfice]</p>
+        <p class="tiny">+ critères d'acceptation + données nécessaires</p>
+      </div>
+      <div class="card or">
+        <h4>Priorisation &amp; estimation</h4>
+        <p class="small"><strong>MoSCoW</strong> (Must / Should / Could) &amp; <strong>Fibonacci</strong> (1, 3, 5, 8, 13, 20)</p>
+        <p class="tiny">+ Definition of Ready / Definition of Done</p>
+      </div>
+    </div>
+    <aside class="notes">
+      Montrer la démarche C2 : on ne part pas de rien, les besoins ont été exprimés en atelier métier (document d'expression des besoins fourni). Je l'ai relu, reformulé, validé, puis traduit en 8 use cases et 16 user stories. Chaque story suit le format standard, est priorisée MoSCoW et estimée en points Fibonacci (échelle relative de complexité, pas des jours). DoR = conditions pour entrer en sprint ; DoD = conditions pour être considérée finie.
+    </aside>
+  </section>
+
+  <!-- 10. Backlog en chiffres -->
+  <section>
+    <h2>Backlog en chiffres</h2>
+    <div class="grid-4">
+      <div class="card">
+        <div class="num">8</div>
+        <p>Use cases</p>
+      </div>
+      <div class="card or">
+        <div class="num">16</div>
+        <p>User stories</p>
+      </div>
+      <div class="card vert">
+        <div class="num">136</div>
+        <p>Points Fibonacci</p>
+      </div>
+      <div class="card rouge">
+        <div class="num">5</div>
+        <p>Use cases MUST</p>
+      </div>
+    </div>
+    <div style="margin-top: 1em; text-align: center;">
+      <span class="pill pill-must">Must (11 US)</span>
+      <span class="pill pill-should">Should (4 US)</span>
+      <span class="pill pill-could">Could (1 US)</span>
+    </div>
+    <p class="tiny" style="margin-top: 1em;">→ Backlog <strong>global</strong> (logique POC) · MoSCoW + Fibonacci · <code>livrables/backlog-fashion-insta.xlsx</code> + <code>docs/06-backlog-stories.md</code></p>
+    <aside class="notes">
+      Les chiffres à retenir : 8 use cases, 16 user stories, 136 points, dont 11 Must / 4 Should / 1 Could. UC3 (cœur IA) concentre à lui seul 5 stories et 62 points — c'est normal, c'est l'objet du POC. Le fichier Excel reprend les 6 colonnes du template fourni + 3 colonnes de pilotage (MoSCoW, sprint cible, critères d'acceptation).
+    </aside>
+  </section>
+
+  <!-- 11. Backlog exemple US -->
+  <section>
+    <h2>Exemple de user story</h2>
+    <div class="card or" style="font-size: 0.75em;">
+      <h4>US-08 — Essayage virtuel 2D</h4>
+      <p><strong>En tant que</strong> Léa, <strong>je veux</strong> voir un vêtement recommandé superposé sur ma photo, <strong>afin de</strong> juger du rendu avant d'acheter.</p>
+      <p style="margin-top: 0.6em;"><strong>Critères d'acceptation</strong></p>
+      <ul style="font-size: 0.85em;">
+        <li>Compositing 2D via Azure ML</li>
+        <li>Rendu en quelques secondes</li>
+        <li>Inférence en <strong>région UE</strong></li>
+        <li>Fallback « affichage côte à côte » si échec</li>
+        <li>Image marquée comme « simulation »</li>
+      </ul>
+      <p style="margin-top: 0.6em;">
+        <span class="pill pill-must">MUST</span>
+        <span class="pill" style="background: var(--or); color: black;">20 pts</span>
+        <span class="pill" style="background: #444;">Sprint 4</span>
+        <span class="pill" style="background: var(--rouge); color: white;">Liée risque R5</span>
+      </p>
+    </div>
+    <aside class="notes">
+      Dérouler l'exemple : US-08, l'essayage virtuel 2D, la story la plus lourde (20 points). Montrer le lien entre besoins → story → critères d'acceptation → risque (R5 : essayage jugé peu réaliste, avec un plan B « affichage côte à côte ») → sprint 4. C'est cette traçabilité qui fait un bon backlog.
+    </aside>
+  </section>
+
+  <!-- 12. C1 — Risques header -->
+  <section data-background-gradient="linear-gradient(135deg, #2d0a10 0%, #5a1015 100%)">
+    <span class="pill pill-c">C1</span>
+    <h1>Analyse des risques</h1>
+    <h3>Risques projet + données personnelles</h3>
+    <aside class="notes">
+      Transition : compétence C1, analyser les risques du projet et ceux liés aux données personnelles. Livrable associé : l'onglet risques du tableur.
+    </aside>
+  </section>
+
+  <!-- 13. Synthèse risques -->
+  <section>
+    <h2>10 risques essentiels (logique POC)</h2>
+    <div class="grid-3" style="margin-bottom: 0.8em;">
+      <div class="card rouge"><div class="num">4</div><p>🟠 Élevés</p></div>
+      <div class="card or"><div class="num">6</div><p>🟡 Moyens</p></div>
+      <div class="card vert"><div class="num">3</div><p>liés aux données perso</p></div>
+    </div>
+    <table style="font-size: 0.5em;">
+      <thead><tr><th>ID</th><th>Risque (issu du brief)</th><th>I×P</th><th>Niveau</th></tr></thead>
+      <tbody>
+        <tr><td><strong>R1</strong></td><td>Équipe mobile partagée → indisponibilité</td><td>6</td><td><span class="pill pill-risk-med">Élevé</span></td></tr>
+        <tr><td><strong>R2</strong></td><td>DS junior dépendant du sous-traitant IA</td><td>6</td><td><span class="pill pill-risk-med">Élevé</span></td></tr>
+        <tr><td><strong>R3</strong></td><td>Fuite / mauvaise gestion des photos</td><td>6</td><td><span class="pill pill-risk-med">Élevé</span></td></tr>
+        <tr><td><strong>R8</strong></td><td>Concurrent plus rapide (time-to-market)</td><td>6</td><td><span class="pill pill-risk-med">Élevé</span></td></tr>
+      </tbody>
+    </table>
+    <p class="tiny" style="margin-top: 0.6em;">→ Cotation Impact (0-3) × Probabilité (0-3) · <code>livrables/analyse-risques.xlsx</code></p>
+    <aside class="notes">
+      Méthode : pour chaque risque, un facteur, un événement redouté, une conséquence, une cotation Impact × Probabilité (0-3 chacun) qui donne la criticité, puis des actions préventives et correctives. 10 risques essentiels (logique POC, resserrés depuis 36). Les 4 risques élevés viennent tous directement du brief : équipe mobile partagée (R1), DS junior dépendant du sous-traitant (R2), fuite de photos (R3), concurrent plus rapide (R8). Chacun a un plan d'action dédié.
+    </aside>
+  </section>
+
+  <!-- 14. Focus données personnelles -->
+  <section>
+    <h2>Focus C1 — Risques sur données personnelles</h2>
+    <div class="grid-2">
+      <div class="card rouge">
+        <h4>3 risques sur les photos</h4>
+        <ul>
+          <li><strong>R3</strong> — Fuite / mauvaise gestion des photos</li>
+          <li><strong>R9</strong> — Non-conformité RGPD / AI Act</li>
+          <li><strong>R10</strong> — Vulnérabilité applicative / accès non autorisé</li>
+        </ul>
+      </div>
+      <div class="card vert">
+        <h4>Mesures structurantes</h4>
+        <ul>
+          <li>Chiffrement at-rest / in-transit</li>
+          <li>Hébergement <strong>Azure région UE</strong></li>
+          <li>Accès restreint (RBAC) + journalisation</li>
+          <li>Pas de données réelles en test</li>
+          <li>DPO impliqué, 2 AIPD (T2, T3)</li>
+          <li>Droits utilisateurs (UC5) : accès, effacement, portabilité</li>
+        </ul>
+      </div>
+    </div>
+    <p class="tiny" style="margin-top: 0.6em;">→ L'investissement préventif (RGPD-by-design) maintient ces risques à un niveau maîtrisé.</p>
+    <aside class="notes">
+      Focus demandé par la compétence C1 : les risques sur les données personnelles. R3 (fuite de photos), R9 (non-conformité RGPD/AI Act), R10 (vulnérabilité applicative). En face, les mesures : chiffrement at-rest et in-transit, hébergement Azure UE, RBAC + journalisation, pas de données réelles en environnement de test, DPO et 2 AIPD. Message clé : ces risques restent « moyens » parce qu'on investit en prévention — sans cela ils seraient critiques. En cas de fuite avérée : notification CNIL sous 72 h et information des utilisatrices.
+    </aside>
+  </section>
+
+  <!-- 15. C3 — Ressources header -->
+  <section data-background-gradient="linear-gradient(135deg, #0a1a2d 0%, #15305a 100%)">
+    <span class="pill pill-c">C3</span>
+    <h1>Ressources</h1>
+    <h3>Humaines · Techniques · Financières</h3>
+    <aside class="notes">
+      Transition : compétence C3, dimensionner les ressources humaines, techniques et financières. Livrable associé : l'onglet dimensionnement du tableur. Méthode validée avec le tuteur : chiffrage par use case, RH au TJM, +20 % de maintenance par an, étude de rentabilité.
+    </aside>
+  </section>
+
+  <!-- 16. Équipe + TJM -->
+  <section>
+    <h2>Ressources humaines — TJM</h2>
+    <table style="font-size: 0.55em;">
+      <thead><tr><th>Rôle</th><th>Mode</th><th>TJM (€ HT/j)</th></tr></thead>
+      <tbody>
+        <tr><td>Chef de projet / Product Owner</td><td>Interne</td><td>600</td></tr>
+        <tr><td>Data Scientist junior</td><td>Interne</td><td>400</td></tr>
+        <tr><td>Sous-traitant Data Scientist senior (IA)</td><td>Externe</td><td>800</td></tr>
+        <tr><td>Développeur (back + mobile)</td><td>Interne</td><td>450</td></tr>
+        <tr><td>UX/UI Designer</td><td>Interne</td><td>450</td></tr>
+        <tr><td>DPO (conseil ponctuel)</td><td>Interne mutualisé</td><td>600</td></tr>
+      </tbody>
+    </table>
+    <p class="tiny" style="margin-top: 0.6em;">→ Équipe POC <strong>restreinte</strong> · chiffrage en <strong>jours-homme × TJM</strong> · DS junior épaulé par un sous-traitant senior</p>
+    <aside class="notes">
+      TJM = taux journalier moyen, coût complet employeur pour les internes, prix de prestation pour l'externe. L'équipe reflète le brief : DS junior à 400 €/j encadré par un sous-traitant senior à 800 €/j (le plus cher, mobilisé ponctuellement sur UC3), un développeur, un UX, un PO, un DPO mutualisé. Le chiffrage se fait en jours-homme × TJM, use case par use case.
+    </aside>
+  </section>
+
+  <!-- 17. Stack technique Azure -->
+  <section>
+    <h2>Ressources techniques — Azure (région UE)</h2>
+    <div class="grid-3" style="font-size: 0.62em;">
+      <div class="card">
+        <h4>Application</h4>
+        <ul><li>Azure App Service / Container Apps</li><li>Azure Database for PostgreSQL</li></ul>
+      </div>
+      <div class="card or">
+        <h4>Données &amp; IA</h4>
+        <ul><li>Azure Blob Storage (photos chiffrées)</li><li>Azure AI Vision (catégorisation)</li><li>Azure Machine Learning (segmentation, embeddings, essayage 2D)</li></ul>
+      </div>
+      <div class="card vert">
+        <h4>Sécurité &amp; supervision</h4>
+        <ul><li>Azure Key Vault (secrets)</li><li>Application Insights (monitoring)</li></ul>
+      </div>
+    </div>
+    <blockquote class="tiny" style="margin-top: 1em;">🔒 Tous les services en <strong>région France Central</strong> → données personnelles hébergées en UE.
+    <br/>🌱 <strong>Juste dimensionnement</strong> : pay-as-you-go, GPU à la demande, purge à 90 j → coût <em>et</em> empreinte environnementale limités.</blockquote>
+    <aside class="notes">
+      Détailler la stack : App Service pour le backend, PostgreSQL pour les données structurées, Blob Storage chiffré pour les photos, Azure AI Vision pour détecter et catégoriser les vêtements, Azure ML avec GPU à la demande pour la segmentation, les embeddings et le compositing 2D de l'essayage, Key Vault et Application Insights pour la sécurité et la supervision. Point impact environnemental : infrastructure au juste besoin — on ne paie et ne consomme que ce qui sert au POC (GPU éteints entre deux usages, purge des données à 90 jours, datacenters français au mix électrique peu carboné).
+    </aside>
+  </section>
+
+  <!-- 18. Budget POC -->
+  <section>
+    <h2>Ressources financières — budget POC</h2>
+    <div class="grid-2">
+      <div class="card or">
+        <h4>Budget par use case (MUST)</h4>
+        <table style="font-size: 0.62em; width: 100%;">
+          <tr><td>UC1 — Compte &amp; connexion</td><td style="text-align:right;">3,3 k€</td></tr>
+          <tr><td>UC2 — Profil &amp; préférences</td><td style="text-align:right;">3,2 k€</td></tr>
+          <tr><td>UC3 — Garde-robe + reco + essayage</td><td style="text-align:right;"><strong>24,0 k€</strong></td></tr>
+          <tr><td>UC4 — Reco par préférences</td><td style="text-align:right;">4,2 k€</td></tr>
+          <tr><td>UC5 — RGPD socle</td><td style="text-align:right;">3,5 k€</td></tr>
+          <tr><td>Transverse (gestion, archi, tests)</td><td style="text-align:right;">9,2 k€</td></tr>
+          <tr><td>Azure (POC ~3 mois)</td><td style="text-align:right;">~1,5 k€</td></tr>
+          <tr style="border-top: 2px solid var(--or);"><td><strong>TOTAL POC MUST</strong></td><td style="text-align:right;"><strong>~49 k€</strong></td></tr>
+        </table>
+        <p class="tiny" style="margin-top:0.3em;">✅ Ordre de grandeur visé respecté : <strong>&lt; 50 k€</strong></p>
+      </div>
+      <div class="card vert">
+        <h4>Synthèse &amp; maintenance</h4>
+        <table style="font-size: 0.62em; width: 100%;">
+          <tr><td>Build MUST</td><td style="text-align:right;">~49 k€</td></tr>
+          <tr><td>Maintenance (20 %/an)</td><td style="text-align:right;">~10 k€</td></tr>
+          <tr style="border-top: 2px solid var(--vert);"><td><strong>Coût total an 1 (MUST)</strong></td><td style="text-align:right;"><strong>~59 k€</strong></td></tr>
+          <tr><td colspan="2" style="padding-top:0.5em;"><em>Options (UC6-8)</em></td></tr>
+          <tr><td>POC complet (build)</td><td style="text-align:right;">~60 k€</td></tr>
+          <tr><td>Total an 1 (complet)</td><td style="text-align:right;">~72 k€</td></tr>
+        </table>
+        <p class="tiny" style="margin-top:0.3em;">Tunnel d'achat/paiement classé en <strong>option</strong> (pas le cœur du POC).</p>
+      </div>
+    </div>
+    <p class="tiny" style="margin-top: 0.3em;">→ <code>livrables/budget-fashion-insta.xlsx</code> (généré par <code>scripts/generate_budget_xlsx.py</code>)</p>
+    <aside class="notes">
+      Budget par use case : chaque montant = jours × TJM des profils mobilisés. UC3, cœur IA, concentre logiquement la moitié du budget (24 k€ : DS 18 j, sous-traitant 12 j, dev 12 j, UX 4 j). Total MUST ~49 k€ dont seulement ~1,5 k€ d'Azure — dans l'ordre de grandeur des 50 k€ validé avec le tuteur. S'y ajoutent 20 % de maintenance par an (~10 k€) : correctifs, coûts récurrents cloud, supervision, ré-entraînement léger. Options UC6-8 : ~10,3 k€ de plus si on veut le POC complet.
+    </aside>
+  </section>
+
+  <!-- 19. Rentabilité -->
+  <section>
+    <h2>Étude de rentabilité</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h4>Hypothèses (projection post-POC)</h4>
+        <table style="font-size: 0.7em; width: 100%;">
+          <tr><td>Utilisateurs actifs / mois</td><td style="text-align:right;">10 000</td></tr>
+          <tr><td>Taux de conversion (reco)</td><td style="text-align:right;">2,5 %</td></tr>
+          <tr><td>Panier moyen (AOV)</td><td style="text-align:right;">70 €</td></tr>
+          <tr><td>Marge commerciale nette</td><td style="text-align:right;">40 %</td></tr>
+        </table>
+      </div>
+      <div class="card vert">
+        <h4>Calcul</h4>
+        <p class="small">250 commandes/mois × 70 € = <strong>17 500 €</strong> de CA</p>
+        <p class="small">Marge/mois = 17 500 € × 40 % = <strong>7 000 €</strong></p>
+        <p class="small">Coût total an 1 ≈ 59 k€</p>
+        <p style="margin-top:0.4em;"><span class="big-num" style="font-size:1.6em;">~8,4 mois<small>seuil de rentabilité (hypothèse médiane)</small></span></p>
+      </div>
+    </div>
+    <p class="tiny" style="margin-top: 0.4em;">Sensibilité : 2,0 % → ~10,5 mois · 3,0 % → ~7,0 mois</p>
+    <aside class="notes">
+      Étude de rentabilité demandée par le tuteur : panier moyen × taux de conversion. 10 000 utilisateurs actifs × 2,5 % = 250 commandes/mois, × 70 € = 17 500 € de CA, × 40 % de marge = 7 000 €/mois. Rapporté au coût an 1 (~59 k€), le POC se rembourse en ~8,4 mois. Tester la sensibilité : à 2 % → 10,5 mois ; à 3 % → 7 mois. Hypothèse assumée d'un passage à l'échelle post-POC.
+    </aside>
+  </section>
+
+  <!-- 19bis. Projection 3 ans -->
+  <section>
+    <h2>Projection sur 3 ans</h2>
+    <table style="font-size: 0.6em; margin: 0 auto;">
+      <thead><tr><th>Année</th><th>Taux de conversion</th><th>Coût de l'année</th><th>Coût cumulé</th><th>Marge cumulée</th></tr></thead>
+      <tbody>
+        <tr><td><strong>An 1</strong></td><td>2,0 %</td><td>~58,5 k€ (build + maint.)</td><td>~58,5 k€</td><td>~67 k€</td></tr>
+        <tr><td><strong>An 2</strong></td><td>2,5 %</td><td>~9,8 k€ (maintenance)</td><td>~68,3 k€</td><td>~151 k€</td></tr>
+        <tr><td><strong>An 3</strong></td><td>3,0 %</td><td>~9,8 k€ (maintenance)</td><td>~78 k€</td><td><strong>~252 k€</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="grid-2" style="margin-top: 1em;">
+      <div class="card vert">
+        <h4>Lecture</h4>
+        <p class="small">Le <strong>taux de conversion croît avec l'adoption</strong> ; après l'an 1, il ne reste que la maintenance → <strong>l'écart marge / coûts se creuse</strong>.</p>
+      </div>
+      <div class="card or">
+        <h4>Graphique</h4>
+        <p class="small">Courbes <strong>coûts cumulés vs marge cumulée</strong> dans l'onglet « Projection 3 ans » du tableur budget.</p>
+      </div>
+    </div>
+    <aside class="notes">
+      Projection demandée par le tuteur : le taux de conversion évolue par année (2 % → 2,5 % → 3 %). L'an 1 porte le build + la maintenance (~58,5 k€) ; ensuite ~9,8 k€/an de maintenance seulement. La marge cumulée dépasse les coûts cumulés dès l'an 1 et atteint ~252 k€ contre ~78 k€ de coûts en an 3. Préciser honnêtement : hypothèse optimiste d'un déploiement à 10 000 utilisateurs actifs — l'objectif est de montrer l'ordre de grandeur, le POC seul ne génère pas cette marge.
+    </aside>
+  </section>
+
+  <!-- 20. C4 — RGPD header -->
+  <section data-background-gradient="linear-gradient(135deg, #0a2d1a 0%, #105a2d 100%)">
+    <span class="pill pill-c">C4</span>
+    <h1>Cadre légal &amp; éthique</h1>
+    <h3>RGPD · AI Act · Charte éthique IA</h3>
+    <aside class="notes">
+      Transition : compétence C4, intégrer les contraintes légales et éthiques de la collecte de données. Livrable associé : le registre RGPD (modèle CNIL) dans le tableur. Textes applicables : RGPD, Loi Informatique &amp; Libertés, AI Act, ePrivacy, et DSP2/PCI-DSS pour l'option paiement.
+    </aside>
+  </section>
+
+  <!-- 21. RGPD : registre + AIPD -->
+  <section>
+    <h2>RGPD — Registre des 5 traitements</h2>
+    <table style="font-size: 0.5em;">
+      <thead><tr><th>#</th><th>Traitement</th><th>Données sensibles</th><th>AIPD</th></tr></thead>
+      <tbody>
+        <tr><td>T1</td><td>Gestion des comptes utilisatrices</td><td>Non</td><td>—</td></tr>
+        <tr><td><strong>T2</strong></td><td>Reco IA basée sur photos de garde-robe</td><td><strong>Oui</strong> (images)</td><td><span class="pill pill-risk-high">OUI</span></td></tr>
+        <tr><td><strong>T3</strong></td><td>Essayage virtuel 2D (selfie)</td><td><strong>Oui</strong> (visage)</td><td><span class="pill pill-risk-high">OUI</span></td></tr>
+        <tr><td>T4</td><td>Reco basée sur préférences déclaratives</td><td>Non</td><td>—</td></tr>
+        <tr><td>T5</td><td>Tunnel d'achat &amp; paiement <em>(option)</em></td><td>Non</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <p class="tiny" style="margin-top: 0.8em;">→ <strong>2 AIPD</strong> sur T2 et T3 (photos + IA + profilage) · hébergement <strong>Azure région UE</strong> · <code>livrables/registre-rgpd.xlsx</code></p>
+    <p class="tiny" style="color:#9ad;">En clair : consentement jamais pré-coché · minimisation (photos optionnelles, purge 90 j) · droits accès / rectification / effacement / portabilité · chiffrement + hébergement UE · notification CNIL &lt; 72 h en cas de fuite.</p>
+    <aside class="notes">
+      Le registre des traitements est une obligation de l'article 30 du RGPD — modèle CNIL simplifié. 5 traitements, dont 2 impliquant l'IA sur des images de personnes : T2 (photos de garde-robe) et T3 (essayage virtuel avec selfie, donc visage). Ces deux-là cumulent données sensibles + IA + profilage → AIPD obligatoire (article 35), les deux concluent à un risque résiduel acceptable. Savoir redonner les 5 obligations « en clair » listées en bas de slide. Spécificité T3 : rendu stocké en local par défaut, pas côté serveur.
+    </aside>
+  </section>
+
+  <!-- 22. Éthique IA + AI Act -->
+  <section>
+    <h2>Éthique IA &amp; AI Act</h2>
+    <div class="grid-2">
+      <div class="card vert">
+        <h4>Charte éthique IA</h4>
+        <ul style="font-size: 0.62em;">
+          <li>Bénéfice &amp; non-manipulation (pas de dark patterns)</li>
+          <li>Équité (dataset varié, signalement)</li>
+          <li>Transparence (« pourquoi cette reco ? »)</li>
+          <li>Supervision humaine (l'achat reste libre)</li>
+          <li>Confidentialité (données en UE)</li>
+          <li>Bien-être (pas de body shaming)</li>
+        </ul>
+      </div>
+      <div class="card or">
+        <h4>Conformité AI Act</h4>
+        <p class="small">Classification :</p>
+        <p><span class="pill pill-risk-med">Risque limité</span></p>
+        <p class="tiny">Recommandation + vision (pas d'évaluation de personnes)</p>
+        <p class="small" style="margin-top: 0.5em;">Obligations :</p>
+        <ul style="font-size: 0.62em;">
+          <li>Informer que les recos sont propulsées par IA</li>
+          <li>Mention « aperçu indicatif » sur l'essayage</li>
+          <li>Documentation simple des modèles (model cards)</li>
+        </ul>
+      </div>
+    </div>
+    <aside class="notes">
+      Côté éthique : charte en 6 principes — pas de manipulation, équité (datasets variés, signalement possible), transparence (« pourquoi cette reco ? »), supervision humaine, confidentialité, bien-être (pas de body shaming). Côté AI Act : notre système est classé « risque limité » — c'est de la recommandation et de la vision, pas de l'évaluation de personnes ni de la biométrie d'identification. Obligations principales : transparence (dire que c'est de l'IA, marquer l'essayage comme simulation) et documentation des modèles (model cards).
+    </aside>
+  </section>
+
+  <!-- 23. C5 — Planning header -->
+  <section data-background-gradient="linear-gradient(135deg, #2d1a0a 0%, #5a2f15 100%)">
+    <span class="pill pill-c">C5</span>
+    <h1>Planning</h1>
+    <h3>Découpage en sprints &amp; pilotage</h3>
+    <aside class="notes">
+      Transition : dernière compétence, C5 — piloter le projet en planifiant les sprints. Méthodologie Scrum, sprints de 2 semaines.
+    </aside>
+  </section>
+
+  <!-- 24. Timeline POC -->
+  <section>
+    <h2>Planning POC — S0 + 6 sprints (~3 mois)</h2>
+    <div class="grid-3" style="margin-bottom: 0.8em;">
+      <div class="card"><div class="num">6</div><p>Sprints de 2 sem<br/>(+ S0 setup)</p></div>
+      <div class="card or"><div class="num">~22</div><p>Points / sprint<br/>vélocité cible</p></div>
+      <div class="card vert"><div class="num">5</div><p>Jalons<br/>(J0 → J4)</p></div>
+    </div>
+    <table style="font-size: 0.5em;">
+      <thead><tr><th>Sprint</th><th>Objectif</th><th>US</th><th>Pts</th></tr></thead>
+      <tbody>
+        <tr><td>S0</td><td>Setup (archi Azure, CI/CD, design)</td><td>—</td><td>—</td></tr>
+        <tr><td>S1</td><td>Compte + préférences + consentement</td><td>US-01,02,03,11</td><td>21</td></tr>
+        <tr><td>S2</td><td>Garde-robe + IA segmentation</td><td>US-05,06</td><td>21</td></tr>
+        <tr><td>S3</td><td>Recommandations</td><td>US-07,10</td><td>21</td></tr>
+        <tr style="background: rgba(255,94,98,0.15);"><td><strong>S4</strong></td><td><strong>Essayage virtuel 2D (critique)</strong></td><td>US-08,09</td><td><strong>28</strong></td></tr>
+        <tr><td>S5</td><td>RGPD complet + feedback</td><td>US-12,13,14</td><td>21</td></tr>
+        <tr><td>S6</td><td>Options (tendances, achat, back-office)</td><td>US-04,15,16</td><td>24</td></tr>
+      </tbody>
+    </table>
+    <p class="tiny" style="margin-top: 0.5em;">→ Gantt Mermaid complet dans <code>docs/05-planning-sprints.md</code></p>
+    <aside class="notes">
+      Planning : S0 de setup (archi Azure, CI/CD, design system) puis 6 sprints de 2 semaines, ~3 mois au total, vélocité cible ~22 points pour 136 points à livrer. L'ordre suit la logique de valeur et de dépendances : compte/consentement d'abord, puis garde-robe + IA, recommandation, essayage (S4, sprint critique à 28 points — surveillé de près, plan B côte à côte), RGPD complet, et enfin les options. 5 jalons de J0 (go POC) à J4 (démo + go/no-go produit). Si la capacité manque, les Should/Could de S6 glissent hors POC.
+    </aside>
+  </section>
+
+  <!-- 25. Cérémonies Scrum -->
+  <section>
+    <h2>Cérémonies Scrum &amp; pilotage</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h4>Cérémonies</h4>
+        <table style="font-size: 0.6em; width: 100%;">
+          <tr><td>Début de sprint</td><td>Sprint Planning (1-2 h)</td></tr>
+          <tr><td>Quotidien</td><td>Daily 15 min</td></tr>
+          <tr><td>Fin de sprint</td><td>Review + Rétro</td></tr>
+          <tr><td>1× / mois</td><td>COPIL (sponsor, DPO)</td></tr>
+        </table>
+      </div>
+      <div class="card or">
+        <h4>Indicateurs de suivi</h4>
+        <ul style="font-size: 0.65em;">
+          <li>Vélocité (~22 pts / sprint)</li>
+          <li><strong>Burndown chart</strong> (reste à faire → 0)</li>
+          <li>Kanban (GitHub Projects)</li>
+          <li>Stories MUST livrées (100 %)</li>
+          <li>Qualité reco (precision@5 ≥ 0,60)</li>
+          <li>Conformité RGPD (validation DPO)</li>
+        </ul>
+      </div>
+    </div>
+    <p class="tiny" style="margin-top: 0.6em;">Plan de glissement : décaler les options (UC6-8) hors POC si la capacité manque.</p>
+    <aside class="notes">
+      Pilotage au quotidien : daily de 15 minutes, review et rétrospective à chaque fin de sprint, COPIL mensuel avec le sponsor et le DPO. Outils : tableau Kanban (GitHub Projects) et burndown chart — la courbe du « reste à faire » en points ; si elle reste au-dessus de l'idéale, le sprint dérape et on le voit dès le daily. La revue des risques se fait à chaque revue de sprint.
+    </aside>
+  </section>
+
+  <!-- 26. Synthèse compétences -->
+  <section>
+    <h2>Synthèse — 5 compétences validées</h2>
+    <div class="compet-row">
+      <div class="badge">C1</div>
+      <div class="desc"><strong>Analyser les risques projet + données personnelles</strong><br/><span class="tiny">10 risques essentiels · 4 élevés / 6 moyens · 3 risques données perso · 2 AIPD</span></div>
+      <div class="livre"><span class="pill pill-ok">✓</span><br/><span class="tiny">L3 + L5</span></div>
+    </div>
+    <div class="compet-row">
+      <div class="badge">C2</div>
+      <div class="desc"><strong>Besoins métiers &amp; user stories</strong><br/><span class="tiny">16 US · 8 use cases · 136 pts · MoSCoW + Fibonacci · DoR/DoD</span></div>
+      <div class="livre"><span class="pill pill-ok">✓</span><br/><span class="tiny">L2</span></div>
+    </div>
+    <div class="compet-row">
+      <div class="badge">C3</div>
+      <div class="desc"><strong>Ressources RH / techniques / financières</strong><br/><span class="tiny">Équipe POC au TJM · stack Azure (UE) · ~49 k€ MUST · +20 % maintenance · rentabilité ~8,4 mois</span></div>
+      <div class="livre"><span class="pill pill-ok">✓</span><br/><span class="tiny">L4</span></div>
+    </div>
+    <div class="compet-row">
+      <div class="badge">C4</div>
+      <div class="desc"><strong>Cadre légal et éthique</strong><br/><span class="tiny">RGPD · 5 traitements · 2 AIPD · AI Act (risque limité) · charte éthique</span></div>
+      <div class="livre"><span class="pill pill-ok">✓</span><br/><span class="tiny">L5</span></div>
+    </div>
+    <div class="compet-row">
+      <div class="badge">C5</div>
+      <div class="desc"><strong>Pilotage &amp; planification des sprints</strong><br/><span class="tiny">S0 + 6 sprints · 136 pts · Gantt Mermaid · 5 jalons · S4 essayage critique</span></div>
+      <div class="livre"><span class="pill pill-ok">✓</span><br/><span class="tiny">L6</span></div>
+    </div>
+    <aside class="notes">
+      Synthèse : les 5 compétences du référentiel sont couvertes, chacune adossée à un livrable concret. Reprendre en une phrase chacune : C1 → 10 risques cotés dont un focus données personnelles ; C2 → 16 stories / 136 points issues des besoins métiers ; C3 → ~49 k€ MUST chiffrés par use case au TJM + rentabilité ~8,4 mois ; C4 → registre 5 traitements, 2 AIPD, AI Act risque limité ; C5 → S0 + 6 sprints, 5 jalons, burndown.
+    </aside>
+  </section>
+
+  <!-- 27. Conclusion -->
+  <section data-background-gradient="linear-gradient(135deg, #1a0a16 0%, #2d1525 50%, #1c1c1c 100%)">
+    <h1>Merci</h1>
+    <h2>Place aux échanges</h2>
+    <br/>
+    <p class="small" style="color: var(--or);">Tous les livrables sont disponibles dans le dépôt Git du projet :</p>
+    <pre style="font-size: 0.55em; text-align: left; background: #111; padding: 1em; border-radius: 6px; max-width: 70%; margin: 0 auto;">P12/
+├── docs/         # Markdown (note de cadrage, parties prenantes, ressources, RGPD, planning, backlog, risques)
+├── livrables/    # Exports XLSX (backlog, risques, budget, registre RGPD)
+├── scripts/      # Générateurs Python reproductibles
+├── slides/       # Cette présentation reveal.js
+└── AVANCEMENT.md # Tableau de bord du projet</pre>
+    <p class="tiny" style="margin-top: 1.5em; color: #777;">P12 · Réalisez le cadrage d'un projet IA (POC) · OpenClassrooms IA Engineer</p>
+    <aside class="notes">
+      Conclure en 3 phrases : le cadrage démontre qu'un POC à ~49 k€ sur ~3 mois peut prouver la valeur de la recommandation IA et de l'essayage virtuel, dans un cadre RGPD solide (hébergement UE, 2 AIPD) ; les risques majeurs du brief sont identifiés et couverts par des plans d'action ; la recommandation est de lancer le POC (jalon J0). Puis ouvrir la discussion.
+    </aside>
+  </section>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    slideNumber: 'c/t',
+    controls: true,
+    progress: true,
+    transition: 'slide',
+    transitionSpeed: 'fast',
+    backgroundTransition: 'fade',
+    plugins: [ RevealHighlight, RevealNotes ]
+  });
+</script>
+</body>
+</html>
