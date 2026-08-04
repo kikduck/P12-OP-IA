@@ -45,25 +45,28 @@ Reveal.js intègre un mode d'export PDF natif via Chrome :
 
 Le fichier `livrables/soutenance-fashion-insta.pdf` peut être généré ainsi en fin de projet.
 
-## Structure des slides
+## Structure des slides (recadrage POC)
 
 1. Couverture
 2. Agenda
-3-9. Contexte, vision, périmètre, KPI, décision stratégique souveraine, parties prenantes
-10-12. **C2** — Backlog (chiffres + exemple US-028)
-13-16. **C1** — Risques (matrice, top 5, focus données personnelles)
-17-20. **C3** — Ressources (RH, technique, financier)
-21-23. **C4** — RGPD + AI Act + Charte éthique IA
-24-27. **C5** — Planning (jalons, sprints, cérémonies)
+3-8. Contexte (constats du brief), vision, périmètre POC, choix technique **Azure (région UE)**, objectifs SMART, parties prenantes
+9-12. **C2** — Backlog (démarche de recueil des besoins + 8 use cases / 16 US / 136 pts + exemple US-08)
+13-15. **C1** — Risques (10 essentiels + focus données personnelles)
+16-21. **C3** — Ressources (TJM, stack Azure + impact environnemental, budget par use case ~49 k€, rentabilité ~8,4 mois, projection 3 ans)
+22-24. **C4** — RGPD (5 traitements / 2 AIPD + obligations « en clair ») + AI Act + charte éthique
+25-27. **C5** — Planning (S0 + 6 sprints, 5 jalons, cérémonies + burndown)
 28. Synthèse 5 compétences
-29. Risques résiduels + perspectives V1/V2
-30. Conclusion / Q&A
+29. Conclusion / Q&A
+
+**Notes de présentateur** : chaque slide contient le script oral dans `<aside class="notes">` — appuyer sur `S` pour la vue présentateur (script + chrono + slide suivante).
 
 ## Durée cible
 
-- Présentation : **25 minutes**
-- Q&A : **30 minutes**
-- Total soutenance : **55 minutes**
+- Présentation : **~20 minutes** (vérifier la durée exacte sur la page « Livrables et soutenance » OpenClassrooms)
+- Discussion / Q&A : ~10 minutes (l'évaluateur joue un rôle : répondre en restant dans le scénario Fashion-Insta)
+- Débrief : ~5 minutes
+
+Le déroulé minuté complet est dans `revision/01-script-presentation.md`.
 
 ## Modifier la présentation
 

@@ -1,10 +1,9 @@
 """Génération du registre RGPD Fashion-Insta (inspiré du modèle CNIL).
 
-Ce registre suit la structure du modèle CNIL (registre-traitement-simplifie.ods
-fourni en ressources) mais est livré en xlsx pour faciliter le versioning et la
-génération programmatique.
+Version volontairement SIMPLE et compréhensible (projet étudiant / POC) :
+on garde la structure du modèle CNIL mais on évite le jargon technique.
 
-5 traitements documentés couvrant tout le périmètre fonctionnel du MVP.
+5 traitements documentés, dont 2 traitements basés sur l'IA (T2 et T3).
 
 Source narrative : docs/04-ethique-rgpd.md
 """
@@ -81,11 +80,16 @@ class Traitement:
 
 
 # Données du responsable de traitement (constantes Fashion-Insta)
-RT_NAME = "Direction Générale Fashion-Insta SA"
-RT_REPRESENTANT = "Madame la Directrice Générale"
+RT_NAME = "Fashion-Insta SA"
+RT_REPRESENTANT = "La Directrice Générale"
 RT_ADDRESS = "[Siège social Fashion-Insta] — France"
 DPO_NAME = "[DPO Fashion-Insta]"
 DPO_EMAIL = "dpo@fashion-insta.fr"
+
+AZURE = Destinataire(
+    "Hébergeur Microsoft Azure (région France)", "Sous-traitant",
+    "Données hébergées en Europe, contrat de sous-traitance signé",
+)
 
 TRAITEMENTS: list[Traitement] = [
     Traitement(
@@ -93,231 +97,173 @@ TRAITEMENTS: list[Traitement] = [
         nom="Gestion des comptes utilisatrices",
         date_creation="2026-05-22",
         derniere_maj="2026-05-22",
-        finalite_principale="Permettre la création, l'authentification et la gestion du compte utilisatrice de l'application Fashion-Insta",
+        finalite_principale="Créer et gérer le compte de l'utilisatrice (inscription, connexion, profil).",
         sous_finalites=[
-            "Authentification (email + mot de passe + biométrie opt-in)",
-            "Gestion du profil personnel",
-            "Réinitialisation des accès",
-            "Gestion des droits RGPD (accès, rectification, effacement, portabilité, opposition)",
-            "Détection de fraude et sécurité du compte",
+            "Inscription et connexion",
+            "Gestion du profil",
+            "Exercice des droits RGPD (accès, suppression, etc.)",
         ],
-        base_legale="Exécution du contrat (CGU acceptées à l'inscription) + intérêt légitime pour la sécurité",
-        categories_personnes="Utilisatrices de l'application Fashion-Insta Mobile (B2C, France et Europe)",
+        base_legale="Exécution du contrat (acceptation des conditions d'utilisation à l'inscription).",
+        categories_personnes="Utilisatrices de l'application Fashion-Insta.",
         donnees=[
-            Donnee("État civil, identité, données d'identification",
-                   "Email (identifiant), prénom, date de naissance (optionnel), ville (optionnel), photo de profil (optionnel)",
-                   "Durée de la relation contractuelle + 3 ans à compter de la dernière activité (purge automatique)",
-                   sensible=False),
-            Donnee("Données d'identification techniques",
-                   "Mot de passe haché (bcrypt), tokens JWT, refresh tokens, clés biométriques (stockées localement uniquement)",
-                   "Durée de la relation contractuelle"),
+            Donnee("Identité",
+                   "Email, prénom, mot de passe (stocké de façon sécurisée)",
+                   "Tant que le compte existe, puis suppression"),
             Donnee("Données de connexion",
-                   "Adresse IP (anonymisée après 7 jours), user-agent, logs d'authentification, géolocalisation grossière",
-                   "12 mois (logs d'authentification) — obligation L34-1 CPCE adaptée RGPD"),
-            Donnee("Données de consentement",
-                   "Horodatage du consentement, version des CGU/PdC acceptée, granularité par finalité",
-                   "Durée de la relation + 5 ans (preuve)"),
+                   "Adresse IP, journaux de connexion",
+                   "12 mois"),
+            Donnee("Consentement",
+                   "Date et choix de consentement de l'utilisatrice",
+                   "Tant que le compte existe (preuve)"),
         ],
         destinataires=[
-            Destinataire("Service Produit Fashion-Insta", "Service interne", "Habilitation RBAC stricte"),
-            Destinataire("Service Sécurité Fashion-Insta", "Service interne", "Pour investigation incidents — log d'accès"),
-            Destinataire("Hébergeur OVHcloud", "Sous-traitant", "DPA signé, certification HDS visée, région FR"),
-            Destinataire("Service email transactionnel (Mailjet, Sendinblue ou auto-hébergé)", "Sous-traitant", "Localisation EU, DPA signé"),
+            Destinataire("Équipe Fashion-Insta", "Interne", "Accès limité aux personnes autorisées"),
+            AZURE,
         ],
         mesures_securite=[
-            Mesure("Chiffrement at-rest", "Chiffrement", "AES-256 sur BDD + stockage objet"),
-            Mesure("Chiffrement in-transit", "Chiffrement", "TLS 1.3 obligatoire"),
-            Mesure("Mots de passe hachés", "Authentification", "bcrypt cost ≥12"),
-            Mesure("MFA admin", "Authentification", "TOTP ou WebAuthn obligatoire pour les admins"),
-            Mesure("Contrôle d'accès RBAC", "Contrôle d'accès", "Least privilege, audit régulier"),
-            Mesure("Mesures de traçabilité", "Traçabilité", "Logs d'accès aux comptes + alerting anomalie"),
-            Mesure("Sauvegardes", "Sauvegarde", "Stratégie 3-2-1, tests de restauration mensuels"),
-            Mesure("Contrôle des sous-traitants", "Gouvernance", "DPA + audit annuel"),
+            Mesure("Mot de passe sécurisé", "Sécurité", "Mot de passe chiffré, jamais stocké en clair"),
+            Mesure("Chiffrement", "Sécurité", "Données chiffrées (stockage et transmission)"),
+            Mesure("Accès limité", "Sécurité", "Seules les personnes autorisées y ont accès"),
+            Mesure("Hébergement en Europe", "Localisation", "Serveurs Azure en région France"),
         ],
         transferts_hors_ue=[],
         aipd_requise=False,
     ),
     Traitement(
         ref="T2",
-        nom="Recommandation IA basée sur photos de garde-robe (Computer Vision)",
+        nom="Recommandation par IA à partir des photos",
         date_creation="2026-05-22",
         derniere_maj="2026-05-22",
-        finalite_principale="Recommander des vêtements complémentaires à la garde-robe de l'utilisatrice à partir d'analyses par intelligence artificielle de ses photos de vêtements",
+        finalite_principale="Recommander des vêtements à partir des photos de la garde-robe, analysées par une intelligence artificielle.",
         sous_finalites=[
-            "Segmentation et classification automatique des vêtements photographiés",
-            "Extraction d'embeddings de style (FashionCLIP / DINOv2 fine-tuné)",
-            "Calcul de similarité entre garde-robe et catalogue",
-            "Génération de recommandations personnalisées",
-            "Amélioration continue des modèles (ré-entraînement hebdomadaire avec feedbacks)",
+            "Analyse automatique des photos de vêtements (IA)",
+            "Recommandation de vêtements qui vont ensemble",
+            "Amélioration des recommandations grâce aux retours",
         ],
-        base_legale="**Consentement explicite** (RGPD art. 6.1.a + art. 9.2.a) — case non pré-cochée à l'inscription, granularité par finalité, retrait possible à tout moment",
-        categories_personnes="Utilisatrices ayant opté pour la fonction de recommandation IA basée sur leurs photos",
+        base_legale="Consentement de l'utilisatrice (case à cocher non pré-cochée, retirable à tout moment).",
+        categories_personnes="Utilisatrices ayant accepté la recommandation à partir de leurs photos.",
         donnees=[
-            Donnee("Images (photos personnelles)",
-                   "Photos des vêtements de la garde-robe de l'utilisatrice (et de manière indirecte, son environnement personnel)",
-                   "**Durée paramétrable par l'utilisatrice (30j / 90j / 1 an / indéfini, défaut 90j)** — purge automatique au seuil. En cas d'inactivité prolongée, purge après 24 mois.",
+            Donnee("Photos (donnée personnelle)",
+                   "Photos des vêtements de la garde-robe",
+                   "Durée choisie par l'utilisatrice (90 jours par défaut), puis suppression automatique",
                    sensible=True),
-            Donnee("Embeddings (représentations vectorielles)",
-                   "Vecteurs de style extraits par modèles open source self-hostés (FashionCLIP, DINOv2) — non-réversibles vers l'image originale dans une mesure raisonnable",
-                   "Idem photos source — supprimés à la suppression de la photo"),
-            Donnee("Métadonnées de garde-robe",
-                   "Catégorie, sous-catégorie, couleur dominante, ajout date, tags utilisatrice",
-                   "Idem photos source"),
-            Donnee("Historique des recommandations affichées",
-                   "Quel vêtement, quand, quelle source (vêtement de la garde-robe ayant déclenché), quel score",
-                   "13 mois (pour analyse drift et reproductibilité audit)"),
+            Donnee("Résultats de l'analyse IA",
+                   "Informations extraites des photos par l'IA (type de vêtement, couleur…)",
+                   "Supprimés en même temps que la photo",
+                   sensible=True),
         ],
         destinataires=[
-            Destinataire("Service IA Fashion-Insta (interne)", "Service interne", "DS junior + Lead Backend — habilitation RBAC, logs d'accès photos uniquement sur justification"),
-            Destinataire("Sous-traitant DS (cabinet français)", "Sous-traitant", "DPA + clause de non-recopie + travail uniquement sur infra Fashion-Insta — pas de transfert vers leur infra"),
-            Destinataire("Hébergeur OVHcloud (région FR)", "Sous-traitant", "DPA + certification SecNumCloud visée"),
+            Destinataire("Équipe IA Fashion-Insta", "Interne", "Accès limité ; photos consultées seulement si nécessaire"),
+            AZURE,
         ],
         mesures_securite=[
-            Mesure("Chiffrement at-rest AES-256", "Chiffrement", "Photos stockées chiffrées dans object storage OVH"),
-            Mesure("Chiffrement in-transit TLS 1.3", "Chiffrement", "Aucune photo en clair sur le réseau"),
-            Mesure("Inférence souveraine 100% EU", "Souveraineté", "Modèles SAM/FashionCLIP self-hostés sur GPU OVH France — JAMAIS d'envoi à Big Tech US"),
-            Mesure("Aucune donnée de production en dev/preprod", "Isolation", "Données synthétiques pour les tests"),
-            Mesure("Contrôle d'accès strict avec log", "Contrôle d'accès", "Accès photo brute = action loguée + justifiée pour audit"),
-            Mesure("Suppression des embeddings au retrait du consentement", "Effacement", "Job de purge déclenché par opt-out"),
-            Mesure("Audit biais dataset", "Éthique IA", "Métriques d'équité par sous-groupe (morphologie, ethnie, âge)"),
-            Mesure("Versioning des modèles", "Gouvernance IA", "Model cards documentées, MLflow"),
+            Mesure("Photos chiffrées", "Sécurité", "Les photos sont chiffrées sur le stockage"),
+            Mesure("Analyse en Europe", "Localisation", "L'IA s'exécute sur Azure en région France"),
+            Mesure("Suppression facile", "Droits", "L'utilisatrice peut supprimer ses photos à tout moment"),
+            Mesure("Attention aux biais", "Éthique IA", "Vérifier que l'IA ne défavorise personne (morphologies variées)"),
         ],
         transferts_hors_ue=[],
         aipd_requise=True,
-        aipd_realisee="2026-05 — voir docs/04-ethique-rgpd.md §4",
+        aipd_realisee="Oui — voir docs/04-ethique-rgpd.md §4",
     ),
     Traitement(
         ref="T3",
-        nom="Essayage virtuel 2D",
+        nom="Essayage virtuel 2D (IA)",
         date_creation="2026-05-22",
         derniere_maj="2026-05-22",
-        finalite_principale="Permettre à l'utilisatrice de visualiser un vêtement recommandé superposé sur sa photo (selfie) avant achat",
+        finalite_principale="Afficher un vêtement sur la photo (selfie) de l'utilisatrice pour qu'elle voie le rendu avant d'acheter.",
         sous_finalites=[
-            "Acquisition de la photo selfie utilisatrice (corps entier)",
-            "Segmentation du corps (modèle SAM self-hosté EU)",
-            "Compositing 2D du vêtement sur la silhouette (warping TPS + blending)",
-            "Variation couleur du vêtement (color transfer)",
-            "Sauvegarde locale optionnelle du rendu (côté appareil utilisateur)",
+            "Réception du selfie",
+            "Superposition du vêtement sur la photo (IA)",
+            "Enregistrement du rendu sur le téléphone (optionnel)",
         ],
-        base_legale="**Consentement explicite** (RGPD art. 6.1.a + art. 9.2.a) — case non pré-cochée, finalité distincte des autres traitements, retrait à tout moment",
-        categories_personnes="Utilisatrices ayant opté pour l'essayage virtuel et fourni un selfie",
+        base_legale="Consentement de l'utilisatrice (case à cocher, retirable à tout moment).",
+        categories_personnes="Utilisatrices ayant choisi d'essayer un vêtement virtuellement.",
         donnees=[
-            Donnee("Images (photos personnelles)",
-                   "Selfie en pied de l'utilisatrice (visage + corps) — donnée biométrique au sens large, traitée comme telle",
-                   "**Durée paramétrable par l'utilisatrice (30j / 90j / 1 an / indéfini, défaut 90j)** — purge automatique au seuil. Option recommandée : 'conserver une seule photo modèle'.",
+            Donnee("Selfie (donnée personnelle)",
+                   "Photo de l'utilisatrice (visage et corps)",
+                   "90 jours par défaut, puis suppression automatique",
                    sensible=True),
-            Donnee("Masques de segmentation",
-                   "Masques binaires extraits de la photo, identifiant les zones du corps",
-                   "Idem photo source — supprimés à la suppression"),
-            Donnee("Rendus d'essayage virtuel",
-                   "Images composites générées (selfie + vêtement superposé)",
-                   "Non stockés serveur par défaut — option 'sauvegarder en local' sur l'appareil uniquement"),
+            Donnee("Image d'essayage",
+                   "Image du vêtement superposé sur le selfie",
+                   "Enregistrée sur le téléphone de l'utilisatrice, pas conservée sur le serveur"),
         ],
         destinataires=[
-            Destinataire("Service IA Fashion-Insta", "Service interne", "RBAC strict, log d'accès aux selfies"),
-            Destinataire("Hébergeur OVHcloud (région FR)", "Sous-traitant", "DPA + SecNumCloud visée"),
+            Destinataire("Équipe IA Fashion-Insta", "Interne", "Accès limité"),
+            AZURE,
         ],
         mesures_securite=[
-            Mesure("Chiffrement at-rest AES-256", "Chiffrement", "Selfies dans compartiment dédié, clé par utilisatrice envisageable"),
-            Mesure("Chiffrement in-transit TLS 1.3", "Chiffrement", ""),
-            Mesure("Inférence souveraine EU (GPU OVH)", "Souveraineté", "Aucun envoi du selfie hors UE"),
-            Mesure("Sauvegarde locale par défaut", "Minimisation", "Le rendu reste sur l'appareil ; le serveur ne conserve pas"),
-            Mesure("Watermark discret sur les rendus", "Provenance", "Identifie l'origine Fashion-Insta"),
-            Mesure("Audit annuel du pipeline", "Gouvernance", "Vérification absence de fuite"),
+            Mesure("Selfie chiffré", "Sécurité", "Le selfie est chiffré"),
+            Mesure("Traitement en Europe", "Localisation", "Azure région France"),
+            Mesure("Pas de conservation serveur", "Minimisation", "Le rendu reste sur le téléphone de l'utilisatrice"),
         ],
         transferts_hors_ue=[],
         aipd_requise=True,
-        aipd_realisee="2026-05 — voir docs/04-ethique-rgpd.md §4 (traitement à fort risque pour les droits et libertés : image + IA + profilage)",
+        aipd_realisee="Oui — voir docs/04-ethique-rgpd.md §4",
     ),
     Traitement(
         ref="T4",
-        nom="Recommandation basée sur préférences déclaratives",
+        nom="Recommandation à partir des préférences",
         date_creation="2026-05-22",
         derniere_maj="2026-05-22",
-        finalite_principale="Recommander des vêtements à partir des préférences déclarées par l'utilisatrice (styles, marques, blogs/influenceurs, tendances)",
+        finalite_principale="Recommander des vêtements à partir des goûts déclarés (styles, marques, tendances).",
         sous_finalites=[
-            "Recommandation par styles préférés",
-            "Recommandation par marques favorites",
-            "Recommandation par sources d'inspiration (blogs, influenceurs)",
-            "Recommandation par tendances curated",
-            "Recommandation mixte (préférences + garde-robe si autorisée)",
+            "Recommandation selon les styles et marques préférés",
+            "Recommandation selon les tendances",
         ],
-        base_legale="**Consentement explicite** + exécution du contrat (service de recommandation = bénéfice convenu)",
-        categories_personnes="Utilisatrices ayant renseigné leurs préférences",
+        base_legale="Consentement + exécution du contrat (service de recommandation).",
+        categories_personnes="Utilisatrices ayant renseigné leurs préférences.",
         donnees=[
-            Donnee("Données déclaratives",
-                   "Styles préférés (référentiel Fashion-Insta), marques favorites, blogs/influenceurs suivis, mensurations (taille vêtement, pointure)",
-                   "Durée de la relation contractuelle + 3 ans (sans activité)"),
-            Donnee("Données d'interaction recommandation",
-                   "Likes, dislikes, notes, sauvegardes en wishlist, clics, durée de consultation",
-                   "13 mois pour audit + ré-entraînement modèles"),
-            Donnee("Historique des recommandations affichées",
-                   "Idem T2",
+            Donnee("Préférences",
+                   "Styles, marques et tailles déclarés",
+                   "Tant que le compte existe + 3 ans"),
+            Donnee("Interactions",
+                   "Likes et clics sur les recommandations",
                    "13 mois"),
         ],
         destinataires=[
-            Destinataire("Service IA Fashion-Insta", "Service interne", "RBAC"),
-            Destinataire("Service Marketing (données agrégées anonymisées uniquement)", "Service interne", "Aucune donnée individuelle"),
-            Destinataire("Hébergeur OVHcloud", "Sous-traitant", "DPA"),
-            Destinataire("Algolia (recherche catalogue)", "Sous-traitant", "DPA, localisation EU, données catalogue uniquement (pas de profil utilisatrice transmis)"),
+            Destinataire("Équipe Fashion-Insta", "Interne", "Accès limité"),
+            AZURE,
         ],
         mesures_securite=[
-            Mesure("Chiffrement at-rest AES-256", "Chiffrement", "PostgreSQL chiffré"),
-            Mesure("Chiffrement in-transit TLS 1.3", "Chiffrement", ""),
-            Mesure("Pseudonymisation pour ré-entraînement", "Pseudonymisation", "Identifiants utilisatrice remplacés par hash dans les datasets d'entraînement"),
-            Mesure("Contrôle d'accès RBAC", "Contrôle d'accès", "Service marketing ne voit que des données agrégées"),
-            Mesure("Audit biais dataset", "Éthique IA", "Métriques d'équité"),
+            Mesure("Chiffrement", "Sécurité", "Données chiffrées"),
+            Mesure("Accès limité", "Sécurité", "Personnes autorisées uniquement"),
         ],
         transferts_hors_ue=[],
         aipd_requise=False,
     ),
     Traitement(
         ref="T5",
-        nom="Tunnel d'achat, paiement et logistique",
+        nom="Achat et paiement (option)",
         date_creation="2026-05-22",
         derniere_maj="2026-05-22",
-        finalite_principale="Permettre à l'utilisatrice de passer commande, payer et recevoir ses achats",
+        finalite_principale="Permettre de commander et de payer un article dans l'application.",
         sous_finalites=[
-            "Gestion du panier",
-            "Saisie / gestion des adresses de livraison",
-            "Paiement bancaire sécurisé (CB, Apple Pay, Google Pay)",
-            "Suivi de la livraison et confirmation",
-            "Gestion des annulations et remboursements",
-            "Comptabilité et obligations légales",
+            "Gestion du panier et de la commande",
+            "Paiement sécurisé via un prestataire",
+            "Livraison",
         ],
-        base_legale="Exécution du contrat (vente à distance) + obligations légales (comptabilité, lutte anti-blanchiment)",
-        categories_personnes="Utilisatrices clientes (effectuant un achat)",
+        base_legale="Exécution du contrat (achat) + obligations légales (comptabilité).",
+        categories_personnes="Utilisatrices qui passent commande.",
         donnees=[
-            Donnee("État civil",
-                   "Nom, prénom, civilité",
-                   "10 ans (obligations comptables)"),
-            Donnee("Coordonnées",
-                   "Adresse(s) de livraison et de facturation, téléphone, email",
-                   "10 ans pour comptabilité ; supprimables des envois marketing à tout moment"),
-            Donnee("Données financières",
-                   "Token de paiement (PSP — pas le numéro CB en clair), historique des transactions, montants",
-                   "10 ans (obligations comptables)"),
-            Donnee("Données de commande",
-                   "Articles achetés, dates, mode de livraison, statut",
+            Donnee("Identité et adresse",
+                   "Nom, adresse de livraison, email",
+                   "10 ans (obligation comptable)"),
+            Donnee("Paiement",
+                   "Géré par le prestataire de paiement (le numéro de carte n'est pas stocké chez Fashion-Insta)",
+                   "10 ans (factures)"),
+            Donnee("Commande",
+                   "Articles, dates, montant",
                    "10 ans"),
-            Donnee("Données de fraude",
-                   "Score de risque PSP, historique des litiges, IP de transaction",
-                   "5 ans"),
         ],
         destinataires=[
-            Destinataire("Service Comptabilité Fashion-Insta", "Service interne", "Accès limité, RBAC"),
-            Destinataire("Service Client Fashion-Insta", "Service interne", "Pour traitement des demandes utilisateur"),
-            Destinataire("PSP — Stripe France ou Adyen NL ou PayPlug FR", "Sous-traitant", "PSP certifié PCI-DSS, DPA signé, localisation EU. Le numéro CB en clair NE TRANSITE PAS par Fashion-Insta."),
-            Destinataire("Transporteurs (Colissimo, Mondial Relay, Chronopost)", "Destinataire/Sous-traitant", "Données livraison uniquement, DPA"),
-            Destinataire("Administration fiscale (réquisition)", "Tiers", "Sur demande légale"),
+            Destinataire("Service comptabilité / client Fashion-Insta", "Interne", "Accès limité"),
+            Destinataire("Prestataire de paiement (ex. Stripe)", "Sous-traitant", "Certifié paiement sécurisé, en Europe"),
+            Destinataire("Transporteur", "Sous-traitant", "Adresse de livraison uniquement"),
         ],
         mesures_securite=[
-            Mesure("PSP certifié PCI-DSS", "Sécurité paiement", "Pas de stockage CB côté Fashion-Insta"),
-            Mesure("3D-Secure 2 obligatoire", "Authentification forte", "Conformité DSP2"),
-            Mesure("Chiffrement at-rest et in-transit", "Chiffrement", ""),
-            Mesure("Détection de fraude", "Sécurité", "PSP + règles métier internes"),
-            Mesure("Sauvegarde longue conservation", "Sauvegarde", "Chiffrée, off-site, immuable"),
-            Mesure("Anonymisation des données expirées", "Effacement", "Conservation de l'agrégat statistique, suppression des identifiants individuels au-delà de 10 ans"),
+            Mesure("Paiement sécurisé", "Sécurité", "Prestataire certifié, aucune carte stockée chez Fashion-Insta"),
+            Mesure("Chiffrement", "Sécurité", "Données chiffrées"),
         ],
         transferts_hors_ue=[],
         aipd_requise=False,
@@ -370,34 +316,32 @@ def write_traitement_sheet(wb: Workbook, traitement: Traitement) -> None:
     r = write_kv(r, "Référence", traitement.ref)
     r = write_kv(r, "Date de création de la fiche", traitement.date_creation)
     r = write_kv(r, "Dernière mise à jour", traitement.derniere_maj)
-    r = write_kv(r, "AIPD requise", "Oui — réalisée : " + traitement.aipd_realisee if traitement.aipd_requise else "Non requise (évalué par DPO)")
+    r = write_kv(r, "Analyse d'impact (AIPD)", "Oui — réalisée : " + traitement.aipd_realisee if traitement.aipd_requise else "Non nécessaire")
     r += 1
 
     # Acteurs
-    r = write_section_header(r, "2. Acteurs")
+    r = write_section_header(r, "2. Qui est responsable ?")
     r = write_kv(r, "Responsable du traitement", RT_NAME)
     r = write_kv(r, "Représentant", RT_REPRESENTANT + " — " + RT_ADDRESS)
     r = write_kv(r, "Délégué à la protection des données (DPO)", f"{DPO_NAME} — {DPO_EMAIL}")
-    r = write_kv(r, "Société du DPO (si externe)", "N/A (DPO interne Fashion-Insta)")
     r += 1
 
     # Finalités
-    r = write_section_header(r, "3. Finalités")
-    r = write_kv(r, "Finalité principale", traitement.finalite_principale)
+    r = write_section_header(r, "3. Pourquoi ce traitement ? (finalités)")
+    r = write_kv(r, "Objectif principal", traitement.finalite_principale)
     for i, sf in enumerate(traitement.sous_finalites, start=1):
-        r = write_kv(r, f"Sous-finalité {i}", sf)
-    r = write_kv(r, "Base légale (RGPD art. 6 et 9 si applicable)", traitement.base_legale)
+        r = write_kv(r, f"Détail {i}", sf)
+    r = write_kv(r, "Sur quelle base légale ?", traitement.base_legale)
     r += 1
 
     # Personnes concernées
-    r = write_section_header(r, "4. Catégories de personnes concernées")
-    r = write_kv(r, "Catégorie 1", traitement.categories_personnes)
+    r = write_section_header(r, "4. Qui est concerné ?")
+    r = write_kv(r, "Personnes concernées", traitement.categories_personnes)
     r += 1
 
     # Données
-    r = write_section_header(r, "5. Catégories de données personnelles et durée de conservation")
-    # En-têtes du tableau
-    headers = ["Catégorie", "Description", "Durée de conservation", "Sensible ?"]
+    r = write_section_header(r, "5. Quelles données et combien de temps ?")
+    headers = ["Donnée", "Description", "Durée de conservation", "Sensible ?"]
     for col_idx, h in enumerate(headers, start=1):
         c = sheet.cell(row=r, column=col_idx, value=h)
         c.font = HEADER_FONT
@@ -425,7 +369,7 @@ def write_traitement_sheet(wb: Workbook, traitement: Traitement) -> None:
     r += 1
 
     # Destinataires
-    r = write_section_header(r, "6. Destinataires")
+    r = write_section_header(r, "6. Qui a accès aux données ?")
     headers = ["Destinataire", "Type", "Précisions", ""]
     for col_idx, h in enumerate(headers, start=1):
         c = sheet.cell(row=r, column=col_idx, value=h)
@@ -449,7 +393,7 @@ def write_traitement_sheet(wb: Workbook, traitement: Traitement) -> None:
     r += 1
 
     # Mesures de sécurité
-    r = write_section_header(r, "7. Mesures de sécurité")
+    r = write_section_header(r, "7. Comment les données sont-elles protégées ?")
     headers = ["Mesure", "Type", "Précisions", ""]
     for col_idx, h in enumerate(headers, start=1):
         c = sheet.cell(row=r, column=col_idx, value=h)
@@ -473,9 +417,9 @@ def write_traitement_sheet(wb: Workbook, traitement: Traitement) -> None:
     r += 1
 
     # Transferts hors UE
-    r = write_section_header(r, "8. Transferts hors Union Européenne")
+    r = write_section_header(r, "8. Les données sortent-elles d'Europe ?")
     if not traitement.transferts_hors_ue:
-        sheet.cell(row=r, column=1, value="AUCUN — toutes les données restent dans l'Union Européenne (cloud souverain OVHcloud / Scaleway, sous-traitants EU uniquement)")
+        sheet.cell(row=r, column=1, value="NON — toutes les données restent en Europe (Azure région France).")
         sheet.merge_cells(start_row=r, start_column=1, end_row=r, end_column=4)
         c = sheet.cell(row=r, column=1)
         c.fill = PatternFill("solid", fgColor="A9DFBF")
@@ -510,18 +454,16 @@ def write_traitement_sheet(wb: Workbook, traitement: Traitement) -> None:
         sheet.column_dimensions[get_column_letter(i)].width = w
 
 
-def build_registre_workbook(output_path: Path) -> None:
-    wb = Workbook()
-    wb.remove(wb.active)
-
-    # === Onglet 1 : Tutoriel / Présentation ===
+def add_registre_sheets(wb: Workbook) -> None:
+    """Ajoute les onglets du registre RGPD au classeur fourni."""
+    # === Onglet 1 : Présentation ===
     tuto = wb.create_sheet("Présentation")
     tuto["A1"] = "Registre des traitements — Fashion-Insta"
     tuto["A1"].font = Font(bold=True, size=16, color="2C3E50")
     tuto.merge_cells("A1:E1")
 
-    tuto["A3"] = "Ce registre est tenu en application des articles 30 et suivants du RGPD."
-    tuto["A4"] = "Il est inspiré du modèle simplifié de la CNIL (template fourni en ressources/)."
+    tuto["A3"] = "Ce registre liste, simplement, comment Fashion-Insta utilise les données personnelles."
+    tuto["A4"] = "Il suit le modèle simplifié de la CNIL (un tableau par traitement)."
     tuto["A6"] = "Responsable du traitement"
     tuto["A6"].font = Font(bold=True, size=12)
     tuto["A7"] = RT_NAME
@@ -532,27 +474,27 @@ def build_registre_workbook(output_path: Path) -> None:
     tuto["A12"] = DPO_NAME
     tuto["A13"] = DPO_EMAIL
 
-    tuto["A15"] = "Structure du registre"
+    tuto["A15"] = "Comment lire ce registre"
     tuto["A15"].font = Font(bold=True, size=12)
-    tuto["A16"] = "- Onglet 2 : Liste consolidée des traitements"
-    tuto["A17"] = "- Onglets suivants : 1 onglet par traitement (T1 à T5), suivant le modèle CNIL"
+    tuto["A16"] = "- Onglet « Liste des traitements » : vue d'ensemble."
+    tuto["A17"] = "- Onglets T1 à T5 : une fiche par traitement (T2 et T3 utilisent l'IA)."
 
-    tuto["A19"] = "Source narrative complète"
+    tuto["A19"] = "Pour en savoir plus"
     tuto["A19"].font = Font(bold=True, size=12)
     tuto["A20"] = "docs/04-ethique-rgpd.md"
 
-    for col_idx, w in enumerate([60, 20, 20, 20, 20], start=1):
+    for col_idx, w in enumerate([70, 20, 20, 20, 20], start=1):
         tuto.column_dimensions[get_column_letter(col_idx)].width = w
 
     # === Onglet 2 : Liste consolidée ===
     consolide = wb.create_sheet("Liste des traitements")
-    consolide["A1"] = "Liste consolidée des traitements"
+    consolide["A1"] = "Liste des traitements"
     consolide["A1"].font = Font(bold=True, size=16, color="2C3E50")
     consolide.merge_cells("A1:F1")
 
     consolide.append([])
-    headers = ["Réf", "Nom du traitement", "Finalité principale",
-               "Base légale", "Données sensibles ?", "AIPD"]
+    headers = ["Réf", "Traitement", "Pourquoi (finalité)",
+               "Base légale", "Données sensibles ?", "IA ?"]
     consolide.append(headers)
     for col_idx in range(1, len(headers) + 1):
         c = consolide.cell(row=consolide.max_row, column=col_idx)
@@ -562,13 +504,14 @@ def build_registre_workbook(output_path: Path) -> None:
         c.border = BORDER
     consolide.row_dimensions[consolide.max_row].height = 30
 
+    ia_refs = {"T2", "T3"}
     for t in TRAITEMENTS:
         has_sensitive = any(d.sensible for d in t.donnees)
         consolide.append([
             t.ref, t.nom, t.finalite_principale,
-            t.base_legale.split(" — ")[0] if " — " in t.base_legale else t.base_legale,
+            t.base_legale.split("(")[0].strip(),
             "OUI ⚠" if has_sensitive else "Non",
-            "Requise" if t.aipd_requise else "Non requise"
+            "Oui" if t.ref in ia_refs else "Non",
         ])
         r = consolide.max_row
         for col_idx in range(1, len(headers) + 1):
@@ -581,7 +524,7 @@ def build_registre_workbook(output_path: Path) -> None:
             consolide.cell(row=r, column=5).fill = SENSITIVE_FILL
             consolide.cell(row=r, column=5).font = Font(bold=True, color="C0392B")
 
-    widths = [8, 40, 50, 35, 18, 14]
+    widths = [8, 38, 50, 32, 18, 8]
     for i, w in enumerate(widths, start=1):
         consolide.column_dimensions[get_column_letter(i)].width = w
 
@@ -589,6 +532,11 @@ def build_registre_workbook(output_path: Path) -> None:
     for traitement in TRAITEMENTS:
         write_traitement_sheet(wb, traitement)
 
+
+def build_registre_workbook(output_path: Path) -> None:
+    wb = Workbook()
+    wb.remove(wb.active)
+    add_registre_sheets(wb)
     wb.save(output_path)
     print(f"Registre RGPD généré : {output_path}")
     print(f"Total traitements : {len(TRAITEMENTS)}")

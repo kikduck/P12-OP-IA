@@ -1,7 +1,8 @@
 # P12 — Cadrage d'un projet IA : Fashion-Insta
 
 > Projet 12 du parcours **OpenClassrooms — AI Engineer**
-> Objectif : cadrer de bout en bout un projet IA pour le groupe **Fashion-Insta** (application mobile de recommandation vestimentaire).
+> Objectif : cadrer un **Proof of Concept (POC)** de projet IA pour le groupe **Fashion-Insta** (application mobile de recommandation vestimentaire).
+> Périmètre volontairement resserré (projet étudiant) : chiffrage **par use case au TJM**, infrastructure **Azure (région UE)**, budget MUST **~49 k€ (< 50 k€)**.
 >
 > **Dépôt GitHub :** [kikduck/P12-OP-IA](https://github.com/kikduck/P12-OP-IA)
 
@@ -48,14 +49,21 @@ P12/
 │   ├── 06-backlog-stories.md
 │   └── 07-analyse-risques.md
 ├── livrables/                         ← Livrables finaux (Excel + PDF)
-│   ├── backlog-fashion-insta.xlsx     ← 53 user stories / 10 epics / 444 pts
-│   ├── analyse-risques.xlsx           ← 36 risques / matrice I×P
-│   ├── budget-fashion-insta.xlsx      ← 890 k€ MVP + 1,14 M€ run
+│   ├── backlog-fashion-insta.xlsx     ← 16 user stories / 8 use cases / 136 pts
+│   ├── analyse-risques.xlsx           ← 10 risques / matrice I×P
+│   ├── budget-fashion-insta.xlsx      ← POC ~49 k€ MUST + maintenance + rentabilité
 │   ├── registre-rgpd.xlsx             ← 5 traitements + 2 AIPD
-│   └── pdf/                           ← 8 PDFs (dossier complet monolithique inclus)
-├── slides/                            ← Support de soutenance reveal.js (30 slides)
+│   └── pdf/                           ← PDFs (dossier complet monolithique inclus)
+├── slides/                            ← Support de soutenance reveal.js (29 slides + notes présentateur)
 │   ├── index.html
 │   └── README.md
+├── revision/                          ← Fiches de révision pour la soutenance
+│   ├── 00-deroule-soutenance.md       ← Format, timing, checklist jour J
+│   ├── 01-script-presentation.md      ← Script minuté slide par slide (~20 min)
+│   ├── 02-fiches-livrables.md         ← Chaque livrable : contenu, méthode, preuve
+│   ├── 03-glossaire.md                ← Termes techniques expliqués simplement
+│   ├── 04-questions-reponses.md       ← ~40 Q&A anticipées pour la discussion
+│   └── 05-chiffres-cles.md            ← Les chiffres à connaître par cœur
 ├── scripts/                           ← Générateurs reproductibles
 │   ├── generate_backlog_xlsx.py
 │   ├── generate_risques_xlsx.py
@@ -75,14 +83,14 @@ P12/
 
 | # | Livrable | Format | Compétence(s) |
 |---|---|---|---|
-| 1 | **Note de cadrage** — vision, périmètre, persona, objectifs, gouvernance | MD + PDF | C1, C2 |
-| 2 | **Parties prenantes & RACI** — cartographie + matrice influence × intérêt | MD + PDF | C1, C2 |
-| 3 | **Backlog produit** — 53 user stories priorisées MoSCoW + Fibonacci | MD + XLSX + PDF | **C2** |
-| 4 | **Analyse des risques** — 36 risques / matrice I×P / top 5 / focus données perso | MD + XLSX + PDF | **C1** |
-| 5 | **Plan ressources** — équipe, stack technique souveraine, budget | MD + XLSX + PDF | **C3** |
+| 1 | **Note de cadrage** — vision, périmètre POC, persona, objectifs, gouvernance | MD + PDF | C1, C2 |
+| 2 | **Parties prenantes & RACI** — équipe POC + matrice influence × intérêt | MD + PDF | C1, C2 |
+| 3 | **Backlog produit** — 16 user stories / 8 use cases priorisées MoSCoW + Fibonacci | MD + XLSX + PDF | **C2** |
+| 4 | **Analyse des risques** — 10 risques / matrice I×P / top 4 / focus données perso | MD + XLSX + PDF | **C1** |
+| 5 | **Plan ressources** — équipe au TJM, stack Azure (UE), budget par use case + rentabilité | MD + XLSX + PDF | **C3** |
 | 6 | **Registre RGPD + Éthique IA** — 5 traitements / 2 AIPD / charte / AI Act | MD + XLSX + PDF | C1, **C4** |
-| 7 | **Planning des sprints** — Gantt Mermaid + 13 sprints + 7 jalons | MD + PDF | **C5** |
-| 8 | **Support de soutenance** — 30 slides reveal.js | HTML | toutes |
+| 7 | **Planning des sprints** — Gantt Mermaid + S0 et 6 sprints + 5 jalons | MD + PDF | **C5** |
+| 8 | **Support de soutenance** — slides reveal.js | HTML | toutes |
 
 L'avancement détaillé de chaque livrable est dans [`AVANCEMENT.md`](./AVANCEMENT.md).
 

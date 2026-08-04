@@ -44,5 +44,8 @@ npm-debug.log*
 # HTML intermediaires de l'export PDF (regenerables via scripts/export_pdf.ps1)
 livrables/html/
 
+# Zip de depot (regenerable : contenu identique aux 3 fichiers de rendu versionnes)
+livrables/rendu/*.zip
+
 # Repertoires temporaires Edge (au cas ou ils ne seraient pas nettoyes)
 edge-p12-*/
