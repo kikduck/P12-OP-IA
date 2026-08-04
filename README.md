@@ -57,7 +57,9 @@ P12/
 ├── slides/                            ← Support de soutenance reveal.js (29 slides + notes présentateur)
 │   ├── index.html
 │   └── README.md
-├── revision/                          ← Fiches de révision pour la soutenance
+├── revision/                          ← Préparation de la soutenance
+│   ├── GUIDE_SOUTENANCE.md            ← Script mot à mot slide par slide (0:00 → 20:00)
+│   ├── FICHE_SYNTHESE.md              ← Synthèse complète du projet en un document
 │   ├── 00-deroule-soutenance.md       ← Format, timing, checklist jour J
 │   ├── 01-script-presentation.md      ← Script minuté slide par slide (~20 min)
 │   ├── 02-fiches-livrables.md         ← Chaque livrable : contenu, méthode, preuve
